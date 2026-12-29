@@ -12,6 +12,7 @@ import com.google.android.play.core.install.InstallStateUpdatedListener
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
+import com.twofasapp.App
 import com.twofasapp.base.lifecycle.AuthAware
 import com.twofasapp.base.lifecycle.AuthLifecycle
 import com.twofasapp.core.design.ktx.applyAppTheme
@@ -22,6 +23,7 @@ import com.twofasapp.data.services.ServicesRepository
 import com.twofasapp.data.session.CustomizationRepository
 import com.twofasapp.data.session.SessionRepository
 import com.twofasapp.data.session.SettingsRepository
+import com.twofasapp.ui.error.showMigrationErrorScreen
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
@@ -49,6 +51,12 @@ class MainActivity : AppCompatActivity(), AuthAware {
     private var recalculateTimeJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        App.migrationError?.let { error ->
+            super.onCreate(savedInstanceState)
+            showMigrationErrorScreen(error)
+            return
+        }
+
         val selectedTheme = customizationRepository.getSelectedTheme()
         applyAppTheme(selectedTheme)
         enableThemedEdgeToEdge(theme = selectedTheme)
@@ -81,6 +89,8 @@ class MainActivity : AppCompatActivity(), AuthAware {
 
     override fun onResume() {
         super.onResume()
+        if (App.migrationError != null) return
+
         servicesRepository.setTickerEnabled(true)
 
         recalculateTimeJob = lifecycleScope.launch {
@@ -92,6 +102,8 @@ class MainActivity : AppCompatActivity(), AuthAware {
 
     override fun onPause() {
         super.onPause()
+        if (App.migrationError != null) return
+
         servicesRepository.setTickerEnabled(false)
         recalculateTimeJob?.cancel()
         recalculateTimeJob = null

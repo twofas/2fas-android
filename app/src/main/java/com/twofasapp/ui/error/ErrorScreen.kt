@@ -1,6 +1,8 @@
 package com.twofasapp.ui.error
 
 import android.content.Intent
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -21,10 +23,31 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import com.twofasapp.core.design.AppTheme
 import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.foundation.button.Button
 import com.twofasapp.core.design.foundation.button.ButtonStyle
 import com.twofasapp.core.design.ktx.copyToClipboard
+import kotlin.system.exitProcess
+
+internal fun ComponentActivity.showMigrationErrorScreen(error: Throwable) {
+    setContent {
+        AppTheme {
+            ErrorScreen(
+                title = "Couldn't start 2FAS",
+                message = "Something went wrong while upgrading your local data, so the app " +
+                    "can't open safely. Your 2FA tokens have not been deleted. Please close " +
+                    "the app and open it again to try once more. If it keeps happening, " +
+                    "contact support with the details below and we'll help.",
+                details = error.stackTraceToString(),
+                onClose = {
+                    finishAndRemoveTask()
+                    exitProcess(0)
+                },
+            )
+        }
+    }
+}
 
 @Composable
 internal fun ErrorScreen(
