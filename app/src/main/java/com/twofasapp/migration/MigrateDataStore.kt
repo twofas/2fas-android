@@ -17,33 +17,59 @@ import com.twofasapp.data.session.domain.ServicesStyle
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.ByteArrayInputStream
-import java.io.File
 import java.security.KeyStore
 import java.security.PrivateKey
 import javax.crypto.Cipher
 import javax.crypto.CipherInputStream
 
-class MigrateDataStore(
+class MigrateDataStore internal constructor(
     private val context: Context,
     private val dataStoreOwner: DataStoreOwner,
+    private val encryptedPrefsProvider: (String) -> SharedPreferences,
+    private val encryptedPrefWriter: suspend (key: String, value: String) -> Unit,
+    private val secureStorageDecryptor: (String) -> String,
 ) {
-    suspend fun invoke() {
-        if (isMigrated()) return
+    constructor(
+        context: Context,
+        dataStoreOwner: DataStoreOwner,
+    ) : this(
+        context = context,
+        dataStoreOwner = dataStoreOwner,
+        encryptedPrefsProvider = { fileName -> createEncryptedSharedPreferences(context, fileName) },
+        encryptedPrefWriter = { key, value ->
+            PrefNullable<String>(
+                owner = dataStoreOwner,
+                keyName = key,
+                keyType = KeyType.String,
+                encrypted = true,
+            ).set(value)
+        },
+        secureStorageDecryptor = { encrypted -> decryptSecureStorageValue(encrypted) },
+    )
 
+    suspend fun invoke() {
+        val migrated = isMigrated()
+        val needsKeyRecovery = databaseExists() && hasDatabaseMasterKey().not()
+
+        if (migrated && needsKeyRecovery.not()) return
+
+        migrateEncrypted()
         migratePlain()
         migrateSecureStorage()
-        migrateEncrypted()
+
+        check(databaseExists().not() || hasDatabaseMasterKey()) {
+            "Database exists after migration but databaseMasterKey was not migrated."
+        }
 
         setMigrated()
     }
 
     private suspend fun migratePlain() {
         val fileName = "${context.packageName}_preferences"
-
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
-
         val sharedPreferences = context.getSharedPreferences(fileName, Context.MODE_PRIVATE)
         val entries = sharedPreferences.all
+
+        if (entries.isEmpty()) return
 
         dataStoreOwner.dataStore.edit { preferences ->
             entries.forEach { (key, value) ->
@@ -115,28 +141,16 @@ class MigrateDataStore(
     private suspend fun migrateEncrypted() {
         val fileName = "${context.packageName}_preferences_encrypted"
 
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
+        if (context.getSharedPreferences(fileName, Context.MODE_PRIVATE).all.isEmpty()) return
 
-        val masterKey = MasterKey.Builder(context)
-            .setUserAuthenticationRequired(false)
-            .setRequestStrongBoxBacked(false)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-
-        val sharedPreferences = EncryptedSharedPreferences.create(
-            context,
-            fileName,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
+        val sharedPreferences = encryptedPrefsProvider(fileName)
 
         val encryptedKeys = listOf(
+            "databaseMasterKey",
             "recentlyDeleted",
             "pinOptions",
             "invalidPinStatus",
             "remoteBackupKey",
-            "databaseMasterKey",
         )
 
         encryptedKeys.forEach { key -> migrateEncryptedKey(sharedPreferences, key) }
@@ -155,39 +169,26 @@ class MigrateDataStore(
         val fileName = "SecurePreferences"
         val key = "pinSecured"
 
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
-
         val sharedPreferences = context.getSharedPreferences(fileName, Context.MODE_PRIVATE)
         val storedValue = sharedPreferences.getString(key, null)
 
         if (storedValue.isNullOrBlank()) return
 
-        val value = decryptSecureStorageValue(storedValue)
+        val value = secureStorageDecryptor(storedValue)
 
         writeEncrypted(key, value)
     }
 
     private suspend fun writeEncrypted(key: String, value: String) {
-        PrefNullable<String>(
-            owner = dataStoreOwner,
-            keyName = key,
-            keyType = KeyType.String,
-            encrypted = true,
-        ).set(value)
+        encryptedPrefWriter(key, value)
     }
 
-    private fun decryptSecureStorageValue(encryptedMessage: String): String {
-        val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        val privateKey = keyStore.getKey("adorsysKeyPair", null) as PrivateKey
+    private fun databaseExists(): Boolean {
+        return context.getDatabasePath(DatabaseName).exists()
+    }
 
-        val cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding", "AndroidKeyStoreBCWorkaround")
-        cipher.init(Cipher.DECRYPT_MODE, privateKey)
-
-        val encryptedBytes = Base64.decode(encryptedMessage, Base64.DEFAULT)
-        val decryptedBytes = CipherInputStream(ByteArrayInputStream(encryptedBytes), cipher)
-            .use { it.readBytes() }
-
-        return String(decryptedBytes, Charsets.UTF_8)
+    private suspend fun hasDatabaseMasterKey(): Boolean {
+        return dataStoreOwner.dataStore.data.map { it[DatabaseMasterKey] != null }.first()
     }
 
     private suspend fun isMigrated(): Boolean {
@@ -199,6 +200,38 @@ class MigrateDataStore(
     }
 
     companion object {
+        private const val DatabaseName = "database-2fas"
         private val MigratedFlag = booleanPreferencesKey("migratedToDataStore")
+        private val DatabaseMasterKey = stringPreferencesKey("databaseMasterKey")
+
+        private fun createEncryptedSharedPreferences(context: Context, fileName: String): SharedPreferences {
+            val masterKey = MasterKey.Builder(context)
+                .setUserAuthenticationRequired(false)
+                .setRequestStrongBoxBacked(false)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
+
+            return EncryptedSharedPreferences.create(
+                context,
+                fileName,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
+        }
+
+        private fun decryptSecureStorageValue(encryptedMessage: String): String {
+            val keyStore = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+            val privateKey = keyStore.getKey("adorsysKeyPair", null) as PrivateKey
+
+            val cipher = Cipher.getInstance("RSA/ECB/PKCS1Padding", "AndroidKeyStoreBCWorkaround")
+            cipher.init(Cipher.DECRYPT_MODE, privateKey)
+
+            val encryptedBytes = Base64.decode(encryptedMessage, Base64.DEFAULT)
+            val decryptedBytes = CipherInputStream(ByteArrayInputStream(encryptedBytes), cipher)
+                .use { it.readBytes() }
+
+            return String(decryptedBytes, Charsets.UTF_8)
+        }
     }
 }
