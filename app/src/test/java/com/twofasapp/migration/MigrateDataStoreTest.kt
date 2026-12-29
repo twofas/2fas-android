@@ -8,12 +8,20 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 import com.twofasapp.common.storage.DataStoreOwner
+import com.twofasapp.common.storage.KeyType
+import com.twofasapp.common.storage.PrefNullable
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkConstructor
+import io.mockk.mockkStatic
+import io.mockk.spyk
+import io.mockk.unmockkAll
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -28,6 +36,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.security.KeyStore
+import javax.crypto.spec.SecretKeySpec
 
 class MigrateDataStoreTest {
 
@@ -40,13 +50,16 @@ class MigrateDataStoreTest {
     private lateinit var context: Context
     private lateinit var dataDir: File
     private lateinit var databaseFile: File
-    private lateinit var writtenEncrypted: MutableMap<String, String>
-    private var encryptedPrefsProviderCalls = 0
+    private lateinit var keyStore: KeyStore
+    private lateinit var masterKey: MasterKey
+    private var encryptedPrefsCreateCalls = 0
 
     private val packageName = "com.twofasapp"
     private val plainPrefsName = "${packageName}_preferences"
     private val encryptedPrefsName = "${packageName}_preferences_encrypted"
     private val securePrefsName = "SecurePreferences"
+
+    private val dataStoreSecretKey = SecretKeySpec(ByteArray(32) { it.toByte() }, "AES")
 
     @Before
     fun setUp() {
@@ -61,8 +74,7 @@ class MigrateDataStoreTest {
         }
         dataDir = tempFolder.newFolder("dataDir")
         databaseFile = File(tempFolder.root, "databases/database-2fas")
-        writtenEncrypted = mutableMapOf()
-        encryptedPrefsProviderCalls = 0
+        encryptedPrefsCreateCalls = 0
 
         context = mockk {
             every { packageName } returns this@MigrateDataStoreTest.packageName
@@ -70,10 +82,28 @@ class MigrateDataStoreTest {
             every { getDatabasePath("database-2fas") } returns databaseFile
             every { getSharedPreferences(any(), any()) } returns FakeSharedPreferences()
         }
+        every { context.applicationContext } returns context
+
+        keyStore = mockk {
+            every { load(null) } returns Unit
+            every { getKey("twofasapp_datastore_key", null) } returns dataStoreSecretKey
+        }
+        mockkStatic(KeyStore::class)
+        every { KeyStore.getInstance("AndroidKeyStore") } returns keyStore
+
+        masterKey = mockk()
+        mockkConstructor(MasterKey.Builder::class)
+        every { anyConstructed<MasterKey.Builder>().setUserAuthenticationRequired(any()) } answers { self as MasterKey.Builder }
+        every { anyConstructed<MasterKey.Builder>().setRequestStrongBoxBacked(any()) } answers { self as MasterKey.Builder }
+        every { anyConstructed<MasterKey.Builder>().setKeyScheme(any()) } answers { self as MasterKey.Builder }
+        every { anyConstructed<MasterKey.Builder>().build() } returns masterKey
+
+        mockkStatic(EncryptedSharedPreferences::class)
     }
 
     @After
     fun tearDown() {
+        unmockkAll()
         dataStoreScope.cancel()
     }
 
@@ -97,26 +127,22 @@ class MigrateDataStoreTest {
             mapOf("pinSecured" to "encrypted-pin"),
         )
         stubSharedPreferences(plainPrefs, encryptedPrefs, securePrefs)
+        stubEncryptedSharedPreferences(encryptedPrefs)
 
         File(dataDir, "shared_prefs/$plainPrefsName.xml").exists() shouldBe false
         File(dataDir, "shared_prefs/$encryptedPrefsName.xml").exists() shouldBe false
         File(dataDir, "shared_prefs/$securePrefsName.xml").exists() shouldBe false
 
-        val migrate = createMigrateDataStore(
-            encryptedPrefs = encryptedPrefs,
-            secureStorageDecryptor = { "decrypted-pin" },
-        )
-
-        migrate.invoke()
+        createMigrateDataStore(secureStorageDecryptor = { "1234" }).invoke()
 
         val prefs = dataStore.data.first()
         prefs[booleanPreferencesKey("migratedToDataStore")] shouldBe true
         prefs[booleanPreferencesKey("onboardingDisplayed")] shouldBe true
         prefs[booleanPreferencesKey("hideCodes")] shouldBe true
-        writtenEncrypted["databaseMasterKey"] shouldBe "legacy-master-key"
-        writtenEncrypted["remoteBackupKey"] shouldBe "backup-key"
-        writtenEncrypted["lockMethod"] shouldBe "Pin"
-        writtenEncrypted["pinSecured"] shouldBe "decrypted-pin"
+        readEncrypted("databaseMasterKey") shouldBe "legacy-master-key"
+        readEncrypted("remoteBackupKey") shouldBe "backup-key"
+        readEncrypted("lockMethod") shouldBe "Pin"
+        readEncrypted("pinSecured") shouldBe "1234"
     }
 
     @Test
@@ -127,15 +153,14 @@ class MigrateDataStoreTest {
         val plainPrefs = FakeSharedPreferences(mapOf("hideCodes" to true))
         val encryptedPrefs = FakeSharedPreferences(mapOf("databaseMasterKey" to "recovered-key"))
         stubSharedPreferences(plainPrefs = plainPrefs, encryptedPrefs = encryptedPrefs)
+        stubEncryptedSharedPreferences(encryptedPrefs)
 
-        val migrate = createMigrateDataStore(encryptedPrefs = encryptedPrefs)
-
-        migrate.invoke()
+        createMigrateDataStore().invoke()
 
         val prefs = dataStore.data.first()
         prefs[booleanPreferencesKey("migratedToDataStore")] shouldBe true
         prefs[booleanPreferencesKey("hideCodes")] shouldBe true
-        writtenEncrypted["databaseMasterKey"] shouldBe "recovered-key"
+        readEncrypted("databaseMasterKey") shouldBe "recovered-key"
     }
 
     @Test
@@ -146,22 +171,18 @@ class MigrateDataStoreTest {
             it[stringPreferencesKey("databaseMasterKey")] = "existing-encrypted-key"
         }
 
-        val migrate = createMigrateDataStore()
-
-        migrate.invoke()
+        createMigrateDataStore().invoke()
 
         verify(exactly = 0) { context.getSharedPreferences(any(), any()) }
-        encryptedPrefsProviderCalls shouldBe 0
+        encryptedPrefsCreateCalls shouldBe 0
     }
 
     @Test
     fun `marks migrated on fresh install without opening encrypted shared preferences`() = runTest {
-        val migrate = createMigrateDataStore()
-
-        migrate.invoke()
+        createMigrateDataStore().invoke()
 
         dataStore.data.first()[booleanPreferencesKey("migratedToDataStore")] shouldBe true
-        encryptedPrefsProviderCalls shouldBe 0
+        encryptedPrefsCreateCalls shouldBe 0
     }
 
     @Test
@@ -169,11 +190,10 @@ class MigrateDataStoreTest {
         createDatabaseFile()
         val encryptedPrefs = FakeSharedPreferences(mapOf("remoteBackupKey" to "backup-key"))
         stubSharedPreferences(encryptedPrefs = encryptedPrefs)
-
-        val migrate = createMigrateDataStore(encryptedPrefs = encryptedPrefs)
+        stubEncryptedSharedPreferences(encryptedPrefs)
 
         val error = shouldThrow<IllegalStateException> {
-            migrate.invoke()
+            createMigrateDataStore().invoke()
         }
 
         error.message shouldContain "databaseMasterKey"
@@ -186,24 +206,39 @@ class MigrateDataStoreTest {
         val encryptedPrefs = FakeSharedPreferences(mapOf("databaseMasterKey" to "legacy-master-key"))
         val securePrefs = FakeSharedPreferences(mapOf("pinSecured" to "encrypted-pin"))
         stubSharedPreferences(encryptedPrefs = encryptedPrefs, securePrefs = securePrefs)
-
-        val migrate = createMigrateDataStore(
-            encryptedPrefs = encryptedPrefs,
-            secureStorageDecryptor = { error("Keystore RSA failure") },
-        )
+        stubEncryptedSharedPreferences(encryptedPrefs)
 
         val error = shouldThrow<IllegalStateException> {
-            migrate.invoke()
+            createMigrateDataStore(secureStorageDecryptor = { error("Keystore RSA failure") }).invoke()
         }
 
         error.message shouldBe "Keystore RSA failure"
-        writtenEncrypted["databaseMasterKey"] shouldBe "legacy-master-key"
+        readEncrypted("databaseMasterKey") shouldBe "legacy-master-key"
         dataStore.data.first()[booleanPreferencesKey("migratedToDataStore")] shouldBe null
+    }
+
+    private fun createMigrateDataStore(
+        secureStorageDecryptor: (String) -> String = { it },
+    ): MigrateDataStore {
+        return spyk(MigrateDataStore(context, dataStoreOwner), recordPrivateCalls = true).also { migrate ->
+            every { migrate["decryptSecureStorageValue"](any<String>()) } answers {
+                secureStorageDecryptor(firstArg())
+            }
+        }
     }
 
     private fun createDatabaseFile() {
         databaseFile.parentFile?.mkdirs()
         databaseFile.writeText("placeholder-db")
+    }
+
+    private suspend fun readEncrypted(key: String): String? {
+        return PrefNullable<String>(
+            owner = dataStoreOwner,
+            keyName = key,
+            keyType = KeyType.String,
+            encrypted = true,
+        ).get()
     }
 
     private fun stubSharedPreferences(
@@ -216,23 +251,19 @@ class MigrateDataStoreTest {
         every { context.getSharedPreferences(securePrefsName, Context.MODE_PRIVATE) } returns securePrefs
     }
 
-    private fun createMigrateDataStore(
-        encryptedPrefs: SharedPreferences = FakeSharedPreferences(),
-        secureStorageDecryptor: (String) -> String = { it },
-    ): MigrateDataStore {
-        return MigrateDataStore(
-            context = context,
-            dataStoreOwner = dataStoreOwner,
-            encryptedPrefsProvider = {
-                encryptedPrefsProviderCalls++
-                encryptedPrefs
-            },
-            encryptedPrefWriter = { key, value ->
-                writtenEncrypted[key] = value
-                dataStore.edit { it[stringPreferencesKey(key)] = "enc:$value" }
-            },
-            secureStorageDecryptor = secureStorageDecryptor,
-        )
+    private fun stubEncryptedSharedPreferences(encryptedPrefs: SharedPreferences) {
+        every {
+            EncryptedSharedPreferences.create(
+                context,
+                encryptedPrefsName,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
+            )
+        } answers {
+            encryptedPrefsCreateCalls++
+            encryptedPrefs
+        }
     }
 
     private class FakeSharedPreferences(
