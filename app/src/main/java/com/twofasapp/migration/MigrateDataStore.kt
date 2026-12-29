@@ -28,16 +28,29 @@ class MigrateDataStore(
 ) {
     suspend fun invoke() {
         val migrated = isMigrated()
-        val needsKeyRecovery = databaseExists() && hasDatabaseMasterKey().not()
 
-        if (migrated && needsKeyRecovery.not()) return
+        if (migrated && isDatabaseMasterKeyMissing().not()) return
 
-        migrateEncrypted()
+        val encryptedResult = migrateEncrypted()
         migratePlain()
         migrateSecureStorage()
 
-        check(databaseExists().not() || hasDatabaseMasterKey()) {
-            "Database exists after migration but databaseMasterKey was not migrated."
+        if (isDatabaseMasterKeyMissing()) {
+            val reason = when (encryptedResult) {
+                EncryptedMigrationResult.NoLegacyPrefsFile ->
+                    "Legacy encrypted preferences are missing or empty."
+
+                EncryptedMigrationResult.MissingDatabaseMasterKey ->
+                    "Legacy encrypted preferences exist, but databaseMasterKey entry is missing."
+
+                EncryptedMigrationResult.MigratedDatabaseMasterKey ->
+                    "databaseMasterKey was migrated, but is still absent from DataStore."
+            }
+
+            error(
+                "Database exists after migration without databaseMasterKey " +
+                    "(previouslyMigrated=$migrated, dbSizeBytes=${context.getDatabasePath(DatabaseName).length()}): $reason",
+            )
         }
 
         setMigrated()
@@ -117,10 +130,12 @@ class MigrateDataStore(
         (entries["remoteBackupStatus"] as? String)?.let { writeEncrypted("remoteBackupStatus", it) }
     }
 
-    private suspend fun migrateEncrypted() {
+    private suspend fun migrateEncrypted(): EncryptedMigrationResult {
         val fileName = "${context.packageName}_preferences_encrypted"
 
-        if (context.getSharedPreferences(fileName, Context.MODE_PRIVATE).all.isEmpty()) return
+        if (context.getSharedPreferences(fileName, Context.MODE_PRIVATE).all.isEmpty()) {
+            return EncryptedMigrationResult.NoLegacyPrefsFile
+        }
 
         val masterKey = MasterKey.Builder(context)
             .setUserAuthenticationRequired(false)
@@ -144,13 +159,26 @@ class MigrateDataStore(
             "remoteBackupKey",
         )
 
-        encryptedKeys.forEach { key -> migrateEncryptedKey(sharedPreferences, key) }
+        var masterKeyMigrated = false
+        encryptedKeys.forEach { key ->
+            val migrated = migrateEncryptedKey(sharedPreferences, key)
+            if (key == "databaseMasterKey") {
+                masterKeyMigrated = migrated
+            }
+        }
+
+        return if (masterKeyMigrated) {
+            EncryptedMigrationResult.MigratedDatabaseMasterKey
+        } else {
+            EncryptedMigrationResult.MissingDatabaseMasterKey
+        }
     }
 
-    private suspend fun migrateEncryptedKey(source: SharedPreferences, key: String) {
-        val value = source.getString(key, null) ?: return
+    private suspend fun migrateEncryptedKey(source: SharedPreferences, key: String): Boolean {
+        val value = source.getString(key, null) ?: return false
 
         writeEncrypted(key, value)
+        return true
     }
 
     private suspend fun migrateSecureStorage() {
@@ -193,6 +221,10 @@ class MigrateDataStore(
         return String(decryptedBytes, Charsets.UTF_8)
     }
 
+    private suspend fun isDatabaseMasterKeyMissing(): Boolean {
+        return databaseExists() && hasDatabaseMasterKey().not()
+    }
+
     private fun databaseExists(): Boolean {
         return context.getDatabasePath(DatabaseName).exists()
     }
@@ -207,6 +239,12 @@ class MigrateDataStore(
 
     private suspend fun setMigrated() {
         dataStoreOwner.dataStore.edit { it[MigratedFlag] = true }
+    }
+
+    private enum class EncryptedMigrationResult {
+        NoLegacyPrefsFile,
+        MissingDatabaseMasterKey,
+        MigratedDatabaseMasterKey,
     }
 
     companion object {

@@ -196,7 +196,19 @@ class MigrateDataStoreTest {
             createMigrateDataStore().invoke()
         }
 
-        error.message shouldContain "databaseMasterKey"
+        error.message shouldContain "Legacy encrypted preferences exist, but databaseMasterKey entry is missing."
+        dataStore.data.first()[booleanPreferencesKey("migratedToDataStore")] shouldBe null
+    }
+
+    @Test
+    fun `fails with missing legacy prefs reason when database exists and legacy encrypted prefs are empty`() = runTest {
+        createDatabaseFile()
+
+        val error = shouldThrow<IllegalStateException> {
+            createMigrateDataStore().invoke()
+        }
+
+        error.message shouldContain "Legacy encrypted preferences are missing or empty."
         dataStore.data.first()[booleanPreferencesKey("migratedToDataStore")] shouldBe null
     }
 
