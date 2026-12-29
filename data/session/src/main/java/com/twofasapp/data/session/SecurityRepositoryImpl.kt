@@ -5,7 +5,6 @@ import com.twofasapp.common.storage.DataStoreOwner
 import com.twofasapp.common.storage.enumPref
 import com.twofasapp.common.storage.serializedPref
 import com.twofasapp.common.storage.stringPref
-import com.twofasapp.common.time.TimeProvider
 import com.twofasapp.data.session.domain.InvalidPinStatus
 import com.twofasapp.data.session.domain.LockMethod
 import com.twofasapp.data.session.domain.PinOptions
@@ -20,7 +19,7 @@ import kotlinx.coroutines.runBlocking
 
 internal class SecurityRepositoryImpl(
     dataStoreOwner: DataStoreOwner,
-    private val timeProvider: TimeProvider,
+    private val pinLockout: PinLockout,
 ) : SecurityRepository, DataStoreOwner by dataStoreOwner {
 
     private val lockMethod by enumPref(
@@ -97,26 +96,22 @@ internal class SecurityRepositoryImpl(
     }
 
     override fun observeInvalidPinStatus(): Flow<InvalidPinStatus> {
-        return invalidPinStatusFlow(
+        return pinLockout.observe(
             invalidPinStatusFlow = invalidPinStatus.asFlow(),
             pinOptionsFlow = pinOptions.asFlow(),
-            timeProvider = timeProvider,
         )
     }
 
     override suspend fun recordInvalidPinAttempt(): InvalidPinStatus {
-        val now = timeProvider.systemElapsedTime()
         val options = pinOptions.get()
-        val updated = nextInvalidPinStatusEntity(
+        val updated = pinLockout.nextAttempt(
             current = invalidPinStatus.get(),
             options = options,
-            now = now,
         )
         invalidPinStatus.set(updated)
-        return computeInvalidPinStatus(
+        return pinLockout.compute(
             status = updated,
             options = options,
-            now = now,
         )
     }
 
