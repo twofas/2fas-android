@@ -17,7 +17,6 @@ import com.twofasapp.data.session.mapper.asEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
-import kotlin.math.ceil
 
 internal class SecurityRepositoryImpl(
     dataStoreOwner: DataStoreOwner,
@@ -98,24 +97,27 @@ internal class SecurityRepositoryImpl(
     }
 
     override fun observeInvalidPinStatus(): Flow<InvalidPinStatus> {
-        return invalidPinStatus.asFlow().map {
-            val pinOptions = pinOptions.get()
-            val timeLeftMs = it.lastAttemptSinceBootMs + pinOptions.timeout - timeProvider.systemElapsedTime()
+        return invalidPinStatusFlow(
+            invalidPinStatusFlow = invalidPinStatus.asFlow(),
+            pinOptionsFlow = pinOptions.asFlow(),
+            timeProvider = timeProvider,
+        )
+    }
 
-            InvalidPinStatus(
-                attempts = it.attempts,
-                lastAttemptSinceBootMs = it.lastAttemptSinceBootMs,
-                shouldBlock = when {
-                    pinOptions.trials <= 0 -> false
-                    it.attempts < pinOptions.trials -> false
-                    timeProvider.systemElapsedTime() < it.lastAttemptSinceBootMs -> false // User restarted device
-                    timeProvider.systemElapsedTime() - it.lastAttemptSinceBootMs > pinOptions.timeout -> false // Timeout elapsed
-                    else -> true
-                },
-                timeLeftMs = timeLeftMs,
-                timeLeftMin = ceil(timeLeftMs / 1000f / 60f).toInt(),
-            )
-        }
+    override suspend fun recordInvalidPinAttempt(): InvalidPinStatus {
+        val now = timeProvider.systemElapsedTime()
+        val options = pinOptions.get()
+        val updated = nextInvalidPinStatusEntity(
+            current = invalidPinStatus.get(),
+            options = options,
+            now = now,
+        )
+        invalidPinStatus.set(updated)
+        return computeInvalidPinStatus(
+            status = updated,
+            options = options,
+            now = now,
+        )
     }
 
     override suspend fun editInvalidPinStatus(invalidPinStatus: InvalidPinStatus) {

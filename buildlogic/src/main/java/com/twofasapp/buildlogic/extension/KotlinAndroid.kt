@@ -73,6 +73,8 @@ internal fun Project.applyKotlinAndroid(
         val composeBom = platform(libs.findLibrary("composeBom").get())
         add("implementation", composeBom)
         add("androidTestImplementation", composeBom)
+
+        add("testImplementation", libs.findBundle("unitTest").get())
     }
 }
 

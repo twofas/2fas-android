@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: el-GR, Greek (Greece)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -14,7 +14,7 @@
     <string name="NSCameraUsageDescription">Χρησιμοποιείται για τη σάρωση των QR κωδικών.</string>
     <string name="NSFaceIDUsageDescription">Μπορείτε να ξεκλειδώσετε την εφαρμογή χρησιμοποιώντας το Face ID</string>
     <!-- MARK: - App -->
-    <string name="app__name">2FAS Authenticator\n</string>
+    <string name="app__name">2FAS Authenticator</string>
     <string name="commons__2fas">2FA Authenticator (2FAS App)</string>
     <string name="commons__OK">ΟΚ</string>
     <string name="commons__add">Προσθήκη</string>
@@ -22,7 +22,7 @@
     <string name="commons__cancel">Ακύρωση</string>
     <string name="commons__notifications">Ειδοποιήσεις</string>
     <!-- A number replaces %d, for example, 4 of 5. -->
-    <string name="commons__page_of_page_title">%1$d απο %2$d</string>
+    <string name="commons__page_of_page_title">%1$d από %2$d</string>
     <!-- notifications__service_already_removed_from_backup -->
     <string name="notifications__service_already_removed_title">Η υπηρεσία έχει ήδη καταργηθεί από το Backup</string>
     <!-- notifications__service_already_modified_in_backup -->
@@ -47,12 +47,12 @@
     <string name="commons__info">Πληροφορίες</string>
     <string name="commons__next">Επόμενο</string>
     <string name="commons__notice">Ειδοποίηση</string>
-    <string name="commons__off">Απενεργοποίηση</string>
-    <string name="commons__on">Ενεργοποίηση</string>
+    <string name="commons__off">Απενεργοποιημένο</string>
+    <string name="commons__on">Ενεργοποιημένο</string>
     <!-- commons__point_your_camera_at_code_on_website -->
-    <string name="commons__camera_title">Στρέψτε την κάμερά σας προς την οθόνη για να τραβήξετε τον QR κώδικα.</string>
+    <string name="commons__camera_title">Στρέψτε την κάμερά σας προς την οθόνη για να σαρώσετε τον κωδικό QR.</string>
     <string name="commons__rename">Μετονομασία</string>
-    <string name="commons__retry">Ξαναδοκιμάσετε</string>
+    <string name="commons__retry">Δοκιμάστε ξανά</string>
     <string name="commons__save">Αποθήκευση</string>
     <string name="commons__scan_qr_code">Σάρωση κωδικού QR</string>
     <string name="commons__service">Υπηρεσία</string>
@@ -66,8 +66,8 @@
     <string name="commons__deny">Άρνηση</string>
     <!-- max. %d chars = Maximum number of characters
          commons__provided_text_too_long -->
-    <string name="commons__text_long_title">Το παρεχόμενο κέιμενο είναι πολύ μεγάλο (max. %d chars)</string>
-    <string name="commons__got_it">Το έπιασα!</string>
+    <string name="commons__text_long_title">Το παρεχόμενο κείμενο είναι πολύ μεγάλο (μέγ. %d χαρακτήρες)</string>
+    <string name="commons__got_it">Κατάλαβα!</string>
     <string name="fingerprint__verifying">Επαλήθευση…</string>
     <!-- fingerprint__setup_content -->
     <string name="fingerprint__confirm_title">Επιβεβαιώστε το δακτυλικό αποτύπωμα για να συνεχίσετε.</string>
@@ -77,15 +77,15 @@
     <string name="introduction__page_1_title">Είσαι απίθανος!</string>
     <string name="introduction__page_1_content">Το τηλέφωνό σας μόλις έγινε ένα ιδιωτικό και ασφαλές κλειδί για τις online υπηρεσίες σας, χάρη στην εφαρμογή 2FAS - εμπιστευμένη από πάνω από 10 εκατομμύρια χρήστες παγκοσμίως.</string>
     <string name="introduction__page_2_title">Απλό</string>
-    <string name="introduction__page_2_content">Συνδέστε το 2FAS με τις online υπηρεσίες σας. Ενεργοποιήστε την διπλή ασφάλεια σε λίγα δευτερόλεπτα με τον QR κώδικά σας.</string>
+    <string name="introduction__page_2_content">Συνδέστε το 2FAS με τις online υπηρεσίες σας. Ενεργοποιήστε την διπλή ασφάλεια σε λίγα δευτερόλεπτα με τον κωδικό QR σας.</string>
     <string name="introduction__page_3_title">Ιδιωτικό</string>
-    <string name="introduction__page_3_content">Η 2FAS σέβεται και προστατεύει το απόρρητό σας. Αυτή η εφαρμογή δεν θα συλλέξει, δεν θα επεξεργαστεί ή θα χρησιμοποιήσει ποτέ κανένα από τα προσωπικά σας δεδομένα.</string>
+    <string name="introduction__page_3_content">Η 2FAS σέβεται και προστατεύει το απόρρητό σας. Αυτή η εφαρμογή δεν θα συλλέξει, δεν θα επεξεργαστεί ούτε θα χρησιμοποιήσει ποτέ κανένα από τα προσωπικά σας δεδομένα.</string>
     <string name="introduction__page_4_title">Ασφαλές</string>
     <string name="introduction__page_4_content_ios">Τα tokens σας αποθηκεύονται εκτός σύνδεσης μέσω του αποθηκευτικού χώρου της συσκευής, επομένως θυμηθείτε να δημιουργήσετε αντίγραφα ασφαλείας των υπηρεσιών σας! Χρησιμοποιήστε το iCloud Sync και έναν κωδικό PIN για προστασία από μη εξουσιοδοτημένη πρόσβαση και ζημιά στη συσκευή.</string>
     <!-- introduction__start_using -->
     <string name="introduction__title">Ξεκινήστε να χρησιμοποιείτε το 2FAS.</string>
     <string name="introduction__tos">Όροι Υπηρεσίας</string>
-    <string name="introduction__description_title">Συνδέστε το λογαριασμό της online υπηρεσίας σας με το 2FAS\u0020\u0020ή εισαγάγετε τα tokens σας</string>
+    <string name="introduction__description_title">Συνδέστε το λογαριασμό της online υπηρεσίας σας με το 2FAS ή εισαγάγετε τα tokens σας</string>
     <string name="introduction__pair_new_service">Σύζευξη νέας υπηρεσίας</string>
     <!-- introduction__import_2fas -->
     <string name="introduction__import_2fas_title">Εισαγωγή αρχείου αντιγράφου ασφαλείας 2FAS</string>
@@ -106,7 +106,7 @@
     <!-- voiceover__token_is_already_on_the_list -->
     <string name="notifications__token_already_added">Αυτό το token υπάρχει ήδη στη λίστα.</string>
     <string name="notifications__counter_copied">Ο μετρητής αντιγράφηκε</string>
-    <string name="notifications__token_copied">Token Αντιγράφηκε</string>
+    <string name="notifications__token_copied">Το token αντιγράφηκε</string>
     <string name="notifications__next_token_copied">Το επόμενο token αντιγράφηκε</string>
     <!-- notifications__would_you_like_to_add_this_code -->
     <string name="notifications__add_code_question_title">Θα θέλατε να προσθέσετε αυτόν τον κωδικό: %s;</string>
@@ -116,15 +116,15 @@
     <string name="security__change_pin">Αλλαγή PIN</string>
     <string name="security__confirm_you_are_device_owner">Παρακαλώ επιβεβαιώστε ότι είστε ο ιδιοκτήτης της συσκευής.</string>
     <!-- security__confirm_your_new_pin -->
-    <string name="security__confirm_new_pin">Παρακαλώ επιβεβαιώστε τον νέο PIN σας.</string>
+    <string name="security__confirm_new_pin">Παρακαλώ επιβεβαιώστε το νέο PIN σας.</string>
     <string name="security__create_pin">Δημιουργία PIN.</string>
     <string name="security__enter_current_pin">Παρακαλώ εισάγετε το τρέχον PIN σας.</string>
     <!-- security__enter_your_new_pin -->
-    <string name="security__enter_new_pin">Παρακαλώ εισάγετε τον νέο σας PIN.</string>
+    <string name="security__enter_new_pin">Παρακαλώ εισάγετε το νέο σας PIN.</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Εισάγετε το PIN σας</string>
     <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">Πάρα πολλές προσπάθειες. ΠΑΡΑΚΑΛΩ προσπαθησε ξανα %s</string>
+    <string name="security__too_many_attempts_try_again_after_formatter">Πάρα πολλές προσπάθειες. Παρακαλώ δοκιμάστε ξανά %s</string>
     <string name="security__too_many_attempts_try_again_after">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %s λεπτά.</string>
     <!-- security__too_many_attempts_try_again_later -->
     <string name="security__too_many_attempts_error">Πάρα πολλές προσπάθειες. Παρακαλώ δοκιμάστε ξανά αργότερα.</string>
@@ -132,7 +132,7 @@
     <string name="security__too_many_attempts_error_2">Πάρα πολλές προσπάθειες. Δοκιμάστε μετά από ένα λεπτό</string>
     <string name="settings__backup_and_synchronization">Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός</string>
     <string name="settings__choose_topic">Επιλέξτε θέμα</string>
-    <string name="settings__configure_mail_service_try_again">Διαμορφώστε την υπηρεσία αλληλογραφίας\u0020\u0020και δοκιμάστε ξανά</string>
+    <string name="settings__configure_mail_service_try_again">Διαμορφώστε την υπηρεσία αλληλογραφίας και δοκιμάστε ξανά</string>
     <string name="settings__general">Γενικά</string>
     <string name="settings__mail_services_not_available">Οι υπηρεσίες αλληλογραφίας δεν είναι διαθέσιμες</string>
     <string name="settings__problem">Πρόβλημα</string>
@@ -141,11 +141,11 @@
     <string name="settings__settings">Ρυθμίσεις</string>
     <!-- czy to dalej będzie w aplikacji? -->
     <string name="settings__suggestion">Πρόταση</string>
-    <string name="settings__advanced">Προχωρημένος</string>
+    <string name="settings__advanced">Για προχωρημένους</string>
     <string name="settings__widgets">Widgets</string>
-    <string name="settings__display_selected_services">Εμφάνιση επιλεγμένων υπηρεσιών στα γραφικά στοιχεία της αρχικής οθόνης.</string>
+    <string name="settings__display_selected_services">Εμφάνιση επιλεγμένων υπηρεσιών στα widgets της αρχικής οθόνης.</string>
     <!-- settings__after_you_enable_widgets -->
-    <string name="settings__widgets_title">Αφού ενεργοποιήσετε τα γραφικά στοιχεία, μπορείτε να έχετε πρόσβαση σε όλα τα διακριτικά σας χωρίς τον κωδικό PIN σας.\n\nΕίστε βέβαιοι ότι θέλετε να ενεργοποιήσετε τα γραφικά στοιχεία;</string>
+    <string name="settings__widgets_title">Αφού ενεργοποιήσετε τα widgets, μπορείτε να έχετε πρόσβαση σε όλα τα tokens σας χωρίς τον κωδικό PIN σας.\n\nΕίστε βέβαιοι ότι θέλετε να ενεργοποιήσετε τα widgets;</string>
     <string name="settings__show_next_token">Εμφάνιση του επόμενου token</string>
     <string name="settings__see_incoming_tokens">Δείτε τα εισερχόμενα token στη λίστα.</string>
     <string name="settings__trash">Κάδος</string>
@@ -155,22 +155,22 @@
     <!-- tokens__remove_from_list -->
     <string name="tokens__delete_token">Είστε βέβαιοι ότι θέλετε να διαγράψετε το token για:</string>
     <string name="tokens__move_to_trash">Μετακίνηση στον Κάδο</string>
-    <string name="tokens__additional_info">πρόσθετες πληροφορίες</string>
+    <string name="tokens__additional_info">Πρόσθετες πληροφορίες</string>
     <string name="tokens__choose_method">Επιλέξτε μέθοδο</string>
     <string name="tokens__duplicated_private_key">Διπλότυπο μυστικό κλειδί</string>
     <!-- tokens__incorrect_private_key -->
-    <string name="tokens__incorrect_service_key">Λανθασμένο μυστικό κλειδί (μόνο αριθμοί 2 έως 7, γράμματα), μέγ. Μήκος 512 χαρακτήρες</string>
+    <string name="tokens__incorrect_service_key">Λανθασμένο μυστικό κλειδί (μόνο αριθμοί 2 έως 7, γράμματα), μέγ. μήκος 512 χαρακτήρες</string>
     <string name="tokens__try_again">Εντάξει, ας προσπαθήσουμε ξανά</string>
     <!-- Original: To capture the QR code
          tokens__point_right_2fa_code -->
-    <string name="tokens__scan_qr_code_title">Στρέψτε την κάμερά σας στην οθόνη για να σκανάρετε τον κωδικό QR.</string>
+    <string name="tokens__scan_qr_code_title">Στρέψτε την κάμερά σας στην οθόνη για να σαρώσετε τον κωδικό QR.</string>
     <!-- tokens__private_key -->
     <string name="tokens__service_key">Μυστικό κλειδί</string>
     <string name="tokens__qr_code_leads_to_app_store">Αυτός ο κωδικός QR σας κατευθύνει στο App Store.</string>
     <!-- tokens__remove_it_forever -->
     <string name="tokens__remove_forever">Διαγραφή token</string>
     <!-- tokens__search_by_service_name_or_login -->
-    <string name="tokens__search_service_title">Υπηρεσία αναζήτησης</string>
+    <string name="tokens__search_service_title">Αναζήτηση</string>
     <!-- tokens__search_sorry_service_not_found -->
     <string name="tokens__service_not_found_search">Λυπούμαστε, η υπηρεσία δεν βρέθηκε</string>
     <!-- Original: Take another try with a different search term
@@ -179,12 +179,12 @@
     <string name="tokens__service_key_to_short">Το κλειδί είναι πολύ μικρό. Τουλάχιστον 4 χαρακτήρες</string>
     <string name="tokens__service_name">Όνομα Υπηρεσίας</string>
     <!-- tokens__this_private_key_exists_used_in -->
-    <string name="tokens__service_key_already_used_title">Το μυστικό κλειδί από τον σαρωμένο κώδικα χρησιμοποιείται ήδη στο %s. Μάλλον το σαρώνεις ξανά</string>
+    <string name="tokens__service_key_already_used_title">Το μυστικό κλειδί από τον σαρωμένο κωδικό χρησιμοποιείται ήδη στο %s. Μάλλον το σαρώνεις ξανά</string>
     <string name="tokens__this_qr_code_is_inavlid">Ο κωδικός αυτός είναι λάθος ή δεν υποστηρίζεται. Δοκιμάστε ξανά.</string>
     <string name="tokens__type_service_name">Πληκτρολογήστε Όνομα υπηρεσίας</string>
     <string name="tokens__enter_service_name">Εισαγάγετε Όνομα υπηρεσίας</string>
     <!-- tokens__unfortunately_we_dont_know_that_service_name_it -->
-    <string name="tokens__service_name_unknown_title">Δυστυχώς, δεν γνωρίζουμε αυτήν την υπηρεσία. Πώς θα θέλατε να το ονομάσετε;</string>
+    <string name="tokens__service_name_unknown_title">Δυστυχώς, δεν γνωρίζουμε αυτήν την υπηρεσία. Πώς θα θέλατε να την ονομάσετε;</string>
     <!-- tokens__you_wont_be_able_to_restore -->
     <string name="tokens__token_not_possible_to_restore">Δεν θα μπορείτε πλέον να επαναφέρετε αυτό το token.</string>
     <string name="tokens__badge_color">Χρώμα σήματος</string>
@@ -227,7 +227,7 @@
     <string name="tokens__google_auth_import">Εισαγωγή 2FA tokens από την εφαρμογή Google Authenticator.</string>
     <string name="tokens__google_auth_import_subtitle">Αυτός ο κωδικός QR επιτρέπει την εισαγωγή των tokens από το Google Authenticator.</string>
     <!-- A number replaces %d  -->
-    <string name="tokens__google_auth_out_of_title">%1$d out of %2$d</string>
+    <string name="tokens__google_auth_out_of_title">%1$d από %2$d</string>
     <string name="tokens__google_auth_import_subtitle_end">Τα tokens θα εισαχθούν.</string>
     <string name="tokens__sort_by">Ταξινόμηση κατά</string>
     <!-- tokens__sort_by_az -->
@@ -235,7 +235,7 @@
     <!-- tokens__sort_by_za -->
     <string name="tokens__sort_by_z_to_a">Ω - Α</string>
     <string name="tokens__sort_by_manual">Χειροκίνητα</string>
-    <string name="tokens__advanced">Προχωρημένος</string>
+    <string name="tokens__advanced">Για προχωρημένους</string>
     <!-- tokens__advanced_alert_title -->
     <string name="tokens__advanced_alert">Ειδοποίηση</string>
     <!-- tokens__advanced_alert_description -->
@@ -248,16 +248,16 @@
     <string name="tokens__counter">Μετρητής</string>
     <string name="tokens__initial_counter">Αρχικός μετρητής</string>
     <!-- A number replaces %d -->
-    <string name="tokens__second">%d sec</string>
+    <string name="tokens__second">%d δευτ.</string>
     <string name="tokens__hotp">HOTP</string>
     <string name="tokens__totp">TOTP</string>
     <string name="tokens__advanced_settings_footer_title">Δεν συνιστάται η αλλαγή σύνθετων ρυθμίσεων. Κάντε το μόνο όταν το απαιτεί ο πάροχος 2FA και όταν έχετε σαφείς οδηγίες.</string>
-    <string name="tokens__gallery_advice_title">Η καλύτερη εξάσκηση</string>
+    <string name="tokens__gallery_advice_title">Βέλτιστη πρακτική</string>
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Η υπηρεσία προστέθηκε με επιτυχία. Σας συνιστούμε ανεπιφύλακτα\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">διαγράψτε το στιγμιότυπο οθόνης QR από τη συλλογή σας.\u0020</string>
-    <string name="tokens__gallery_advice_content_last">Εάν κάποιος αναλάβει αυτό το στιγμιότυπο οθόνης με τον κωδικό QR, θα μπορεί να λάβει τους κωδικούς σας 2FA σε αυτήν την υπηρεσία.</string>
+    <string name="tokens__gallery_advice_content_middle_bold">να διαγράψετε το στιγμιότυπο οθόνης QR από τη συλλογή σας.</string>
+    <string name="tokens__gallery_advice_content_last">\nΕάν κάποιος αποκτήσει πρόσβαση σε αυτό το στιγμιότυπο οθόνης με τον κωδικό QR, θα μπορεί να λάβει τους κωδικούς σας 2FA για αυτήν την υπηρεσία.</string>
     <string name="tokens__request_icon_page_title">Ζητήστε ένα εικονίδιο</string>
     <string name="tokens__request_icon_social_title">Ενημερώστε μας στο Discord</string>
     <string name="tokens__request_icon_social_link">Συνδεθείτε στον διακομιστή μας στο Discord</string>
@@ -265,14 +265,14 @@
     <string name="tokens__request_icon_middle">ή</string>
     <string name="tokens__request_icon_provider_title">Ενημερώστε τον πάροχο υπηρεσιών</string>
     <string name="tokens__request_icon_provider_description">Μπορείτε να χρησιμοποιήσετε τα μέσα κοινωνικής δικτύωσης ή email και να μοιραστείτε αυτό το κείμενο μαζί τους:</string>
-    <string name="tokens__request_icon_provider_message">Γεια σου! Χρησιμοποιώ την εφαρμογή 2FAS για να συνδεθώ στην υπηρεσία σας με το 2FA. Ωστόσο, το εικονίδιο σας λείπει! Μπορείτε να υποβάλετε το εικονίδιο σας εδώ: https://2fas.com/yb</string>
+    <string name="tokens__request_icon_provider_message">Γεια σας! Χρησιμοποιώ την εφαρμογή 2FAS για να συνδεθώ στην υπηρεσία σας με το 2FA. Ωστόσο, το εικονίδιό σας λείπει! Μπορείτε να υποβάλετε το εικονίδιό σας εδώ: https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_footnote">Μην ξεχάσετε να κάνετε tag τον επίσημο λογαριασμό της εταιρείας!</string>
     <string name="tokens__order_icon_description">Δεν μπορείτε να βρείτε ένα εικονίδιο επωνυμίας στην εφαρμογή 2FAS;</string>
     <string name="tokens__order_icon_link">Ζητήστε ένα εικονίδιο επωνυμίας</string>
     <string name="tokens__order_icon_title">Ζητήστε ένα εικονίδιο επωνυμίας</string>
     <string name="tokens__order_menu_title">Επιλέξτε τη μέθοδο αιτήματος</string>
-    <string name="tokens__order_menu_option_user">Εικονίδιο αιτήματος ως χρήστης</string>
+    <string name="tokens__order_menu_option_user">Αίτημα εικονιδίου ως χρήστης</string>
     <string name="tokens__order_menu_option_company">Υποβολή εικονιδίου ως εταιρεία</string>
     <!-- tokens__you_will_not_be_able_to_sign_in_to_your -->
     <string name="tokens__sign_in_not_possible_title">Δεν θα μπορείτε να συνδεθείτε στον λογαριασμό σας %1$s χωρίς αυτό το token, εφόσον έχετε ενεργοποιημένο τον έλεγχο ταυτότητας δεύτερου παράγοντα για το %2$s.</string>
@@ -283,13 +283,13 @@
     <string name="voiceover__delete_button">Κουμπί διαγραφής</string>
     <string name="voiceover__service_deleted">Η υπηρεσία διαγράφηκε</string>
     <!-- voiceover__hidden_secret_key_use_show button -->
-    <string name="voiceover__reveal_hidden_secret_key_button_title">Αυτό το πεδίο περιέχει έναν κρυφό Μυστικό Κλειδί. Για να το αποκαλύψετε, χρησιμοποιήστε το κουμπί Εμφάνιση. Θα λειτουργήσει μόνο εάν έχετε ρυθμίσει τον Προσωπικό Κωδικό για την οθόνη κλειδώματος των εφαρμογών.</string>
-    <string name="voiceover__service_name">Ονομα Υπηρεσίας: %s</string>
-    <string name="voiceover__additional_info">πρόσθετες πληροφορίες: %s</string>
+    <string name="voiceover__reveal_hidden_secret_key_button_title">Αυτό το πεδίο περιέχει ένα κρυφό Μυστικό Κλειδί. Για να το αποκαλύψετε, χρησιμοποιήστε το κουμπί Εμφάνιση. Θα λειτουργήσει μόνο εάν έχετε ρυθμίσει το PIN της εφαρμογής για την οθόνη κλειδώματος.</string>
+    <string name="voiceover__service_name">Όνομα Υπηρεσίας: %s</string>
+    <string name="voiceover__additional_info">Πρόσθετες πληροφορίες: %s</string>
     <string name="voiceover__token_tap_to_copy">Token %s. Πατήστε για αντιγραφή</string>
     <string name="voiceover__edit">Επεξεργασία %s</string>
     <string name="voiceover__service_label_with_name_and_color">Ετικέτα υπηρεσίας με όνομα %1$s και χρώμα %2$s</string>
-    <string name="voiceover__service_icon">εικονίδιο υπηρεσίας %s</string>
+    <string name="voiceover__service_icon">Εικονίδιο υπηρεσίας %s</string>
     <string name="voiceover__selected">Επιλεγμένο</string>
     <string name="voiceover__not_selected">Μη επιλεγμένο</string>
     <string name="voiceover__badge_color">Χρώμα σήματος: %s</string>
@@ -303,7 +303,7 @@
     <!-- voiceover__sort_by -->
     <string name="voiceover__sort_by_title">Χρησιμοποιήστε την ταξινόμηση κατά για να ορίσετε την ταξινόμηση υπηρεσιών</string>
     <string name="voiceover__spinner">Φόρτωση περιεχομένου</string>
-    <string name="backup__incorrect_secret">Δεν ήταν δυνατή η δημιουργία αντιγράφων ασφαλείας των διακριτικών επειδή το μυστικό \"%s\" περιέχει παράνομους χαρακτήρες. Αφαιρέστε το από τη λίστα και δοκιμάστε ξανά</string>
+    <string name="backup__incorrect_secret">Δεν ήταν δυνατή η δημιουργία αντιγράφων ασφαλείας των tokens επειδή το μυστικό \"%s\" περιέχει μη έγκυρους χαρακτήρες. Αφαιρέστε το από τη λίστα και δοκιμάστε ξανά</string>
     <string name="backup__import">Εισαγωγή</string>
     <string name="backup__export">Εξαγωγή</string>
     <string name="backup__backup_disabled_title">Το 2FAS Backup θα απενεργοποιηθεί για την προστασία της ακεραιότητάς του</string>
@@ -315,7 +315,7 @@
     <string name="camera__camera_unavailable_title">Η κάμερα δεν είναι διαθέσιμη λόγω υπερφόρτωσης του συστήματος. Δοκιμάστε να επανεκκινήσετε τη συσκευή.</string>
     <string name="camera__cant_initialize_camera_general">Δεν είναι δυνατή η εκκίνηση της κάμερας. Δοκιμάστε να επανεκκινήσετε τη συσκευή</string>
     <string name="camera__cant_initialize_camera_split_view">Δεν είναι δυνατή η προετοιμασία της κάμερας σε λειτουργία Split View. Ανοίξτε την εφαρμογή σε πλήρη οθόνη και δοκιμάστε ξανά</string>
-    <string name="restore__how_to_restore">Πώς να επαναφέρετε την εφαρμογή 2FAS?</string>
+    <string name="restore__how_to_restore">Πώς να επαναφέρετε την εφαρμογή 2FAS;</string>
     <string name="restore__application_restoration">Αποκατάσταση εφαρμογής</string>
     <!-- restore_if_you_forgotten -->
     <string name="restore__reset_Pin_title">Εάν έχετε ξεχάσει το PIN ή θέλετε να επαναφέρετε την εφαρμογή 2FAS, πρέπει να εγκαταστήσετε ξανά την εφαρμογή.</string>
@@ -323,7 +323,7 @@
     <string name="restore__backup_advice">Λάβετε υπόψη ότι εάν δεν έχετε αντίγραφο ασφαλείας και επαναφέρετε την εφαρμογή, θα χάσετε την πρόσβαση σε όλους τους κωδικούς σας. Και επομένως, πρόσβαση σε όλους τους λογαριασμούς σας που είναι ασφαλισμένοι με 2FA.</string>
     <!-- restore_if_you_have_backup -->
     <string name="restore__backup_title">Εάν έχετε αντίγραφο ασφαλείας, χαλαρώστε, θα μπορείτε να επαναφέρετε όλους τους κωδικούς σας.</string>
-    <string name="backup__cloud_backup">Cloud Backup</string>
+    <string name="backup__cloud_backup">Αντίγραφο ασφαλείας στο Cloud</string>
     <string name="backup__icloud_sync">iCloud Sync</string>
     <string name="backup__section_description">ΣΥΝΙΣΤΑΤΑΙ: Το iCloud Sync διατηρεί τα token σας ασφαλή στο Apple iCloud σε περίπτωση απώλειας ή βλάβης της συσκευής σας. Κρατήστε το ενεργοποιημένο.</string>
     <string name="backup__file_backup">Δημιουργία αντιγράφων ασφαλείας αρχείων</string>
@@ -331,7 +331,7 @@
     <string name="backup__file_backup_offline_title">Χρησιμοποιήστε το File Backup για δημιουργία αντιγράφων ασφαλείας εκτός σύνδεσης των token σας.</string>
     <string name="backup__backup_removal">Αφαίρεση αντιγράφων ασφαλείας</string>
     <string name="backup__delete_2fas_backup">Διαγραφή αντιγράφων ασφαλείας 2FAS</string>
-    <string name="backup__warning_introduction">Προειδοποίηση! Εάν διαγράψετε το 2FAS Backup, θα διαγράψετε επίσης όλα τα διακριτικά από άλλες συσκευές που έχουν συγχρονιστεί με αυτόν τον λογαριασμό. Για να διατηρήσετε τα διακριτικά σε άλλες συσκευές, βεβαιωθείτε ότι έχετε απενεργοποιήσει το 2FAS Backup πριν από τη διαγραφή.</string>
+    <string name="backup__warning_introduction">Προειδοποίηση! Εάν διαγράψετε το 2FAS Backup, θα διαγράψετε επίσης όλα τα tokens από άλλες συσκευές που έχουν συγχρονιστεί με αυτόν τον λογαριασμό. Για να διατηρήσετε τα tokens σε άλλες συσκευές, βεβαιωθείτε ότι έχετε απενεργοποιήσει το 2FAS Backup πριν από τη διαγραφή.</string>
     <!-- backup__i_want_to_delete -->
     <string name="backup__delete_title">Θέλω να διαγράψω το Backup</string>
     <string name="backup__export_to_backup_file">Εξαγωγή αντιγράφων ασφαλείας σε αρχείο</string>
@@ -339,7 +339,7 @@
     <string name="backup__import_file_title">Μπορείτε να εισάγετε εξαγόμενα αρχεία σε άλλες συσκευές με την εφαρμογή 2FAS</string>
     <string name="backup__export_to_file">Εξαγωγή σε αρχείο</string>
     <string name="backup__verify_pin">Επαλήθευση PIN</string>
-    <string name="backup__save_file">Αποθηκεύσετε το αρχείο</string>
+    <string name="backup__save_file">Αποθήκευση αρχείου</string>
     <string name="backup__import_backup_file">Εισαγωγή αρχείου αντιγράφου ασφαλείας</string>
     <!-- backup__youre_goint_to_import_backup -->
     <string name="backup__import_other_devices">Πρόκειται να εισαγάγετε ένα αρχείο αντιγράφου ασφαλείας που περιέχει</string>
@@ -351,7 +351,7 @@
     <string name="backup__services_merge_title">Οι υπηρεσίες από το αρχείο θα συγχωνευθούν με αυτές της εφαρμογής σας</string>
     <string name="backup__no_new_services_error">Είτε αυτό το αρχείο είναι κενό είτε όλες οι υπηρεσίες εντός είναι ήδη διαθέσιμες στην εφαρμογή</string>
     <string name="backup__update_required_to_import_title">Θα χρειαστείτε μια νέα έκδοση της εφαρμογής για να εισαγάγετε τα περιεχόμενα αυτού του αρχείου. Μπορείτε να βρείτε την πιο πρόσφατη έκδοση στο App Store</string>
-    <string name="backup__cant_read_file_error">Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου. Μπορεί να καταστραφεί ή παρουσιάστηκε σφάλμα κατά την προσπάθεια πρόσβασης σε αυτό. Επιλέξτε ένα άλλο</string>
+    <string name="backup__cant_read_file_error">Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου. Μπορεί να έχει καταστραφεί ή παρουσιάστηκε σφάλμα κατά την προσπάθεια πρόσβασης σε αυτό. Επιλέξτε ένα άλλο</string>
     <string name="backup__password">Κωδικός πρόσβασης</string>
     <string name="backup__repeat_password">Επαναλάβετε τον κωδικό πρόσβασης</string>
     <string name="backup__incorrect_character_error">Λανθασμένος χαρακτήρας. Χρησιμοποιήστε μόνο γράμματα A-Z, a-z, ψηφία και ειδικούς χαρακτήρες: -_/!#$%&amp;+*~@?=^.,\'(){}[]:;&lt;&gt;|</string>
@@ -380,7 +380,7 @@
     <string name="color__turquoise">Τυρκουάζ</string>
     <string name="color__green">Πράσινο</string>
     <string name="color__red">Κόκκινο</string>
-    <string name="color__orange">Πορτοκάλι</string>
+    <string name="color__orange">Πορτοκαλί</string>
     <string name="color__yellow">Κίτρινο</string>
     <string name="settings__knowledge">Γνώση</string>
     <string name="settings__support_and_share">Υποστήριξη και Κοινοποίηση</string>
@@ -392,55 +392,55 @@
     <string name="settings__version">Έκδοση εφαρμογής %s</string>
     <string name="settings__no_limit">Κανένα όριο</string>
     <string name="settings__pin_code">Κωδικός PIN</string>
-    <string name="settings__app_security">Ασφάλεια εφαρμογών</string>
+    <string name="settings__app_security">Ασφάλεια εφαρμογής</string>
     <string name="settings__app_blocking">Ρυθμίσεις κλειδώματος</string>
     <string name="settings__face_id">Face ID</string>
     <string name="settings__touch_id">Touch ID</string>
     <!-- settings__how_many_attempts_header -->
     <string name="settings__too_many_attempts_header">Αποκλεισμός μετά από X αποτυχημένες προσπάθειες:</string>
     <string name="settings__how_many_attempts_footer">Επιλέξτε τον μέγιστο αριθμό ανεπιτυχών προσπαθειών εισαγωγής του κωδικού πρόσβασης πριν κλειδώσετε την εφαρμογή (ο χρόνος κλειδώματος μπορεί να αλλάξει παρακάτω).</string>
-    <string name="settings__block_for">Ώρα κλειδώματος</string>
+    <string name="settings__block_for">Χρόνος κλειδώματος</string>
     <string name="settings__3_minutes">3 λεπτά</string>
     <string name="settings__5_minutes">5 λεπτά</string>
     <string name="settings__10_minutes">10 λεπτά</string>
-    <string name="settings__limit_of_trials">Max αποτυχημένες προσπάθειες</string>
+    <string name="settings__limit_of_trials">Μέγιστες αποτυχημένες προσπάθειες</string>
     <string name="settings__pin_4_digits">4-ψήφιος κωδικός</string>
     <string name="settings__pin_6_digits">6-ψήφιος κωδικός</string>
     <string name="settings__biometric_authentication">Βιομετρικός έλεγχος ταυτότητας</string>
     <string name="settings__donations">Δωρεές</string>
     <string name="settings__donate_twofas">Κάντε δωρεά στο 2FAS</string>
     <string name="new_version__new_version_title">Νέα έκδοση</string>
-    <string name="new_version__new_version_message_ios">Μια νέα έκδοση του 2FAS είναι διαθέσιμη στο AppStore. Κάντε ενημέρωση τώρα!</string>
+    <string name="new_version__new_version_message_ios">Μια νέα έκδοση του 2FAS είναι διαθέσιμη στο App Store. Κάντε ενημέρωση τώρα!</string>
     <string name="new_version__update_action">Ενημέρωση τώρα</string>
     <!-- new_version__skip_action -->
-    <string name="new_version__skip_title">Παράλειψε αυτή την εκδοχή</string>
+    <string name="new_version__skip_title">Παράλειψη αυτής της έκδοσης</string>
     <!-- new_version__later_action -->
     <string name="new_version__update_later">Ενημέρωση αργότερα</string>
     <string name="browser__browser_extension">Επέκταση προγράμματος περιήγησης</string>
-    <string name="browser__info_title">2FAS Web Browser extension</string>
+    <string name="browser__info_title">Επέκταση προγράμματος περιήγησης 2FAS Auth</string>
     <string name="browser__info_description_first">Εγκαταστήστε την επέκταση προγράμματος περιήγησης 2FAS στον υπολογιστή σας.</string>
-    <string name="browser__info_description_second">Σύζευξε το με την εφαρμογή 2FAS.</string>
+    <string name="browser__info_description_second">Κάντε σύζευξη με την εφαρμογή 2FAS.</string>
     <string name="browser__more_info">Περισσότερες πληροφορίες:</string>
     <string name="browser__more_info_link_title">2fas.com/be</string>
     <string name="browser__pair_with_web_browser">Σύζευξη με πρόγραμμα περιήγησης ιστού</string>
     <string name="browser__more_info_link">https://www.2fas.com/be</string>
     <string name="browser__pairing_successful_title">Επιτυχής σύζευξη!</string>
-    <string name="browser__pairing_successful_description">Το 2FAS θα σας στέλνει μια ειδοποίηση Push κάθε φορά που συνδέεστε στις ηλεκτρονικές υπηρεσίες σας χρησιμοποιώντας αυτό το πρόγραμμα περιήγησης ιστού. Δεν θα χρειάζεται πλέον να πληκτρολογείτε ξανά τα διακριτικά σας για κάθε χρήση.</string>
+    <string name="browser__pairing_successful_description">Το 2FAS θα σας στέλνει μια ειδοποίηση Push κάθε φορά που συνδέεστε στις ηλεκτρονικές υπηρεσίες σας χρησιμοποιώντας αυτό το πρόγραμμα περιήγησης ιστού. Δεν θα χρειάζεται πλέον να πληκτρολογείτε ξανά τα tokens σας για κάθε χρήση.</string>
     <string name="browser__pairing_failed_title">Η σύζευξη απέτυχε :(</string>
     <string name="browser__pairing_failed_description">Αυτός ο κωδικός QR δεν αναγνωρίστηκε, και το 2FAS δεν μπόρεσε να συνδέσει αυτήν τη συσκευή με την επέκταση περιήγησης. Παρακαλώ δοκιμάστε ξανά.</string>
     <!-- browser__pairing_already_paired_title -->
-    <string name="browser__already_paired_title">Ήδη ζευγαρωμένο!</string>
+    <string name="browser__already_paired_title">Έχει ήδη γίνει σύζευξη!</string>
     <!-- browser__pairing_already_paired_description -->
     <string name="browser__already_paired_description">Αυτή η Επέκταση Περιήγησης είναι ήδη συνδεδεμένη με αυτήν τη συσκευή.</string>
     <string name="browser__contact_support">Επικοινωνήστε με την υποστήριξη</string>
     <string name="browser__pairing_with_browser">Σύζευξη με πρόγραμμα περιήγησης</string>
     <!-- browser__paired_devices -->
     <string name="browser__paired_devices_browser_title">Συζευγμένες συσκευές (προγράμματα περιήγησης ιστού)</string>
-    <string name="browser__add_new">Προσθεσε νεο</string>
+    <string name="browser__add_new">Προσθήκη νέου</string>
     <!-- browser__this_device -->
     <string name="browser__this_device_name">Ψευδώνυμο συσκευής</string>
     <string name="browser__device_name">Ψευδώνυμο συσκευής</string>
-    <string name="browser__name">Ονομα</string>
+    <string name="browser__name">Όνομα</string>
     <string name="browser__this_device_footer">Αυτό το ψευδώνυμο θα σας βοηθήσει να αναγνωρίσετε αυτήν τη συσκευή μεταξύ άλλων συσκευών που έχουν συνδεθεί με την επέκταση περιήγησης του 2FAS.</string>
     <string name="browser__browser_extension_settings">Ρυθμίσεις επεκτάσεων προγράμματος περιήγησης</string>
     <string name="browser__unkown_name">&lt;UNKOWN_NAME&gt;</string>
@@ -451,16 +451,16 @@
     <string name="browser__code_failure">Σφάλμα κατά την αποστολή του κωδικού. %s</string>
     <string name="browser__deleting_paired_device_title">Διαγραφή συζευγμένης συσκευής</string>
     <string name="browser__deleting_paired_device_content">Είστε βέβαιοι ότι θέλετε να διαγράψετε τη συζευγμένη συσκευή;</string>
-    <string name="browser__pairing_date">Ημερομηνία ζευγαρώματος</string>
+    <string name="browser__pairing_date">Ημερομηνία σύζευξης</string>
     <string name="browser__forget_this_browser">Ξεχάστε αυτό το πρόγραμμα περιήγησης ιστού</string>
     <!-- browser__service_is_paired_list_description -->
-    <string name="browser__paired_domains_list_title">Λίστα ζευγοποιημένων τομέων.</string>
+    <string name="browser__paired_domains_list_title">Λίστα συζευγμένων τομέων.</string>
     <string name="browser__deleting_extension_pairing_title">Κατάργηση τομέα;</string>
     <string name="browser__deleting_extension_pairing_content">Την επόμενη φορά που θα χρησιμοποιήσετε την επέκταση περιήγησης για να συνδεθείτε στο %s, θα σας ζητηθεί να συνδέσετε ξανά αυτόν τον τομέα.</string>
-    <string name="browser__push_notifications_title">Push Notifications</string>
-    <string name="browser__push_notifications_content">Για πρόσβαση σε λειτουργίες όπως η εφαρμογή Επέκταση προγράμματος περιήγησης χρειάζεται πρόσβαση στις Ειδοποιήσεις Push. Μπορείτε να αλλάξετε αυτήν τη ρύθμιση ανά πάσα στιγμή στις Ρυθμίσεις συστήματος.</string>
+    <string name="browser__push_notifications_title">Ειδοποιήσεις Push</string>
+    <string name="browser__push_notifications_content">Για πρόσβαση σε λειτουργίες όπως η Επέκταση προγράμματος περιήγησης, η εφαρμογή χρειάζεται πρόσβαση στις Ειδοποιήσεις Push. Μπορείτε να αλλάξετε αυτήν τη ρύθμιση ανά πάσα στιγμή στις Ρυθμίσεις συστήματος.</string>
     <string name="browser__request_expired">Το αίτημα έληξε</string>
-    <string name="browser__2fa_token_request_title">2FA Token Request</string>
+    <string name="browser__2fa_token_request_title">Αίτημα token 2FA</string>
     <!-- ADD A SPACE AT THE END! -->
     <string name="browser__2fa_token_request_content">Θέλετε να μοιραστείτε το token 2FA για\u0020</string>
     <string name="notifications__no_notifications">Δεν υπάρχουν ειδοποιήσεις</string>
@@ -470,35 +470,35 @@
     <string name="backup__google_drive_disabled_title">Το Google Drive έχει απενεργοποιηθεί από τον χρήστη</string>
     <string name="backup__update_required_to_import_title_2">Θα χρειαστείτε μια νέα έκδοση της εφαρμογής για να εισάγετε τα περιεχόμενα αυτού του αρχείου. Μπορείτε να βρείτε την πιο πρόσφατη έκδοση στο Google Store.</string>
     <string name="tokens__qr_code_leads_to_google_store">Αυτός ο κωδικός QR σας κατευθύνει στο Google Play Store.</string>
-    <string name="introduction__page_4_content_android">Τα token σας αποθηκεύονται εκτός σύνδεσης μέσω του αποθηκευτικού χώρου της συσκευής, επομένως θυμηθείτε να δημιουργήσετε αντίγραφα ασφαλείας των υπηρεσιών σας! Χρησιμοποιήστε τον κωδικό πρόσβασης Google Drive Sync και PIN για προστασία από μη εξουσιοδοτημένη πρόσβαση και ζημιά στη συσκευή.</string>
+    <string name="introduction__page_4_content_android">Τα token σας αποθηκεύονται εκτός σύνδεσης μέσω του αποθηκευτικού χώρου της συσκευής, επομένως θυμηθείτε να δημιουργήσετε αντίγραφα ασφαλείας των υπηρεσιών σας! Χρησιμοποιήστε το Google Drive Sync και έναν κωδικό PIN για προστασία από μη εξουσιοδοτημένη πρόσβαση και ζημιά στη συσκευή.</string>
     <string name="new_version__new_version_message_android">Μια νέα έκδοση του 2FAS είναι διαθέσιμη στο Google Store. Κάντε ενημέρωση τώρα!</string>
     <string name="security_error_no_match">Ο Κωδικός PIN δεν ταιριάζει! Παρακαλώ δοκιμάστε ξανά.</string>
     <string name="settings_developer_options">Επιλογές προγραμματιστή</string>
     <string name="settings__external_import">Εισαγωγή tokens</string>
     <string name="settings__browser_extension_result_toolbar_title">Αποτέλεσμα σύζευξης</string>
     <string name="tokens__caution">ΠΡΟΣΟΧΗ</string>
-    <string name="tokens__qr_point_and_scan_again">Στρέψτε την κάμερα σας προς τον σωστό QR κώδικα και σαρώστε ξανά.</string>
+    <string name="tokens__qr_point_and_scan_again">Στρέψτε την κάμερα σας προς τον σωστό κωδικό QR και σαρώστε ξανά.</string>
     <string name="tokens__service_unsaved_changes">Θέλετε να απορρίψετε τις αλλαγές σας;</string>
     <string name="tokens__service_unsaved_changes_title">Μη αποθηκευμένες αλλαγές</string>
     <string name="tokens__service_key_invalid_format">Το κλειδί έχει μη έγκυρη μορφή</string>
-    <string name="intent_error_no_gallery_app">Σφάλμα συστήματος! Δεν υπάρχει εφαρμογή gallery συστήματος.</string>
+    <string name="intent_error_no_gallery_app">Σφάλμα συστήματος! Δεν υπάρχει εφαρμογή συλλογής συστήματος.</string>
     <string name="gdrive_permission_title">Άδεια Google Drive</string>
     <string name="gdrive_permission_msg">Χρειαζόμαστε άδεια από το Google Drive για να αποθηκεύσουμε τα αντίγραφα ασφαλείας στα δεδομένα της εφαρμογής.</string>
     <string name="gdrive_internet_title">Απαιτείται σύνδεση στο διαδίκτυο</string>
-    <string name="gdrive_internet_msg">Για να συγχρονιστείτε με το Google, πρέπει συνδεθείτε στο διαδίκτυο.</string>
-    <string name="gdrive_wipe_internet_msg">Για να ανακληθεί η πρόσβαση στο Google Drive, πρέπει συνδεθείτε στο διαδίκτυο.</string>
+    <string name="gdrive_internet_msg">Για να συγχρονιστείτε με το Google, πρέπει να συνδεθείτε στο διαδίκτυο.</string>
+    <string name="gdrive_wipe_internet_msg">Για να ανακληθεί η πρόσβαση στο Google Drive, πρέπει να συνδεθείτε στο διαδίκτυο.</string>
     <string name="backup_explanation_msg">Αποθηκεύστε και συγχρονίστε αυτόματα το αντίγραφο ασφαλείας σας στον κρυφό φάκελο του Google Drive σας. Αυτός ο φάκελος είναι προσβάσιμος μόνο από την εφαρμογή 2FAS.</string>
     <string name="backup_error_unknown">Συνέβη ένα σφάλμα κατά τον συγχρονισμό του αντιγράφου ασφαλείας. Παρακαλώ επανεκκινήστε την εφαρμογή μετά από λίγα λεπτά και δοκιμάστε ξανά.</string>
     <string name="backup_error_encrypt_unknown">Συνέβη ένα σφάλμα κατά την κρυπτογράφηση του αντιγράφου ασφαλείας. Καθορίστε ξανά τον κωδικό πρόσβασης σας.</string>
     <string name="backup_error_decrypt_unknown">Παρουσιάστηκε σφάλμα κατά την αποκρυπτογράφηση αντιγράφων ασφαλείας. Ορίστε ξανά τον κωδικό πρόσβασής σας.</string>
-    <string name="backup__google_drive_problem_title">Υπάρχει πρόβλημα με το iCloud. Ελέγξτε τις ρυθμίσεις του συστήματος.</string>
+    <string name="backup__google_drive_problem_title">Υπάρχει πρόβλημα με το Google Drive. Ελέγξτε τις ρυθμίσεις του συστήματος.</string>
     <string name="backup_error_auth">Υπήρξε πρόβλημα με τα δικαιώματα λογαριασμού Google Drive σας. Δοκιμάστε να ενεργοποιήσετε και να απενεργοποιήσετε τον συγχρονισμό.</string>
     <string name="backup_error_no_password">Το αντίγραφο ασφαλείας σας προστατεύεται με κωδικό πρόσβασης. Ενεργοποιήστε το και πληκτρολογήστε τον κωδικό πρόσβασής σας.</string>
     <string name="backup_error_wrong_password">Το αντίγραφο ασφαλείας σας προστατεύεται με κωδικό πρόσβασης, αλλά ο παρεχόμενος κωδικός πρόσβασης είναι λάθος. Ενεργοποιήστε το και πληκτρολογήστε τον κωδικό πρόσβασής σας.</string>
     <string name="customization_service_assignment">Ανάθεση υπηρεσίας</string>
     <string name="customization_personalization">Προσωποποίηση</string>
     <string name="customization_change_brand">Αλλαγή σήμανσης</string>
-    <string name="customization_advanced">Προχωρημένος</string>
+    <string name="customization_advanced">Για προχωρημένους</string>
     <string name="customization_request_icon">Ζητήστε ένα εικονίδιο</string>
     <string name="customization_edit_label">Επεξεργασία ετικέτας</string>
     <string name="groups_delete_msg">Είστε σίγουρος ότι θέλετε να διαγράψετε αυτήν την ομάδα;</string>
@@ -509,7 +509,7 @@
     <string name="backup_notice_later">Ίσως αργότερα</string>
     <string name="backup_notice_cta">Ενεργοποίηση</string>
     <string name="widgets_empty_msg">Δεν έχουν προστεθεί υπηρεσίες.</string>
-    <string name="backup__section_description_google">ΣΥΝΙΣΤΑΤΑΙ: Το Google Drive Sync διατηρεί τα διακριτικά σας ασφαλή στο Google Drive σε περίπτωση απώλειας ή βλάβης της συσκευής σας. Κρατήστε το ενεργοποιημένο.</string>
+    <string name="backup__section_description_google">ΣΥΝΙΣΤΑΤΑΙ: Το Google Drive Sync διατηρεί τα tokens σας ασφαλή στο Google Drive σε περίπτωση απώλειας ή βλάβης της συσκευής σας. Κρατήστε το ενεργοποιημένο.</string>
     <string name="backup_turn_off_title">Απενεργοποίηση συγχρονισμού με το Google Drive;</string>
     <string name="backup_turn_off_msg1">Τα Tokens 2FA θα παραμείνουν σε αυτήν τη συσκευή και στο Google Drive σας, αλλά δεν θα συγχρονιστούν. Θα αποσυνδεθείτε επίσης από τον Λογαριασμό σας Google.</string>
     <string name="backup_turn_off_msg2">Να θυμάστε, σε περίπτωση απώλειας ή βλάβης αυτής της συσκευής ή αφαίρεσης της εφαρμογής, ενδέχεται να μην μπορείτε να ανακτήσετε τα tokens σας, και θα χάσετε την πρόσβαση στους online λογαριασμούς που προστατεύονται από το 2FA.</string>
@@ -521,7 +521,7 @@
     <string name="browser_extension_result_success_description">Το 2FAS θα σας στέλνει ειδοποιήσεις PUSH κάθε φορά που συνδέεστε στις υπηρεσίες σας στο διαδίκτυο χρησιμοποιώντας αυτόν τον περιηγητή. Δεν θα χρειάζεται πλέον να ξαναπληκτρολογείτε τα tokens σας για κάθε χρήση.</string>
     <string name="browser_extension_browser_dialog">Όνομα περιηγητή</string>
     <string name="biometric_dialog_auth_title">Πιστοποίηση</string>
-    <string name="biometric_dialog_auth_subtitle">Χρησιμοποιήστε τo βιομετρικό πιστοποιητικό\n σας.</string>
+    <string name="biometric_dialog_auth_subtitle">Χρησιμοποιήστε το βιομετρικό πιστοποιητικό σας.</string>
     <string name="about_licenses">Άδειες ανοικτού κώδικα</string>
     <string name="externalimport_description">Μπορείτε να εισάγετε τα tokens σας στο 2FAS από διάφορες εφαρμογές. Επιλέξτε μια εφαρμογή από τη λίστα και ακολουθήστε τις οδηγίες.</string>
     <string name="externalimport_select_app">Επιλέξτε εφαρμογή</string>
@@ -534,9 +534,9 @@
     <string name="commons__search">Αναζήτηση</string>
     <string name="errors__no_app">Δεν υπάρχει εφαρμογή που υποστηρίζει αυτόν τον σύνδεσμο.</string>
     <string name="permissions__camera_permission">Άδεια Κάμερας</string>
-    <string name="permissions__camera_permission_description">Απαιτείται άδεια για την κάμερα για τη σάρωση των QR Codes. Αν θέλετε να χρησιμοποιήσετε αυτή τη δυνατότητα, πηγαίνετε στις Πληροφορίες Εφαρμογής και άδειες και ενεργοποιήστε την Κάμερα.</string>
+    <string name="permissions__camera_permission_description">Απαιτείται άδεια για την κάμερα για τη σάρωση των κωδικών QR. Αν θέλετε να χρησιμοποιήσετε αυτή τη δυνατότητα, πηγαίνετε στις Πληροφορίες Εφαρμογής και άδειες και ενεργοποιήστε την Κάμερα.</string>
     <string name="security__disable_pin">Απενεργοποίηση του Κωδικού PIN</string>
-    <string name="security__enter_your_new_pin">Παρακαλώ εισάγετε τον νέο σας PIN για το %s</string>
+    <string name="security__enter_your_new_pin">Παρακαλώ εισάγετε το νέο σας %s PIN</string>
     <string name="security__pin_error_incorrect">Ο Κωδικός PIN είναι εσφαλμένος! Παρακαλώ δοκιμάστε ξανά.</string>
     <string name="settings__biometrics">Βιομετρικά</string>
     <string name="settings__support">Υποστήριξη 2FAS</string>
@@ -548,18 +548,18 @@
     <string name="settings__theme_option_dark">Σκοτεινό θέμα</string>
     <string name="settings__theme_option_light">Φωτεινό θέμα</string>
     <string name="tokens__copied_clipboard">Το token αντιγράφηκε στο πρόχειρο!</string>
-    <string name="tokens__next_copied_clipboard">Το επόμενο token αντιγράφτηκε στο πρόχειρο!</string>
+    <string name="tokens__next_copied_clipboard">Το επόμενο token αντιγράφηκε στο πρόχειρο!</string>
     <string name="tokens__do_you_really_want_to_remove_all_devices">Θέλετε να διαγράψετε οριστικά αυτήν την υπηρεσία 2FA;</string>
     <string name="tokens__fab_addmanually">Προσθήκη χειροκίνητα</string>
     <string name="tokens__qr_does_not_work">Αυτός ο κωδικός QR δεν λειτουργεί!</string>
     <!-- Could not read QR code from the image! -->
-    <string name="tokens__qr_read_image_failed">Δεν ήταν δυνατή η ανάγνωση του QR κώδικα από την εικόνα!</string>
+    <string name="tokens__qr_read_image_failed">Δεν ήταν δυνατή η ανάγνωση του κωδικού QR από την εικόνα!</string>
     <string name="tokens__qr_read_image_try_again">Δοκιμάστε να επιλέξετε μια διαφορετική εικόνα.</string>
     <string name="tokens__remove_it_forever">Διαγραφή υπηρεσίας για πάντα</string>
     <!-- Service could not be added, Service Key is invalid. Try again. -->
-    <string name="tokens__service_add_error">Η υπηρεσία δεν μπορεί να προστεθεί επειδή το Κρυφό Κλειδί δεν είναι έγκυρο. Δοκιμάστε ξανά.</string>
+    <string name="tokens__service_add_error">Η υπηρεσία δεν μπορεί να προστεθεί επειδή το Μυστικό Κλειδί δεν είναι έγκυρο. Δοκιμάστε ξανά.</string>
     <!-- A service with this Service Key already exists. Do you want to override it? -->
-    <string name="tokens__service_already_exists">Υπάρχει ήδη μια υπηρεσία με αυτό το Κρυφό Κλειδί. Θέλετε να το αντικαταστήσετε;</string>
+    <string name="tokens__service_already_exists">Υπάρχει ήδη μια υπηρεσία με αυτό το Μυστικό Κλειδί. Θέλετε να την αντικαταστήσετε;</string>
     <string name="tokens__service_key_invalid_characters">Το κλειδί περιέχει μη έγκυρους χαρακτήρες.</string>
     <string name="tokens__show_service_key">Εμφάνιση μυστικού κλειδιού</string>
     <!-- Your Service Key is protected. Please add PIN or Fingerprint lock in order to see it. -->
@@ -569,7 +569,7 @@
     <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Θα είναι αδύνατο να συνδεθείτε στον λογαριασμό σας %1$s χωρίς αυτό το token, όσο έχετε ενεργοποιημένη τη διπλή πιστοποίηση για %2$s.\n\nΔεν θα μπορείτε να επαναφέρετε αυτό το token από τον κάδο απορριμμάτων 2FAS.</string>
     <string name="import_ga_success">Οι υπηρεσίες εισήχθησαν με επιτυχία!</string>
     <!-- You need active Internet connection in order to sync your backup. Please turn on your network connection and try again. -->
-    <string name="backup_error_network">Χρειάζεστε μια ενεργή σύνδεση στο διαδίκτυο για να συγχρονίσετε το αντίγραφο ασφαλείας σας. Παρακαλώ \nενεργοποιήστε τη σύνδεση δικτύου και δοκιμάστε ξανά.</string>
+    <string name="backup_error_network">Χρειάζεστε μια ενεργή σύνδεση στο διαδίκτυο για να συγχρονίσετε το αντίγραφο ασφαλείας σας. Παρακαλώ ενεργοποιήστε τη σύνδεση δικτύου και δοκιμάστε ξανά.</string>
     <string name="update_app_title">Ενημερώστε την εφαρμογή.</string>
     <!-- Please update to the newest 2FAS version, to get all features and maintain high security level. -->
     <string name="update_app_msg">Παρακαλώ ενημερώστε στην πιο πρόσφατη έκδοση του 2FAS για να έχετε όλες τις λειτουργίες και να διατηρήσετε ένα υψηλό επίπεδο ασφαλείας.</string>
@@ -602,15 +602,15 @@
     <string name="browser__scan_error_dialog_title">Σφάλμα</string>
     <!-- Scanned QR code has unsupported format. Please try again. -->
     <string name="browser__scan_error_dialog_msg_invalid_code">Ο σαρωμένος κωδικός QR έχει μη υποστηριζόμενη μορφή. Παρακαλώ προσπαθήστε ξανά.</string>
-    <string name="browser__scan_error_dialog_msg_unknown">Άγνωστο σφάλμα κατά τη σάρωση του QR κώδικα. Παρακαλώ δοκιμάστε ξανά.</string>
+    <string name="browser__scan_error_dialog_msg_unknown">Άγνωστο σφάλμα κατά τη σάρωση του κωδικού QR. Παρακαλώ δοκιμάστε ξανά.</string>
     <string name="biometric_dialog_auth_cancel">Χρησιμοποιήστε τον Κωδικό PIN αυτή τη φορά</string>
     <string name="biometric_dialog_setup_title">Ενεργοποίηση πιστοποίησης</string>
     <string name="biometric_dialog_setup_cancel">Ακύρωση</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
-    <string name="settings__option_fingerprint_description">Για να ενεργοποιήσετε το Biometric Lock, πρέπει να ενεργοποιήσετε και να ορίσετε έναν Κωδικό PIN.</string>
+    <string name="settings__option_fingerprint_description">Για να ενεργοποιήσετε το Κλείδωμα βιομετρικών στοιχείων, πρέπει να ενεργοποιήσετε και να ορίσετε έναν Κωδικό PIN.</string>
     <string name="settings__block_for_footer">Επιλέξτε το χρονικό διάστημα για το οποίο η εφαρμογή θα είναι κλειδωμένη.</string>
     <string name="error__out_of_disk_space">Φαίνεται ότι είτε έχετε εξαντλήσει τον χώρο στον δίσκο τώρα, είτε μια τέτοια περίπτωση στο παρελθόν έβλαψε τη βάση δεδομένων.</string>
-    <string name="error__cloud_backup_newer_version">Ο συγχρονισμός στον cloud έχει μεταφερθεί στη νέα έκδοση. Ενημερώστε την εφαρμογή.</string>
+    <string name="error__cloud_backup_newer_version">Το αντίγραφο ασφαλείας στο Cloud έχει μεταφερθεί στη νέα έκδοση. Ενημερώστε την εφαρμογή.</string>
     <string name="error__cloud_backup_encrypted_not_supported">Η δημιουργία αντιγράφων ασφαλείας στο cloud είναι κρυπτογραφημένη. Ενημερώστε την εφαρμογή για να υποστηρίξει αυτήν τη δυνατότητα</string>
     <string name="extension__continue_to_app">Συνέχεια στην εφαρμογή</string>
     <string name="extension__cancel">Ακύρωση</string>
@@ -618,7 +618,7 @@
     <string name="extension__dismiss">Απόρριψη</string>
     <string name="extension__request_sent">Η αίτηση στάλθηκε.</string>
     <string name="extension__send_question_title">Να σταλεί το token;</string>
-    <string name="extension__send_question_content">%1$s Ζητήθηκε 2FAS token για %2$s</string>
+    <string name="extension__send_question_content">Ο %1$s ζήτησε 2FAS token για %2$s</string>
     <string name="extension__error_while_sending">Σφάλμα κατά την αποστολή του token.</string>
     <string name="extension__not_paired_title">Αυτός ο ιστότοπος δεν έχει συνδεθεί.</string>
     <string name="extension__not_paired_content">Ανοίξτε την εφαρμογή και επιλέξτε μια υπηρεσία για αυτόν τον τομέα.</string>
@@ -637,21 +637,21 @@
     <string name="settings__send_logs_error_server">Φαίνεται ότι υπάρχει πρόβλημα με τον διακομιστή μας. Αν συνεχίζεται, παρακαλώ επικοινωνήστε με την ομάδα υποστήριξης μας.</string>
     <string name="settings__send_logs_error_title">Η λειτουργία απέτυχε.</string>
     <string name="settings__send_logs_sent_title">Τα αρχεία καταγραφής στάλθηκαν.</string>
-    <string name="settings__send_logs_sent_description">Ευχαριστώ που επικοινώνησες. Θα τις αναλύσουμε το συντομότερο δυνατό.</string>
+    <string name="settings__send_logs_sent_description">Ευχαριστούμε που επικοινωνήσατε. Θα τα αναλύσουμε το συντομότερο δυνατό.</string>
     <string name="commons__send">Στείλε</string>
     <string name="settings__send_logs_title">Αποστολή καταγραφών</string>
     <string name="settings__send_logs_description_link">Ο κωδικός που παρέχεται από την ομάδα υποστήριξης συμπληρώθηκε αυτόματα. Θέλετε να στείλω τα αρχεία καταγραφής;</string>
     <string name="settings__send_logs_description_edit">Παρακαλώ εισάγετε ή επικολλήστε τον κωδικό που παρέχεται από την ομάδα υποστήριξης μας.</string>
     <string name="settings__send_logs">Στείλτε τα αρχεία καταγραφής.</string>
     <string name="settings__recommendation">Ρίξε μια ματιά σε αυτήν τη φανταστική εφαρμογή διπλού παράγοντα πιστοποίησης από το 2FAS: https://2fas.com</string>
-    <string name="settings__acknowledgements">Αναγνωρίσεις</string>
+    <string name="settings__acknowledgements">Ευχαριστίες</string>
     <string name="introduction__import_external_app">Εισαγωγή από εξωτερική εφαρμογή.</string>
     <plurals name="past_duration_seconds">
         <item quantity="one">Πριν από λίγο.</item>
-        <item quantity="other">Πριν από λίγα λεπτά.</item>
+        <item quantity="other">Πριν από λίγες στιγμές.</item>
     </plurals>
     <plurals name="past_duration_minutes">
-        <item quantity="one">Πριν από %d λεπτό\n</item>
+        <item quantity="one">Πριν από %d λεπτό</item>
         <item quantity="other">Πριν από %d λεπτά</item>
     </plurals>
     <plurals name="past_duration_hours">
@@ -674,18 +674,18 @@
     <string name="backup__export_result_success">Το αρχείο αποθηκεύτηκε με επιτυχία!</string>
     <string name="backup__share_result_failure">Δεν ήταν δυνατή η κοινή χρήση του αρχείου!</string>
     <string name="backup__enter_password_dialog_title">Πληκτρολογήστε τον κωδικό πρόσβασης</string>
-    <string name="backup__remove_password_msg">Εισαγάγετε τον εφεδρικό κωδικό πρόσβασης για να προχωρήσετε στην αφαίρεση.</string>
+    <string name="backup__remove_password_msg">Εισαγάγετε τον κωδικό αντιγράφου ασφαλείας για να προχωρήσετε στην αφαίρεση.</string>
     <string name="backup__revoke_google_access_msg">Εισαγάγετε τον κωδικό αντιγράφου ασφαλείας για να συνεχίσετε με την ανάκληση της πρόσβασης στο Google.</string>
     <string name="backup__synchronization_settings">Ρυθμίσεις συγχρονισμού.</string>
     <string name="backup__local_file_title">Τοπικό αρχείο.</string>
     <string name="backup__drive_title">Συγχρονισμός με το Google Drive.</string>
     <string name="backup__delete_file_title">Να διαγραφεί το αρχείο αντιγράφου ασφαλείας από το Google Drive;</string>
-    <string name="backup__delete_file_msg">Ο Συγχρονισμός Google θα απενεργοποιηθεί. Τα διακριτικά σας θα παραμείνουν τοπικά, αλλά η εφαρμογή 2FAS θα αποσυνδεθεί από τον Λογαριασμό σας Google σε αυτήν και σε άλλες συγχρονισμένες συσκευές σας.</string>
+    <string name="backup__delete_file_msg">Ο Συγχρονισμός Google θα απενεργοποιηθεί. Τα tokens σας θα παραμείνουν τοπικά, αλλά η εφαρμογή 2FAS θα αποσυνδεθεί από τον Λογαριασμό σας Google σε αυτήν και σε άλλες συγχρονισμένες συσκευές σας.</string>
     <string name="backup__sync_status_waiting">Αναμονή για συγχρονισμό</string>
     <string name="backup__sync_status_progress">Συγχρονισμός...</string>
     <string name="import_backup_msg1_encrypted">Πρόκειται να εισαγάγετε ένα κρυπτογραφημένο αρχείο αντιγράφου ασφαλείας.</string>
     <string name="externalimport__choose_json_cta">Επιλέξτε αρχείο JSON</string>
-    <string name="externalimport__aegis_msg">Εξαγάγετε τους λογαριασμούς σας από το Aegis σε ένα ανακρυπτογραφημένο αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Θυμηθείτε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
+    <string name="externalimport__aegis_msg">Εξαγάγετε τους λογαριασμούς σας από το Aegis σε ένα μη κρυπτογραφημένο αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Θυμηθείτε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
     <string name="externalimport__raivo_msg">Χρησιμοποιήστε την επιλογή \"Εξαγωγή OTPs σε αρχείο ZIP\" στις Ρυθμίσεις του Raivo, αποθηκεύστε ένα αρχείο ZIP, αποσυμπιέστε το και εισαγάγετε το αρχείο JSON χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\".</string>
     <string name="externalimport__no_tokens_msg">Ωστόσο, δεν υπάρχουν υπηρεσίες που μπορούν να εισαχθούν.</string>
     <string name="commons__try_again">Προσπάθησε ξανά</string>
@@ -698,14 +698,14 @@
     <string name="externalimport__raivo_success_msg">Αυτό το αρχείο JSON επιτρέπει την εισαγωγή tokens από το Raivo.</string>
     <string name="externalimport__read_error">Δεν ήταν δυνατή η ανάγνωση οποιουδήποτε token. Δοκιμάστε να επιλέξετε ένα διαφορετικό αρχείο.</string>
     <string name="settings__gd_sync_info">Υπενθύμιση συγχρονισμού Google Drive</string>
-    <string name="settings__gd_sync_disable_confirm">Είσαι σίγουρος? Χωρίς τον συγχρονισμό του Google Drive, δεν θα μπορείτε να επαναφέρετε τα tokens σας εάν χάσετε ή επαναφέρετε το τηλέφωνό σας!</string>
+    <string name="settings__gd_sync_disable_confirm">Είστε σίγουροι; Χωρίς τον συγχρονισμό του Google Drive, δεν θα μπορείτε να επαναφέρετε τα tokens σας εάν χάσετε ή επαναφέρετε το τηλέφωνό σας!</string>
     <string name="extension__code_sent_msg">Ο κωδικός στάλθηκε με επιτυχία</string>
     <string name="extension__code_sent_error_msg">Παρουσιάστηκε σφάλμα κατά την αποστολή του κωδικού</string>
     <string name="tokens__add_service_title">Προσθήκη νέας υπηρεσίας</string>
     <string name="tokens__customize_service_title">Προσαρμόστε την υπηρεσία</string>
     <string name="extension__services_suggested_header">Προτεινόμενα</string>
     <string name="extension__services_all_header">Όλες οι υπηρεσίες</string>
-    <string name="extension__services_other_header">Αλλες υπηρεσίες</string>
+    <string name="extension__services_other_header">Άλλες υπηρεσίες</string>
     <string name="settings__ssl_error_title">Σφάλμα SSL</string>
     <string name="settings__ssl_error_description">Παρουσιάστηκε ένα σφάλμα SSL και δεν είναι δυνατή η ασφαλής σύνδεση με τον διακομιστή. Βεβαιωθείτε ότι έχετε την τελευταία έκδοση της εφαρμογής ή δοκιμάστε να αλλάξετε το δίκτυο.</string>
     <string name="backup__import_error_file_size">Το αρχείο που προσπαθείτε να εισαγάγετε είναι πολύ μεγάλο. Το όριο μεγέθους είναι 10 MB.</string>
@@ -717,7 +717,7 @@
     <string name="errors__input_integer_number">Η είσοδος πρέπει να είναι ακέραιος αριθμός.</string>
     <string name="errors__input_number">Η είσοδος πρέπει να είναι ένας αριθμός.</string>
     <string name="errors__input_empty">Η είσοδος δεν μπορεί να είναι κενή.</string>
-    <string name="errors__input_too_long">Η είσοδος είναι πολύ μεγάλη. Limit: %d\n\n\n\n\n</string>
+    <string name="errors__input_too_long">Η είσοδος είναι πολύ μεγάλη. Όριο: %d</string>
     <string name="commons__best_match">Καλύτερη αντιστοιχία.</string>
     <string name="settings__enable_crashlytics">Στείλτε ανώνυμες αναφορές κρασαρίσματος.</string>
     <string name="settings__enable_crashlytics_description">Στείλτε ανώνυμες αναφορές κρασαρίσματος για να βοηθήσετε το 2FAS να εντοπίσει και να λύσει προβλήματα στην εφαρμογή (απαιτείται επανεκκίνηση της εφαρμογής).</string>
@@ -730,23 +730,23 @@
     <string name="settings__list_style_option_default">Προεπιλογή</string>
     <string name="settings__list_style_option_compact">Συμπαγές</string>
     <string name="externalimport_lastpass">LastPass</string>
-    <string name="externalimport__lastpass_msg">Εξαγάγετε τους λογαριασμούς σας από το LastPass σε ένα ανακρυπτογραφημένο αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Θυμηθείτε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
+    <string name="externalimport__lastpass_msg">Εξαγάγετε τους λογαριασμούς σας από το LastPass σε ένα μη κρυπτογραφημένο αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Θυμηθείτε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
     <string name="settings__about_crash_optout_title">Αναφορές κρασαρίσματος.</string>
     <string name="externalimport__lastpass_title">Εισαγωγή 2FA tokens από την εφαρμογή LastPass.</string>
     <string name="externalimport__lastpass_success_msg">Αυτό το αρχείο JSON επιτρέπει την εισαγωγή των tokens από το LastPass.</string>
     <string name="externalimport__info_lastpass_title">Εισάγετε τα tokens από το LastPass.</string>
     <string name="externalimport__info_aegis_title">Εισάγετε τα tokens από το Aegis.</string>
     <string name="externalimport__info_raivo_title">Εισάγετε τα tokens από το Raivo OTP.</string>
-    <string name="externalimport__info_google_authenticator_title">Εισάγετε τα token από το Google Authenticator.\n</string>
+    <string name="externalimport__info_google_authenticator_title">Εισάγετε τα token από το Google Authenticator.</string>
     <!-- Counter eg.: "25s" -->
     <string name="time_unit_seconds_short">s</string>
     <string name="tokens__add_title">Συνδέστε την υπηρεσία με το 2FAS.</string>
-    <string name="tokens__add_description">Στρέψτε την κάμερά σας προς την οθόνη για να τραβήξετε τον κωδικό QR.</string>
-    <string name="tokens__add_other_methods">Άλλες μεθόδοι.</string>
+    <string name="tokens__add_description">Στρέψτε την κάμερά σας προς την οθόνη για να σαρώσετε τον κωδικό QR.</string>
+    <string name="tokens__add_other_methods">Άλλες μέθοδοι.</string>
     <string name="tokens__add_enter_manual">Εισαγάγετε το μυστικό κλειδί χειροκίνητα.</string>
     <string name="tokens__add_from_gallery">Μεταφορτώστε το στιγμιότυπο με τον κωδικό QR.</string>
     <string name="tokens__add_success_title">Σχεδόν έτοιμο!</string>
-    <string name="tokens__add_success_description">Για να ολοκληρώσετε τον συνδυασμό της υπηρεσίας, πρέπει να ξαναπληκτρολογήσετε αυτό το token.</string>
+    <string name="tokens__add_success_description">Για να ολοκληρώσετε τη σύζευξη, εισαγάγετε αυτό το token στον ιστότοπο της υπηρεσίας.</string>
     <string name="tokens__add_manual_title">Συνδέστε την υπηρεσία με το 2FAS.</string>
     <string name="tokens__add_manual_description">Πληκτρολογήστε το όνομα της υπηρεσίας και το μυστικό κλειδί.</string>
     <string name="tokens__add_manual_service_name">Όνομα υπηρεσίας</string>
@@ -755,13 +755,13 @@
     <string name="tokens__add_manual_other_optional">(προαιρετικό)</string>
     <string name="tokens__add_manual_done_cta">Προσθέστε υπηρεσία.</string>
     <string name="tokens__add_manual_help_cta">Δεν ξέρετε τι να κάνετε; Πατήστε για βοήθεια.</string>
-    <string name="tokens__add_manual_advanced">Προχωρημένες ρυθμίσεις τόκεν.</string>
+    <string name="tokens__add_manual_advanced">Προχωρημένες ρυθμίσεις token.</string>
     <string name="tokens__add_manual_additional_info">Επιπλέον πληροφορίες</string>
-    <string name="tokens__add_manual_advanced_description">Η αλλαγή των προεπιλεγμένων ρυθμίσεων των τόκεν δεν συνιστάται. Κάντε το μόνο εάν ο πάροχος 2FA το απαιτεί και όταν έχετε σαφείς οδηγίες.</string>
+    <string name="tokens__add_manual_advanced_description">Η αλλαγή των προεπιλεγμένων ρυθμίσεων των token δεν συνιστάται. Κάντε το μόνο εάν ο πάροχος 2FA το απαιτεί και όταν έχετε σαφείς οδηγίες.</string>
     <string name="settings__option_screenshots_description">Επιτρέψτε τα στιγμιότυπα οθόνης της εφαρμογής για 30 λεπτά.</string>
     <string name="settings__option_screenshots">Να επιτραπούν τα screenshot</string>
     <string name="settings__option_screenshots_confirm_title">Να επιτραπούν τα screenshot στην εφαρμογή;</string>
-    <string name="settings__option_screenshots_confirm_description">Είσαι σίγουρος; Αυτή η επιλογή σας επιτρέπει να τραβήξετε στιγμιότυπο οθόνης και να καταγράψετε οποιαδήποτε οθόνη μέσα στην εφαρμογή. Ωστόσο, αυτό θα επιτρέψει επίσης οποιαδήποτε εξωτερική προσπάθεια καταγραφής οθόνης στην εφαρμογή.\nΓια λόγους ασφαλείας, αυτή η επιλογή θα απενεργοποιηθεί αυτόματα μετά από 30 λεπτά.</string>
+    <string name="settings__option_screenshots_confirm_description">Είστε σίγουροι; Αυτή η επιλογή σας επιτρέπει να τραβήξετε στιγμιότυπο οθόνης και να καταγράψετε οποιαδήποτε οθόνη μέσα στην εφαρμογή. Ωστόσο, αυτό θα επιτρέψει επίσης οποιαδήποτε εξωτερική προσπάθεια καταγραφής οθόνης στην εφαρμογή.\nΓια λόγους ασφαλείας, αυτή η επιλογή θα απενεργοποιηθεί αυτόματα μετά από 30 λεπτά.</string>
     <string name="social__social_media">Σύνδεσμοι social media.</string>
     <string name="social__discord">Discord</string>
     <string name="social__youtube">YouTube</string>
@@ -775,28 +775,28 @@
     <string name="browser__pair_manually_cta">Συνδέστε χειροκίνητα.</string>
     <string name="browser__pair_manually_hint">Κωδικός σύζευξης.</string>
     <string name="externalimport__info_authenticatorpro_title">Εισαγωγή token από το Authenticator Pro.</string>
-    <string name="externalimport__authenticatorpro_success_msg">Αυτό το αρχείο κειμένου επιτρέπει την εισαγωγή token από το Authenticator Pro.\"</string>
+    <string name="externalimport__authenticatorpro_success_msg">Αυτό το αρχείο κειμένου επιτρέπει την εισαγωγή token από το Authenticator Pro.</string>
     <string name="externalimport__authenticatorpro_title">Εισαγωγή token 2FA από την εφαρμογή Authenticator Pro.</string>
     <string name="externalimport__authenticatorpro_msg">Εξάγετε τους λογαριασμούς σας από το Authenticator Pro σε ένα μη κρυπτογραφημένο αρχείο κειμένου και ανεβάστε το χρησιμοποιώντας το κουμπί \'Επιλέξτε αρχείο κειμένου\'. Μην ξεχάσετε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
     <string name="externalimport__authenticatorpro">Stratum (Authenticator Pro)</string>
     <string name="externalimport__choose_txt_cta">Επιλέξτε αρχείο κειμένου</string>
-    <string name="fingerprint__biometric_invalidated">Η σύνδεση με βιομετρικών στοιχείων απενεργοποιήθηκε λόγω αλλαγών στις ρυθμίσεις αποτυπώματος του συστήματος</string>
+    <string name="fingerprint__biometric_invalidated">Η σύνδεση με βιομετρικά στοιχεία απενεργοποιήθηκε λόγω αλλαγών στις ρυθμίσεις αποτυπώματος του συστήματος</string>
     <string name="tokens__last_pass_import">Εισαγωγή tokens 2FA από την εφαρμογή LastPass.</string>
     <string name="tokens__last_pass_import_subtitle">Αυτός ο κωδικός QR επιτρέπει την εισαγωγή tokens από το LastPass.</string>
-    <string name="tokens__add_with_guide">καθοδήγησε με</string>
+    <string name="tokens__add_with_guide">Καθοδήγησέ με</string>
     <string name="guides__select_title">Περιηγηθείτε στις υπηρεσίες</string>
     <string name="guides__select_description">Επιλέξτε υπηρεσία για σύνδεση με την εφαρμογή 2FAS</string>
     <string name="guides__select_provide_guide">Θέλετε να παρέχετε οδηγούς για τη διπλή ταυτοποίηση (2FA) για την υπηρεσία σας;</string>
     <string name="guides__select_provide_guide_cta">Υποβολή τώρα</string>
     <string name="color__pink">Ροζ</string>
     <string name="color__brown">Καφέ</string>
-    <string name="tokens__other_methods_header">Άλλες μεθόδοι;</string>
+    <string name="tokens__other_methods_header">Άλλες μέθοδοι;</string>
     <string name="tokens__camera_is_unavailable_app_permission">Η κάμερα δεν είναι διαθέσιμη. Ελέγξτε τα δικαιώματα πρόσβασης των εφαρμογών στις Ρυθμίσεις του Συστήματος.</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
-    <string name="tokens__camera_is_unavailable_app_permission_underline">Ρυθμίσεις συστήματος</string>
-    <string name="commons__text_short_title">Το παρεχόμενο κείμενο είναι πολύ μικρό\u0020\u0020\u0020(min. %d chars)</string>
+    <string name="tokens__camera_is_unavailable_app_permission_underline">Ρυθμίσεις του Συστήματος</string>
+    <string name="commons__text_short_title">Το παρεχόμενο κείμενο είναι πολύ μικρό (ελάχ. %d χαρακτήρες)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
-    <string name="tokens__add_manual_advanced_description_highlight">Δεν προτείνετε</string>
+    <string name="tokens__add_manual_advanced_description_highlight">δεν συνιστάται</string>
     <string name="guides__guide_init_title">Οδηγός 2FAS</string>
     <string name="guides__guide_title">2FAS για %s</string>
     <string name="guides__guide_universal_title">Οδηγός Καθολικής Χρήσης 2FA</string>
@@ -807,23 +807,23 @@
     <string name="externalimport__info_andotp_title">Εισάγετε τα tokens σας από το andOTP.</string>
     <string name="externalimport__andotp_msg">Εξάγετε τους λογαριασμούς σας από το andOTP σε ένα μη κρυπτογραφημένο αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Μην ξεχάσετε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
     <string name="introduction__backup_description">Στο επόμενο βήμα, θα σας ζητηθεί να επιλέξετε τον λογαριασμό σας στο Google Drive, όπου τα tokens του 2FA θα αποθηκευτούν με ασφάλεια.</string>
-    <string name="introduction__backup_take_risk_cta">Θα πάρω το ρίσκο, να μην δημιουργηθεί αντίγραφω ασφαλείας</string>
+    <string name="introduction__backup_take_risk_cta">Θα πάρω το ρίσκο, να μην δημιουργηθεί αντίγραφο ασφαλείας</string>
     <string name="introduction__backup_success">Ο συγχρονισμός του Google Drive ενεργοποιήθηκε με επιτυχία!</string>
-    <string name="backup__import_invalid_version">Το αρχείο αντιγράφου ασφαλείας που προσπαθείτε να εισάγετε δεν υποστηρίζεται σε αυτήν την έκδοση της εφαρμογής. Η εφαρμογή υποστηρίζει μόνο εκδόσεις εφεδρικής μορφής έως και %d, ενώ το αρχείο που εισάγετε είναι η έκδοση %d.</string>
+    <string name="backup__import_invalid_version">Το αρχείο αντιγράφου ασφαλείας που προσπαθείτε να εισάγετε δεν υποστηρίζεται σε αυτήν την έκδοση της εφαρμογής. Η εφαρμογή υποστηρίζει μόνο εκδόσεις μορφής αντιγράφου ασφαλείας έως και %d, ενώ το αρχείο που εισάγετε είναι η έκδοση %d.</string>
     <string name="commons__pair">Σύζευξη</string>
     <string name="introduction__backup_icloud_title">Ασφαλής συγχρονισμός και δημιουργία αντιγράφων ασφαλείας</string>
     <!-- "**...**" means thar part between those asterisks will be in bold. -->
-    <string name="introduction__backup_icloud_description">Το 2FAS χρησιμοποιεί το iCloud για ασφαλή δημιουργία αντιγράφων ασφαλείας και συγχρονισμό των κουπονιών σας 2FA. Τα κρυπτογραφημένα εφεδρικά δεδομένα αποθηκεύονται στο iCloud, προσβάσιμα μόνο από την εφαρμογή 2FAS. Επιπλέον, αυτή η λειτουργία βοηθά με το διακριτικό ανάκτηση και συγχρονισμό σε συσκευές iOS.</string>
+    <string name="introduction__backup_icloud_description">Το 2FAS χρησιμοποιεί το iCloud για ασφαλή δημιουργία αντιγράφων ασφαλείας και συγχρονισμό των tokens σας 2FA. Τα κρυπτογραφημένα δεδομένα αντιγράφων ασφαλείας αποθηκεύονται στο iCloud, προσβάσιμα μόνο από την εφαρμογή 2FAS. Επιπλέον, αυτή η λειτουργία βοηθά στην ανάκτηση των tokens και στον συγχρονισμό τους σε συσκευές iOS.</string>
     <string name="introduction__backup_icloud_cta">Μάθετε περισσότερα σχετικά με τη δημιουργία αντιγράφων ασφαλείας</string>
     <string name="backup__enter_password_google_drive_msg1">Φαίνεται ότι το αρχείο αντιγράφου ασφαλείας του Google Drive προστατεύεται με κωδικό πρόσβασης. Πληκτρολογήστε τον σωστό κωδικό πρόσβασης για να συνεχίσετε. Εάν θέλετε να εκκαθαρίσετε το αντίγραφο ασφαλείας του Google Drive,</string>
     <string name="backup__enter_password_google_drive_msg2">πατήστε εδώ για να δείτε πώς</string>
     <string name="settings__preferences">Προτιμήσεις</string>
-    <string name="settings__it_matters">Διαφέρει</string>
+    <string name="settings__it_matters">Έχει σημασία</string>
     <string name="settings__manage_tokens">Διαχείριση tokens</string>
-    <string name="settings__info_footer">Η υποστήριξή σας μας επιτρέπει να αναπτύξουμε νέες δυνατότητες και\nβελτιώσεις. Ευχαριστούμε!</string>
+    <string name="settings__info_footer">Η υποστήριξή σας μας επιτρέπει να αναπτύξουμε νέες δυνατότητες και βελτιώσεις. Ευχαριστούμε!</string>
     <string name="settings__trash_option">Ανάκτηση από τον κάδο</string>
-    <string name="periodic_notification_tips">Χαίρομαστε που είσαι μαζί μας στο 2FAS! 🌟 Αφιερώστε ένα λεπτό για να ανακαλύψετε χρήσιμες Συμβουλές &amp; Κόλπα 🛠️ στην εφαρμογή για ενισχυμένη ασφάλεια 🔒.</string>
-    <string name="periodic_notification_backup">\nΕνεργοποιήστε το 2FAS Backup &amp; Sync για να εξασφαλίσετε ότι ποτέ δεν θα μείνετε κλειδωμένοι έξω, ακόμα και αν χάσετε το τηλέφωνό σας - η ηρεμία σας με ένα άγγιγμα! 🔐📱</string>
+    <string name="periodic_notification_tips">Χαιρόμαστε που είστε μαζί μας στο 2FAS! 🌟 Αφιερώστε ένα λεπτό για να ανακαλύψετε χρήσιμες Συμβουλές &amp; Κόλπα 🛠️ στην εφαρμογή για ενισχυμένη ασφάλεια 🔒.</string>
+    <string name="periodic_notification_backup">Ενεργοποιήστε το 2FAS Backup &amp; Sync για να εξασφαλίσετε ότι ποτέ δεν θα μείνετε κλειδωμένοι έξω, ακόμα και αν χάσετε το τηλέφωνό σας - η ηρεμία σας με ένα άγγιγμα! 🔐📱</string>
     <string name="periodic_notification_browser_extension">Επιταχύνετε τις συνδέσεις σας με το 2FAS Browser Extension! 🚀 Κατεβάστε το τώρα για πιο γρήγορη και βολική πιστοποίηση. 🌐✨</string>
     <string name="periodic_notification_donate">Είμαστε ευγνώμονες για την υποστήριξή σας στο 2FAS! 🌟 Αν θεωρείτε την εφαρμογή μας χρήσιμη, σκεφτείτε να κάνετε μια δωρεά για να μας βοηθήσετε να κρατήσουμε ασφαλές τον ψηφιακό σας κόσμο. Κάθε μικρή βοήθεια μετράει! 🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
@@ -832,13 +832,13 @@
     <string name="widget__size_not_supported">Αυτό το μέγεθος δεν υποστηρίζεται ακόμα</string>
     <string name="widget__settings_description">Επιλέξτε ποιες Υπηρεσίες θέλετε να εμφανίζονται στο Widget. Εάν δεν υπάρχουν διαθέσιμες υπηρεσίες, βεβαιωθείτε ότι έχετε ενεργοποιήσει τα Widgets στην ενότητα Ρυθμίσεις εφαρμογής</string>
     <string name="widget__service_icon">Εικονίδιο υπηρεσίας</string>
-    <string name="widget__not_enabled">Η λειτουργία widget δεν είναι ενεργοποιημένη στην ενότητα 2FAS Settings</string>
-    <string name="widget__not_enabled_no_services">Η λειτουργία widget δεν είναι ενεργοποιημένη στην ενότητα 2FAS Settings και δεν υπάρχουν διαθέσιμες υπηρεσίες στην εφαρμογή για επιλογή</string>
+    <string name="widget__not_enabled">Η λειτουργία widget δεν είναι ενεργοποιημένη στην ενότητα Ρυθμίσεις 2FAS</string>
+    <string name="widget__not_enabled_no_services">Η λειτουργία widget δεν είναι ενεργοποιημένη στην ενότητα Ρυθμίσεις 2FAS και δεν υπάρχουν διαθέσιμες υπηρεσίες στην εφαρμογή για επιλογή</string>
     <string name="widget__no_services">Δεν υπάρχουν διαθέσιμες υπηρεσίες στην εφαρμογή για επιλογή</string>
     <string name="widget__select_service_intent_description">Επιλέξτε Υπηρεσία που θέλετε να εμφανίζεται στο widget 2FAS</string>
     <string name="widget__my_secured_account">Ο ασφαλής λογαριασμός μου</string>
     <string name="widget__token">Token</string>
-    <string name="watch__intro">Η εφαρμογή 2FAS watchOS είναι μια συνοδευτική εφαρμογή για την εφαρμογή 2FAS iOS. Θα παρουσιάζει υπηρεσίες που έχουν δημιουργηθεί αντίγραφα ασφαλείας με χρήση του συγχρονισμού iCloud.\n\nΓια γρήγορη πρόσβαση, προσθέστε τα στις Αγαπημένες υπηρεσίες.\n\nΘυμηθείτε να κάνετε δωρεά για να βελτιώσουμε περαιτέρω την πλατφόρμα 2FAS!</string>
+    <string name="watch__intro">Η εφαρμογή 2FAS watchOS είναι μια συνοδευτική εφαρμογή για την εφαρμογή 2FAS Auth για κινητά. \n\nΘα εμφανίζει τα tokens για τα οποία έχουν δημιουργηθεί αντίγραφα ασφαλείας με χρήση του συγχρονισμού iCloud.</string>
     <string name="tokens__hotp_not_supported">Οι υπηρεσίες HOTP δεν υποστηρίζονται ακόμη</string>
     <string name="tokens__favorite_services">Αγαπημένες Υπηρεσίες</string>
     <string name="security__enter_new_pin_short">Εισάγετε νέο PIN</string>
@@ -846,14 +846,14 @@
     <string name="commons__success">Επιτυχία</string>
     <string name="security__enter_pin_short">Εισάγετε το PIN</string>
     <string name="settings__sort_tokens">Ταξινόμηση tokens</string>
-    <string name="appleWatch__installation_info_title">Εγκατάσταση εφαρμογής 2FAS Apple Watch</string>
+    <string name="appleWatch__installation_info_title">Εγκατάσταση του 2FAS Auth στο Apple Watch</string>
     <string name="appleWatch__installation_first_step">Εγκαταστήστε το 2FAS Auth μέσω της εφαρμογής Watch</string>
     <string name="appleWatch__installation_first_step_link">Ανοίξτε την εφαρμογή Watch</string>
     <string name="appleWatch__installation_second_step">Βεβαιωθείτε ότι το iCloud Sync σας είναι ενεργοποιημένο</string>
     <string name="appleWatch__installation_second_step_link">Μεταβείτε στις ρυθμίσεις αντιγράφων ασφαλείας 2FAS</string>
     <string name="settings__apple_watch">Apple Watch</string>
-    <string name="widget__no_selected_services">Κρατήστε πατημένο και επιλέξτε service για να ενεργοποιήσετε το widget...</string>
-    <string name="widget__reveal_tokens_long_message">Αποκαλύψτε τις μάρκες 2FAS για 60 δευτερόλεπτα</string>
+    <string name="widget__no_selected_services">Κρατήστε πατημένο και επιλέξτε υπηρεσία για να ενεργοποιήσετε το widget...</string>
+    <string name="widget__reveal_tokens_long_message">Αποκαλύψτε τα tokens 2FAS για 60 δευτερόλεπτα</string>
     <string name="widget__reveal_tokens_short_message">Αποκάλυψη για 60 δευτερόλεπτα</string>
     <string name="settings__show_error_details">Εμφάνιση λεπτομερειών σφάλματος</string>
     <string name="tokens__show_qr_code">Κωδικός QR Υπηρεσίας</string>
@@ -865,32 +865,32 @@
     <string name="backup__checking">Έλεγχος...</string>
     <string name="backup__sync_disabled">Ο συγχρονισμός είναι απενεργοποιημένος.</string>
     <string name="backup__sync_not_available">Ο συγχρονισμός δεν είναι διαθέσιμος: %s</string>
-    <string name="backup__watch_pairing_title">Ζεύξη με Apple Watch</string>
+    <string name="backup__watch_pairing_title">Σύζευξη με Apple Watch</string>
     <string name="backup__watch_pairing_description">Θέλετε να συνδέσετε ένα Apple Watch με το αντίγραφο ασφαλείας του iCloud; Εισάγετε το όνομα για τη συσκευή σας</string>
     <string name="backup__watch_pairing_default_name">Apple Watch</string>
-    <string name="backup__watch_pairing_action">Ζεύξη συσκευής</string>
-    <string name="backup__watch_pairing_error">Δεν μπορεί να γίνει ζεύξη με το ρολόι τώρα. Βεβαιωθείτε ότι το αντίγραφο ασφαλείας στο Cloud είναι ενεργοποιημένο και συγχρονισμένο χρησιμοποιώντας κωδικό.</string>
-    <string name="backup__cloud_error_title">\u0020Σφάλμα αντιγράφου ασφαλείας στο Cloud</string>
-    <string name="backup__cloud_error_missing_system_key_content">\u0020Δεν μπορεί να αποκρυπτογραφηθεί το αντίγραφο ασφαλείας στο Cloud επειδή δεν υπάρχει Κλειδί Συστήματος. Ελέγξτε αν ο συγχρονισμός του iCloud Keychain είναι ενεργοποιημένος και λειτουργεί σωστά.</string>
-    <string name="backup__cloud_error_mismatch_key_content">\u0020Δεν μπορεί να αποκρυπτογραφηθεί το αντίγραφο ασφαλείας στο Cloud επειδή είναι κρυπτογραφημένο με Κλειδί Συστήματος και χρησιμοποιείτε προσαρμοσμένο κωδικό. Θέλετε να κάνετε εναλλαγή;</string>
+    <string name="backup__watch_pairing_action">Σύζευξη συσκευής</string>
+    <string name="backup__watch_pairing_error">Δεν μπορεί να γίνει σύζευξη με το ρολόι τώρα. Βεβαιωθείτε ότι το αντίγραφο ασφαλείας στο iCloud είναι ενεργοποιημένο και συγχρονισμένο χρησιμοποιώντας κωδικό.</string>
+    <string name="backup__cloud_error_title">Σφάλμα αντιγράφου ασφαλείας στο Cloud</string>
+    <string name="backup__cloud_error_missing_system_key_content">Δεν μπορεί να αποκρυπτογραφηθεί το αντίγραφο ασφαλείας στο iCloud επειδή δεν βρέθηκε Κλειδί Συστήματος. Ελέγξτε αν ο συγχρονισμός του iCloud Keychain είναι ενεργοποιημένος και λειτουργεί σωστά. Αν έχετε αντίγραφο του Κλειδιού Συστήματος που χρησιμοποιήθηκε για τη δημιουργία του αντιγράφου ασφαλείας, μπορείτε να το εισαγάγετε χειροκίνητα στην ενότητα «Για προχωρημένους». Μπορείτε επίσης να διαγράψετε το αντίγραφο ασφαλείας και να ξεκινήσετε από την αρχή.</string>
+    <string name="backup__cloud_error_mismatch_key_content">Δεν μπορεί να αποκρυπτογραφηθεί το αντίγραφο ασφαλείας στο Cloud επειδή είναι κρυπτογραφημένο με Κλειδί Συστήματος και χρησιμοποιείτε προσαρμοσμένο κωδικό. Θέλετε να κάνετε εναλλαγή;</string>
     <string name="backup__cloud_error_new_version_content">Δεν μπορεί να συγχρονιστεί με το αντίγραφο ασφαλείας στο Cloud επειδή έχει μεταφερθεί σε νεότερη έκδοση της εφαρμογής. Ενημερώστε την εφαρμογή για να συνεχίσετε να χρησιμοποιείτε το αντίγραφο ασφαλείας στο Cloud.</string>
     <string name="backup__enter_cloud_backup_password_title">Εισάγετε τον κωδικό αντιγράφου ασφαλείας του Cloud</string>
-    <string name="backup__enter_password_description">\u0020Το αντίγραφο ασφαλείας στο iCloud είναι κρυπτογραφημένο με τον κωδικό σας. Εισάγετε\u0020\u0020τον για να ενεργοποιήσετε τον συγχρονισμό.</string>
+    <string name="backup__enter_password_description">Το αντίγραφο ασφαλείας στο iCloud είναι κρυπτογραφημένο με τον κωδικό σας. Εισαγάγετέ τον για να ενεργοποιήσετε τον συγχρονισμό.</string>
     <string name="backup__enter_password_failure">Αποτυχία! %s</string>
-    <string name="backup__enter_password_wrong_password">\u0020Λάθος κωδικός! Παρακαλώ προσπαθήστε ξανά</string>
-    <string name="backup__migration_title">\u0020Μεταφορά αντιγράφου ασφαλείας στο Cloud</string>
-    <string name="backup__migration_subtitle">\u0020Μην κλείσετε την εφαρμογή!</string>
-    <string name="backup__migration_description">Το αντίγραφο ασφαλείας σας είναι κρυπτογραφημένο με ένα Κλειδί Συστήματος. Αυτό το κλειδί θα κοινοποιηθεί στις εφαρμογές σας που χρησιμοποιούν το iCloud Keychain. Θυμηθείτε να έχετε ενεργοποιημένη αυτήν την επιλογή. Αν θέλετε να χρησιμοποιήσετε τον κωδικό σας, μπορείτε να το κάνετε στις ρυθμίσεις αντιγράφου ασφαλείας στο Cloud μετά τη μετανάστευση.</string>
+    <string name="backup__enter_password_wrong_password">Λάθος κωδικός! Παρακαλώ προσπαθήστε ξανά. Επίσης, ελέγξτε αν το iCloud Keychain είναι ενεργοποιημένο ή εισαγάγετε τα απαιτούμενα κλειδιά χειροκίνητα από τη συσκευή που δημιούργησε αυτό το αντίγραφο ασφαλείας.</string>
+    <string name="backup__migration_title">Αναβάθμιση σε εξέλιξη</string>
+    <string name="backup__migration_subtitle">Παρακαλώ περιμένετε...</string>
+    <string name="backup__migration_description">Αναβαθμίζουμε την εφαρμογή για να σας προσφέρουμε νέες εξαιρετικές λειτουργίες ασφαλείας.</string>
     <string name="commons__success_ex">Επιτυχία!</string>
     <string name="backup__encryption_type">Τύπος κρυπτογράφησης</string>
     <string name="backup__encryption_select">Επιλέξτε τύπο κρυπτογράφησης</string>
-    <string name="backup__encryption_enter_password">Εισάγετε\u0020\u0020κωδικό</string>
+    <string name="backup__encryption_enter_password">Εισάγετε κωδικό</string>
     <string name="backup__encryption_change_password">Αλλαγή κωδικού</string>
-    <string name="backup__encryption_password_description">\u0020Ο κωδικός χρησιμοποιείται για την κρυπτογράφηση των δεδομένων σας. Εάν τον χάσετε, δεν θα μπορείτε να ανακτήσετε τα δεδομένα από το αντίγραφο ασφαλείας στο Cloud.</string>
+    <string name="backup__encryption_password_description">Ο κωδικός χρησιμοποιείται για την κρυπτογράφηση των δεδομένων σας. Εάν τον χάσετε, δεν θα μπορείτε να ανακτήσετε τα δεδομένα από το αντίγραφο ασφαλείας στο iCloud.</string>
     <string name="backup__encryption_change_title">Αλλαγή τύπου κρυπτογράφησης</string>
     <string name="backup__encryption_method_footer">Επιλέξτε Κωδικό Συστήματος ή Προσαρμοσμένο Κωδικό</string>
     <string name="backup__manage_paired_watches_title">Διαχείριση Συνδεδεμένων Apple Watches</string>
-    <string name="backup__manage_paired_watches_footer">Προσθέστε, αφαιρέστε ή μετονομάστε τα Apple Watches με πρόσβαση σε αυτό το αντίγραφο ασφαλείας στο Cloud.</string>
+    <string name="backup__manage_paired_watches_footer">Προσθέστε, αφαιρέστε ή μετονομάστε τα συγχρονισμένα Apple Watches.</string>
     <string name="backup__manage_paired_watches_rename_title">Μετονομασία Ρολογιού</string>
     <string name="backup__manage_paired_watches_rename_description">Εισαγάγετε νέο όνομα συσκευής</string>
     <string name="backup__manage_paired_watches_rename_action">Μετονομασία</string>
@@ -898,8 +898,8 @@
     <string name="backup__manage_paired_watches_empty_list">Η λίστα είναι κενή. Συνδέστε το ρολόι χρησιμοποιώντας το κουμπί +</string>
     <string name="backup__manage_paired_watches_syncing">Το αντίγραφο ασφαλείας στο Cloud συγχρονίζεται...</string>
     <string name="backup__watch_pair_title">Συνδέστε το Apple Watch σας</string>
-    <string name="backup__watch_pair_description">Μεταβείτε στις Ρυθμίσεις Αντιγράφου Ασφαλείας 2FAS στο 2FAS Auth στο iPhone/iPad σας και πλοηγηθείτε στην επιλογή \"Διαχειριζόμενα Συνδεδεμένα Apple Watches\". Αυτή η επιλογή θα είναι ορατή αν το αντίγραφο ασφαλείας έχει συγχρονιστεί. Σαρώστε τον QR Code από εκεί.</string>
-    <string name="backup__watch_pair_qr_error">Σφάλμα κατά τη δημιουργία του QR Code</string>
+    <string name="backup__watch_pair_description">Μεταβείτε στις Ρυθμίσεις Αντιγράφου Ασφαλείας 2FAS στο 2FAS Auth στο iPhone/iPad σας και πλοηγηθείτε στην επιλογή \"Διαχείριση Συνδεδεμένων Apple Watches\". Αυτή η επιλογή θα είναι ορατή αν το αντίγραφο ασφαλείας έχει συγχρονιστεί. Σαρώστε τον κωδικό QR από εκεί.</string>
+    <string name="backup__watch_pair_qr_error">Σφάλμα κατά τη δημιουργία του κωδικού QR</string>
     <string name="backup__cloud_switch_system_key">Εναλλαγή σε Κλειδί Συστήματος</string>
     <string name="backup__cloud_turn_backup_off">Απενεργοποίηση αντιγράφου ασφαλείας στο Cloud</string>
     <string name="commons__apply">Εφαρμογή</string>
@@ -910,7 +910,7 @@
     <string name="backup__custom_password">Προσαρμοσμένος κωδικός πρόσβασης</string>
     <string name="commons__options_title">Επιλογές</string>
     <string name="tokens__copy_secret">Αντιγραφή Μυστικού Κλειδιού</string>
-    <string name="tokens__copy_link">Αντιγραφή συνδέσμου ελέγχου ταυτότητας OTP\u0020</string>
+    <string name="tokens__copy_link">Αντιγραφή συνδέσμου ελέγχου ταυτότητας OTP</string>
     <string name="notifications__link_copied">Ο σύνδεσμος αντιγράφηκε</string>
     <string name="tokens__qr_code_show">Προβολή QR κωδικού υπηρεσίας</string>
     <string name="tokens__qr_code_share">Κοινοποίησε τον QR κωδικό υπηρεσίας</string>
@@ -921,7 +921,7 @@
     <string name="quick_setup_drive_sync_description">Συγχρονίστε με ασφάλεια τα δεδομένα σας χρησιμοποιώντας το Google Drive σε περίπτωση που αυτή η συσκευή χαθεί ή υποστεί ζημιά.</string>
     <string name="commons__file_creation_error">Η δημιουργία αρχείου απέτυχε</string>
     <string name="settings__export_pin_needed">Τα Μυστικά Κλειδιά σας είναι προστατευμένα. Παρακαλώ προσθέστε PIN ή βιομετρικό κλείδωμα για να τα εξάγετε.</string>
-    <string name="settings__export_title_tokens">Εξαγωγή διακριτικών</string>
+    <string name="settings__export_title_tokens">Εξαγωγή tokens</string>
     <string name="settings__export_title_qr_codes">Εξαγωγή QR κωδικών</string>
     <string name="settings__export_title_options">Επιλογές εξαγωγής</string>
     <string name="settings__export_options_save_file">Αποθήκευση αρχείου OTPAuth</string>
@@ -929,9 +929,9 @@
     <string name="settings__export_options_footer">Επίλεξε πώς θα ήθελες να εξαγάγεις τα Tokens σου. Μπορείς να τα εξαγάγεις ως αρχείο OTPAuth ή ως QR κωδικούς.</string>
     <string name="settings__import_otpauth_title">Σύνδεσμοι OTPAuth</string>
     <string name="settings__import_from_file">Εισαγωγή από αρχείο</string>
-    <string name="settings__import_from_text_file">Εισαγωγή διακριτικών από αρχείο κειμένου</string>
+    <string name="settings__import_from_text_file">Εισαγωγή tokens από αρχείο κειμένου</string>
     <string name="settings__import_from_text_file_description">Το αρχείο κειμένου πρέπει να περιέχει μια λίστα συνδέσμων που ξεκινούν με \'otpauth://\'.</string>
-    <string name="settings__import_contents_file">Τα περιεχόμενα αυτού του αρχείου θα εισαχθούν.</string>
+    <string name="settings__import_contents_file">Εισαγωγή tokens από αρχείο κειμένου</string>
     <string name="widget__open_app">Άνοιγμα του 2FAS Auth</string>
     <string name="widget__open_app_description">Γρήγορη πρόσβαση στο 2FAS Auth</string>
     <!-- Used on a tokens list in context menu to move service up on that list -->
@@ -942,15 +942,15 @@
     <string name="transfer__import_section_title">Εισαγωγή από άλλες εφαρμογές</string>
     <string name="transfer__export_section_title">Εξαγωγή σε αρχείο OTPAuth</string>
     <string name="transfer__export_otp_file">Εξαγωγή των Tokens σε αρχείο</string>
-    <string name="transfer__export_otp_qr">Εξαγωγή των Tokens ως QR κωδικοί</string>
+    <string name="transfer__export_otp_qr">Εξαγωγή των Tokens ως κωδικούς QR</string>
     <string name="exportwarning__title_file">Εξαγωγή Tokens σε αρχείο</string>
     <string name="exportwarning__cta_file">Εξαγωγή σε αρχείο</string>
     <string name="exportwarning__description_file">Πρόκειται να εξαγάγεις όλα τα 2FA tokens σου, συμπεριλαμβανομένων των μυστικών κλειδιών τους, σε ένα μη κρυπτογραφημένο αρχείο. Οποιοσδήποτε έχει πρόσβαση σε αυτό το αρχείο μπορεί να το χρησιμοποιήσει για να αποκτήσει έλεγχο των λογαριασμών σου. Παρακαλώ φύλαξέ το με ασφάλεια.</string>
     <string name="exportwarning__toggle">Καταλαβαίνω τον κίνδυνο.</string>
     <string name="transfer__import_otpauth_file">Γενικό αρχείο OTPAuth.</string>
     <string name="exportwarning__description_qr">Πρόκειται να εξαγάγεις όλα τα 2FA tokens σου σε ένα μη κρυπτογραφημένο αρχείο ZIP που περιέχει QR κωδικούς. Αυτοί οι QR κωδικοί μπορούν να χρησιμοποιηθούν για να αποκτήσει κάποιος έλεγχο των λογαριασμών σου. Παρακαλώ φύλαξέ τους με ασφάλεια.</string>
-    <string name="exportwarning__title_qr">Εξαγωγή Tokens ως QR κωδικοί</string>
-    <string name="exportwarning__cta_qr">Εξαγωγή ως QR κωδικοί</string>
+    <string name="exportwarning__title_qr">Εξαγωγή Tokens ως κωδικούς QR</string>
+    <string name="exportwarning__cta_qr">Εξαγωγή ως κωδικούς QR</string>
     <string name="commons__icloud_backup_password">Κωδικός πρόσβασης iCloud Backup</string>
     <string name="backup__manage_title">Διαχείριση αντιγράφων ασφαλείας</string>
     <string name="backup__password_length_error">Ο κωδικός πρέπει να έχει μήκος %1$d–%2$d χαρακτήρες.</string>
@@ -959,7 +959,7 @@
     <string name="backup__encryption_title">Κρυπτογράφηση</string>
     <string name="backup__removing_password">Αφαίρεση κωδικού πρόσβασης</string>
     <string name="backup__veryfing_password">Επαλήθευση κωδικού πρόσβασης</string>
-    <string name="backup__verify_password_description">Το iCloud backup είναι κρυπτογραφημένο με τον κωδικό σου. Εισήγαγε τον κωδικό για να εφαρμοστούν οι αλλαγές.</string>
+    <string name="backup__verify_password_description">Το iCloud backup είναι κρυπτογραφημένο με τον κωδικό σου. Εισάγαγε τον κωδικό για να εφαρμοστούν οι αλλαγές.</string>
     <string name="backup__password_set">Ο κωδικός ορίστηκε με επιτυχία.</string>
     <string name="backup__setting_password">Ορισμός κωδικού πρόσβασης</string>
     <string name="backup__changing_password">Αλλαγή κωδικού πρόσβασης</string>
@@ -977,10 +977,10 @@
     <string name="backup__keys_import_warning">Η εισαγωγή κλειδιών θα αντικαταστήσει τα τρέχοντα κλειδιά κρυπτογράφησης. Θέλετε να συνεχίσετε;</string>
     <string name="backup__key_import_system_key">Κλειδί συστήματος</string>
     <string name="backup__keys_import_error">Αποτυχία εισαγωγής κλειδιών.</string>
-    <string name="watch__intro_step1">Ακολουθήστε αυτές τις οδηγίες για να αντιστοιχίσετε την εφαρμογή ρολογιού σας.</string>
+    <string name="watch__intro_step1">Ακολουθήστε αυτές τις οδηγίες για να κάνετε σύζευξη της εφαρμογής ρολογιού σας.</string>
     <string name="watch__intro_step2">Μεταβείτε στις ρυθμίσεις \"2FAS Backup\" στην εφαρμογή 2FAS Auth στο iPhone σας.</string>
     <string name="watch__intro_step3">Βεβαιωθείτε ότι το iCloud Backup είναι συγχρονισμένο και ότι το iCloud Keychain είναι ενεργοποιημένο στις ρυθμίσεις του συστήματος iOS.</string>
-    <string name="watch__intro_step4">Επιλέξτε \"Διαχειριζόμενα συζευγμένα ρολόγια Apple\".</string>
+    <string name="watch__intro_step4">Επιλέξτε \"Διαχείριση Συνδεδεμένων Apple Watches\".</string>
     <string name="watch__intro_step5">Πατήστε \"+\" και σαρώστε τον κωδικό QR από την επόμενη σελίδα.</string>
     <string name="watch__intro_step6">Μπορείτε τώρα να κλείσετε αυτό το παράθυρο. Ο συγχρονισμός μπορεί να διαρκέσει λίγο.</string>
     <string name="tokens__empty_screen_in_trash">Έχετε **%d** υπηρεσίες στον Κάδο απορριμμάτων.</string>
@@ -989,8 +989,8 @@
     <string name="backup__moved_to_trash_message">Ο τελευταίος συγχρονισμός iCloud μετέφερε όλες τις υπηρεσίες σας στον Κάδο απορριμμάτων. Μπορείτε να τις επαναφέρετε οποιαδήποτε στιγμή.</string>
     <string name="commons__understood">Κατάλαβα</string>
     <string name="introduction__backup_icloud_description_note">Είναι ενεργοποιημένο από προεπιλογή και μπορεί να απενεργοποιηθεί ανά πάσα στιγμή από τις ρυθμίσεις δημιουργίας αντιγράφων ασφαλείας της εφαρμογής.</string>
-    <string name="introduction__call_1">Απλώς να ξέρετε ότι είστε</string>
-    <string name="introduction__call_2">Απίστευτο!</string>
+    <string name="introduction__call_1">Καλώς ήρθατε στο</string>
+    <string name="introduction__call_2">2FAS Auth</string>
     <string name="restore__reset__title">Επαναφορά της εφαρμογής</string>
     <string name="login__hello_header">Γεια σας και πάλι!</string>
     <string name="login__hello_header_1">Γεια σας!</string>
@@ -1037,9 +1037,9 @@
     <string name="tokens__service_autodetected_title">Πιθανός τύπος υπηρεσίας: %s</string>
     <string name="externalimport_proton">Proton Authenticator</string>
     <string name="externalimport__info_proton_title">Εισαγωγή Token από το Proton Authenticator</string>
-    <string name="externalimport__proton_msg">Εξαγάγετε τους λογαριασμούς σας από το Proton Authenticator σε ένα αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί «Επιλογή αρχείου JSON». Θυμηθείτε να διαγράψετε το αρχείο μετά την επιτυχή εισαγωγή.</string>
-    <string name="externalimport__proton_success_msg">Αυτό το αρχείο JSON σάς επιτρέπει να εισαγάγετε διακριτικά ελέγχου ταυτότητας δύο παραγόντων (2FA) από το Proton Authenticator.</string>
-    <string name="externalimport__proton_title">Εισαγωγή διακριτικών ελέγχου ταυτότητας δύο παραγόντων (2FA) από την εφαρμογή Proton Authenticator</string>
+    <string name="externalimport__proton_msg">Εξαγάγετε τους λογαριασμούς σας από το Proton Authenticator σε ένα αρχείο JSON και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON\". Θυμηθείτε να διαγράψετε το αρχείο μετά την επιτυχή εισαγωγή.</string>
+    <string name="externalimport__proton_success_msg">Αυτό το αρχείο JSON σάς επιτρέπει να εισαγάγετε tokens από το Proton Authenticator.</string>
+    <string name="externalimport__proton_title">Εισαγωγή tokens 2FA από την εφαρμογή Proton Authenticator</string>
     <string name="tokens__group_use_default_name">Χρήση προεπιλογής</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
     <string name="externalimport__bitwarden_msg">Εξαγάγετε τους λογαριασμούς σας από το Bitwarden Authenticator σε ένα μη κρυπτογραφημένο αρχείο JSON ή CSV και ανεβάστε το χρησιμοποιώντας το κουμπί \"Επιλέξτε αρχείο JSON ή CSV\". Θυμηθείτε να διαγράψετε το αρχείο μετά από μια επιτυχημένη εισαγωγή.</string>
@@ -1071,16 +1071,105 @@
     <string name="logs_empty">Δεν υπάρχουν διαθέσιμα αρχεία καταγραφής</string>
     <string name="logs_share_title">Κοινοποίηση αρχείων καταγραφής</string>
     <string name="externalimport__ga_batch_title">Εντοπίστηκαν πολλαπλοί κωδικοί QR</string>
-    <string name="externalimport__ga_batch_msg">Η εξαγωγή από το Google Authenticator αποτελείται από %1$d\u0020\u0020κωδικούς QR. Σαρώστε τους όλους για να εισαγάγετε όλα τα διακριτικά σας.</string>
+    <string name="externalimport__ga_batch_msg">Η εξαγωγή από το Google Authenticator αποτελείται από %1$d κωδικούς QR. Σαρώστε τους όλους για να εισαγάγετε όλα τα tokens σας.</string>
     <string name="externalimport__ga_batch_qr_code">Κωδικός QR %1$d από %2$d</string>
-    <string name="externalimport__ga_batch_scanned">Σαρώθηκαν · %1$d\u0020\u0020διακριτικά</string>
+    <string name="externalimport__ga_batch_scanned">Σαρώθηκαν · %1$d tokens</string>
     <string name="externalimport__ga_batch_not_scanned">Δεν έχει σαρωθεί ακόμα</string>
     <string name="externalimport__ga_batch_progress">Σαρώθηκαν %1$d από %2$d</string>
     <string name="externalimport__ga_batch_scan_cta">Σάρωση επόμενου κωδικού QR</string>
     <string name="externalimport__ga_batch_pick_cta">Επιλογή επόμενου κωδικού QR</string>
     <string name="externalimport__ga_batch_read_error">Δεν ήταν δυνατός ο εντοπισμός κωδικού QR σε αυτήν την εικόνα</string>
-    <string name="externalimport__ga_batch_import_cta">Εισαγωγή διακριτικών</string>
+    <string name="externalimport__ga_batch_import_cta">Εισαγωγή tokens</string>
     <string name="externalimport__ga_batch_already_scanned">Αυτός ο κωδικός QR έχει ήδη σαρωθεί</string>
     <string name="externalimport__ga_batch_different_export">Αυτός ο κωδικός QR ανήκει σε διαφορετική εξαγωγή</string>
     <string name="tokens__copy_token_long">Αντιγραφή Token</string>
+    <string name="tokens__add_manual_other_settings">Άλλες προαιρετικές ρυθμίσεις</string>
+    <string name="tokens__add_manual_service_name_placeholder">Όνομα</string>
+    <string name="tokens__add_manual_service_key_placeholder">Κλειδί</string>
+    <string name="tokens__edit_icon">Επεξεργασία εικονιδίου</string>
+    <string name="tokens__icon_editor_icon">Εικονίδιο</string>
+    <string name="tokens__icon_editor_search">Αναζήτηση υπηρεσιών</string>
+    <string name="tokens__icon_editor_label_placeholder">1 ή 2 χαρακτήρες</string>
+    <string name="tokens__change_icon">Αλλαγή εικονιδίου</string>
+    <string name="tokens__service_name_too_short">Το παρεχόμενο όνομα είναι πολύ μικρό (ελάχ. %d χαρακτήρες)</string>
+    <string name="tokens__service_name_too_long">Το παρεχόμενο όνομα είναι πολύ μεγάλο (μέγ. %d χαρακτήρες)</string>
+    <string name="extension__local_data_unavailable">Οι υπηρεσίες σας δεν είναι διαθέσιμες αυτήν τη στιγμή. Ανοίξτε το 2FAS Auth και δοκιμάστε ξανά.</string>
+    <string name="storage__key_lost_auto_reset">Εάν το κλειδί εξακολουθεί να λείπει, τα τοπικά δεδομένα θα επαναφερθούν αυτόματα. Εκκινήσεις της εφαρμογής που απομένουν μέχρι τότε: %d</string>
+    <string name="storage__key_lost_msg">Το 2FAS Auth δεν μπορεί να βρει το κλειδί που προστατεύει τα δεδομένα που είναι αποθηκευμένα σε αυτήν τη συσκευή. Το κλειδί δεν φεύγει ποτέ από τη συσκευή στην οποία δημιουργήθηκε, επομένως αυτό συμβαίνει συνήθως μετά την επαναφορά ενός αντιγράφου ασφαλείας ή τη μετάβαση σε νέα συσκευή.\n\nΕάν πρόκειται για την ίδια συσκευή και δεν έγινε καμία επαναφορά, κλείστε εντελώς το 2FAS και ανοίξτε το ξανά ή επανεκκινήστε τη συσκευή σας – προς το παρόν δεν διαγράφεται τίποτα.\n\nΕάν γνωρίζετε ότι το κλειδί έχει χαθεί, επαναφέρετε τα τοπικά δεδομένα. Οι υπηρεσίες που είναι συγχρονισμένες με το iCloud θα ληφθούν ξανά· οι υπόλοιπες υπηρεσίες πρέπει να εισαχθούν από το αρχείο αντιγράφου ασφαλείας σας.</string>
+    <string name="storage__key_lost_title">Δεν είναι δυνατό το ξεκλείδωμα των δεδομένων σας</string>
+    <string name="storage__local_data_unavailable_msg">Το 2FAS Auth δεν μπορεί να αποκτήσει πρόσβαση στο κλειδί που προστατεύει τα δεδομένα σας αυτήν τη στιγμή, επομένως οι υπηρεσίες σας δεν μπορούν να εμφανιστούν. Τα δεδομένα σας είναι ασφαλή και δεν άλλαξε τίποτα.\n\nΔοκιμάστε ξανά σε λίγο. Εάν αυτό δεν βοηθήσει, κλείστε εντελώς το 2FAS και ανοίξτε το ξανά ή επανεκκινήστε τη συσκευή σας.\n\nΕάν ούτε αυτό βοηθήσει, μπορείτε να επαναφέρετε τα τοπικά δεδομένα. Αυτό θα διαγράψει τις υπηρεσίες που είναι αποθηκευμένες σε αυτήν τη συσκευή – οι υπηρεσίες που είναι συγχρονισμένες με το iCloud θα ληφθούν ξανά.</string>
+    <string name="storage__local_data_unavailable_title">Τα δεδομένα σας δεν είναι προσωρινά διαθέσιμα</string>
+    <string name="storage__migration_failed_msg">Το 2FAS Auth δεν μπόρεσε να ενημερώσει τα δεδομένα που είναι αποθηκευμένα σε αυτήν τη συσκευή στη νέα μορφή. Τα δεδομένα σας δεν άλλαξαν.\n\nΔοκιμάστε ξανά. Εάν το πρόβλημα παραμένει, ελευθερώστε λίγο αποθηκευτικό χώρο και επανεκκινήστε τη συσκευή σας.\n\nΩς έσχατη λύση, μπορείτε να επαναφέρετε τα τοπικά δεδομένα. Αυτό θα διαγράψει τις υπηρεσίες που είναι αποθηκευμένες σε αυτήν τη συσκευή. Οι υπηρεσίες που είναι συγχρονισμένες με το iCloud θα ληφθούν ξανά.</string>
+    <string name="storage__migration_failed_title">Δεν ήταν δυνατή η ενημέρωση των δεδομένων σας</string>
+    <string name="storage__reset_confirm_action">Επαναφορά</string>
+    <string name="storage__reset_confirm_msg">Όλες οι υπηρεσίες που είναι αποθηκευμένες σε αυτήν τη συσκευή θα διαγραφούν. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί. Οι υπηρεσίες που είναι συγχρονισμένες με το iCloud θα ληφθούν ξανά.</string>
+    <string name="storage__reset_confirm_title">Επαναφορά τοπικών δεδομένων;</string>
+    <string name="storage__reset_local_data">Επαναφορά τοπικών δεδομένων</string>
+    <string name="storage__still_unavailable">Εξακολουθεί να μην είναι διαθέσιμο. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="storage__try_again">Δοκιμάστε ξανά</string>
+    <string name="widget__local_data_unavailable">Ανοίξτε το 2FAS Auth για να φορτώσετε τις υπηρεσίες σας</string>
+    <string name="backup__cant_create_keys_msg">Δεν ήταν δυνατή η δημιουργία των κλειδιών κρυπτογράφησης. Επανεκκινήστε τη συσκευή σας. Εάν αυτό δεν βοηθήσει, βεβαιωθείτε ότι η συσκευή σας διαθέτει ελεύθερο αποθηκευτικό χώρο και ότι το iCloud Keychain είναι ενεργοποιημένο.</string>
+    <string name="backup__error_cant_create_keys">Δεν ήταν δυνατή η δημιουργία των κλειδιών κρυπτογράφησης</string>
+    <string name="backup__error_missing_all_keys">Λείπουν τα κλειδιά κρυπτογράφησης του αντιγράφου ασφαλείας στο iCloud</string>
+    <string name="backup__error_missing_system_key">Λείπει το Κλειδί συστήματος του αντιγράφου ασφαλείας στο iCloud</string>
+    <string name="backup__error_missing_user_key">Απαιτείται ο κωδικός του αντιγράφου ασφαλείας σε αυτήν τη συσκευή</string>
+    <string name="backup__error_unreadable_records">Ορισμένα δεδομένα στο αντίγραφο ασφαλείας στο iCloud δεν μπορούν να διαβαστούν</string>
+    <string name="backup__unreadable_records_msg">Ορισμένα δεδομένα στο αντίγραφο ασφαλείας σας στο iCloud δεν μπορούν να διαβαστούν σε αυτήν τη συσκευή, επομένως το αντίγραφο ασφαλείας απενεργοποιήθηκε. Δεν άλλαξε τίποτα. Εάν αλλάζετε τον κωδικό του αντιγράφου ασφαλείας σε άλλη συσκευή, περιμένετε να ολοκληρωθεί η διαδικασία και, στη συνέχεια, ενεργοποιήστε ξανά το αντίγραφο ασφαλείας. Εάν αυτό συνεχίσει να συμβαίνει, εκκαθαρίστε το αντίγραφο ασφαλείας στο iCloud και ξεκινήστε από την αρχή με τα δεδομένα αυτής της συσκευής.</string>
+    <string name="backup__missing_key_clear_action">Εκκαθάριση αντιγράφου ασφαλείας</string>
+    <string name="backup__missing_key_clear_confirm_msg">Όλο το περιεχόμενο του αντιγράφου ασφαλείας σας στο iCloud θα διαγραφεί και θα αντικατασταθεί από τα δεδομένα αυτής της συσκευής. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
+    <string name="backup__missing_key_clear_confirm_title">Εκκαθάριση του αντιγράφου ασφαλείας στο iCloud;</string>
+    <string name="backup__missing_key_clear_failed">Δεν ήταν δυνατή η εκκαθάριση του αντιγράφου ασφαλείας στο iCloud. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</string>
+    <string name="backup__missing_key_clear_msg">Εκκαθαρίστε το αντίγραφο ασφαλείας στο iCloud και ξεκινήστε από την αρχή με τα δεδομένα αυτής της συσκευής.</string>
+    <string name="backup__missing_key_clear_title">Δεν έχω τα κλειδιά</string>
+    <string name="backup__missing_key_import_msg">Εάν έχετε εξαγάγει τα κλειδιά κρυπτογράφησης σε αρχείο, εισαγάγετε αυτό το αρχείο για να ανακτήσετε την πρόσβαση.</string>
+    <string name="backup__missing_key_import_title">Εισαγωγή των κλειδιών που λείπουν</string>
+    <string name="backup__missing_key_keychain_msg">Ανοίξτε την εφαρμογή Ρυθμίσεις, αγγίξτε το όνομά σας και μετά το iCloud, και βεβαιωθείτε ότι η επιλογή «Συνθηματικά και μπρελόκ» είναι ενεργοποιημένη. Στη συνέχεια, τα κλειδιά που λείπουν ενδέχεται να συγχρονιστούν ξανά αυτόματα.</string>
+    <string name="backup__missing_key_keychain_title">Βεβαιωθείτε ότι το iCloud Keychain είναι ενεργό</string>
+    <string name="backup__missing_key_password_action">Εισαγωγή κωδικού</string>
+    <string name="backup__missing_key_password_msg">Το αντίγραφο ασφαλείας σας στο iCloud προστατεύεται με κωδικό. Εισαγάγετέ τον για να αποκτήσετε πρόσβαση στο αντίγραφο ασφαλείας σε αυτήν τη συσκευή.</string>
+    <string name="backup__missing_key_password_title">Εισαγάγετε τον κωδικό του αντιγράφου ασφαλείας</string>
+    <string name="backup__missing_key_password_wrong">Αυτός ο κωδικός δεν αντιστοιχεί στο αντίγραφο ασφαλείας σας στο iCloud. Δοκιμάστε ξανά.</string>
+    <string name="backup__missing_key_title_all">Λείπουν τα κλειδιά κρυπτογράφησης του αντιγράφου ασφαλείας σας στο iCloud</string>
+    <string name="backup__missing_key_title_system">Λείπει το Κλειδί συστήματος του αντιγράφου ασφαλείας σας στο iCloud</string>
+    <string name="backup__missing_key_title_user">Απαιτείται ο κωδικός του αντιγράφου ασφαλείας σας</string>
+    <string name="backup__keys_import_wrong_keys">Αυτά τα κλειδιά δεν μπορούν να αποκρυπτογραφήσουν το αντίγραφο ασφαλείας σας στο iCloud – κρυπτογραφήθηκε με διαφορετικά κλειδιά ή με κωδικό. Δεν άλλαξε τίποτα.</string>
+    <string name="backup__missing_key_create_action">Δημιουργία νέου κλειδιού</string>
+    <string name="backup__missing_key_create_confirm_msg">Εάν κάποια άλλη συσκευή εξακολουθεί να έχει το τρέχον Κλειδί συστήματος, το κλειδί θα αντικατασταθεί και εκεί και η συσκευή αυτή θα ζητήσει ξανά τον κωδικό του αντιγράφου ασφαλείας. Τα κλειδιά που έχουν εξαχθεί προηγουμένως σε αρχείο θα πάψουν να λειτουργούν.</string>
+    <string name="backup__missing_key_create_confirm_title">Δημιουργία νέου Κλειδιού συστήματος;</string>
+    <string name="backup__missing_key_create_msg">Χρησιμοποιήστε αυτήν την επιλογή μόνο εάν καμία από τις άλλες συσκευές σας δεν έχει το Κλειδί συστήματος. Οι συσκευές αυτές θα ζητήσουν ξανά τον κωδικό του αντιγράφου ασφαλείας.</string>
+    <string name="backup__missing_key_create_title">Δημιουργία νέου Κλειδιού συστήματος</string>
+    <string name="backup__missing_key_local_system_msg">Το αντίγραφο ασφαλείας σας στο iCloud προστατεύεται με τον κωδικό σας. Χωρίς το Κλειδί συστήματος, αυτή η συσκευή δεν μπορεί να εξαγάγει τα κλειδιά κρυπτογράφησης ούτε να κάνει σύζευξη με Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">Λείπει το Κλειδί συστήματος του αντιγράφου ασφαλείας στο iCloud σε αυτήν τη συσκευή</string>
+    <string name="backup__encryption">Κρυπτογράφηση:</string>
+    <string name="backup__encryption_password">Προσαρμοσμένος κωδικός</string>
+    <string name="backup__encryption_system_key">Κλειδί συστήματος</string>
+    <string name="backup__keys_import_unverified_title">Αυτά τα κλειδιά δεν μπορούν να ελεγχθούν</string>
+    <string name="backup__keys_import_unverified_warning">Το αντίγραφο ασφαλείας σας στο iCloud προστατεύεται με κωδικό, επομένως τα κλειδιά του αρχείου δεν μπορούν να ελεγχθούν με βάση αυτό. Θα αντικαταστήσουν τα κλειδιά κρυπτογράφησης σε όλες τις συσκευές σας. Εάν δεν είναι τα κλειδιά αυτού του αντιγράφου ασφαλείας, οι άλλες συσκευές σας θα ζητήσουν ξανά τον κωδικό του αντιγράφου ασφαλείας και τα συνδεδεμένα Apple Watch θα πρέπει να συνδεθούν ξανά. Εισαγάγετε μόνο αρχείο που έχει εξαχθεί από αυτό το αντίγραφο ασφαλείας.</string>
+    <string name="backup__icloud_sync_status">Κατάσταση iCloud Sync</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

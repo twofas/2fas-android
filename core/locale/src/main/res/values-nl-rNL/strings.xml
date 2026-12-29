@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: nl-NL, Dutch (Netherlands)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -16,7 +16,7 @@
     <!-- MARK: - App -->
     <string name="app__name">2FAS Authenticator</string>
     <string name="commons__2fas">2FA Authenticator (2FAS App)</string>
-    <string name="commons__OK">Oke</string>
+    <string name="commons__OK">OK</string>
     <string name="commons__add">Toevoegen</string>
     <!-- MARK: - Commons -->
     <string name="commons__cancel">Annuleren</string>
@@ -48,7 +48,7 @@
     <string name="commons__next">Volgende</string>
     <string name="commons__notice">Kennisgeving</string>
     <string name="commons__off">Uit</string>
-    <string name="commons__on">Aan\n</string>
+    <string name="commons__on">Aan</string>
     <!-- commons__point_your_camera_at_code_on_website -->
     <string name="commons__camera_title">Richt uw camera op het scherm om de QR-code vast te leggen.</string>
     <string name="commons__rename">Hernoemen</string>
@@ -79,12 +79,12 @@
     <string name="introduction__page_2_title">Simpel</string>
     <string name="introduction__page_2_content">Koppel 2FAS met uw online services. Activeer binnen enkele seconden tweefactorauthenticatie met uw QR-code.</string>
     <string name="introduction__page_3_title">Privé</string>
-    <string name="introduction__page_3_content">2FAS respecteert en bescherm uw privacy. Deze app zal nooit uw persoonlijke gegevens verzamelen, verwerken of gebruiken.</string>
+    <string name="introduction__page_3_content">2FAS respecteert en beschermt uw privacy. Deze app zal nooit uw persoonlijke gegevens verzamelen, verwerken of gebruiken.</string>
     <string name="introduction__page_4_title">Veilig</string>
     <string name="introduction__page_4_content_ios">Uw tokens worden offline opgeslagen in de apparaatopslag, dus vergeet niet een back-up van uw services te maken! Gebruik iCloud Synchronisatie en een pincode om u te beschermen tegen ongeoorloofde toegang en schade aan het apparaat.</string>
     <!-- introduction__start_using -->
     <string name="introduction__title">Beginnen met het gebruiken van 2FAS</string>
-    <string name="introduction__tos">servicevoorwaarden</string>
+    <string name="introduction__tos">Servicevoorwaarden</string>
     <string name="introduction__description_title">Koppel uw online service account met 2FAS of importeer uw tokens</string>
     <string name="introduction__pair_new_service">Nieuwe service koppelen</string>
     <!-- introduction__import_2fas -->
@@ -94,7 +94,7 @@
     <!-- introduction__not_sure -->
     <string name="introduction__what_to_do">Weet u niet zeker wat u moet doen?</string>
     <!-- introduction__ga_import_description -->
-    <string name="introduction__google_authenticator_import_process">Exporteer uw accounts van Google Authenticator naar een QR-code met behulp van de optie \"Accounts overzetten\".\u0020\u0020Maak vervolgens met een ander apparaat een foto van de geëxporteerde QR-code, stuur deze naar uw apparaat (of maak indien mogelijk een screenshot) en gebruik de optie \"Kies QR-code\" hieronder.\u0020\u0020Als u codes van een ander apparaat importeert, gebruikt u in plaats daarvan de knop \"QR-code scannen\".</string>
+    <string name="introduction__google_authenticator_import_process">Exporteer uw accounts van Google Authenticator naar een QR-code met behulp van de optie \"Accounts overzetten\". Maak vervolgens met een ander apparaat een foto van de geëxporteerde QR-code, stuur deze naar uw apparaat (of maak indien mogelijk een screenshot) en gebruik de optie \"Kies QR-code\" hieronder. Als u codes van een ander apparaat importeert, gebruikt u in plaats daarvan de knop \"QR-code scannen\".</string>
     <!-- introduction__choose_qr -->
     <string name="introduction__choose_qr_code">Kies QR-code</string>
     <!-- introduction__scan_qr -->
@@ -147,7 +147,7 @@
     <!-- settings__after_you_enable_widgets -->
     <string name="settings__widgets_title">Nadat u widgets heeft ingeschakeld, zijn al uw tokens toegankelijk zonder uw pincode.\n\nWeet u zeker dat u widgets wilt inschakelen?</string>
     <string name="settings__show_next_token">Volgende token tonen</string>
-    <string name="settings__see_incoming_tokens">Zie inkomende tokens op de lijst.</string>
+    <string name="settings__see_incoming_tokens">Bekijk komende tokens in de lijst.</string>
     <string name="settings__trash">Prullenbak</string>
     <string name="settings__restore">Herstellen</string>
     <string name="settings__trash_is_empty">Prullenbak is Leeg</string>
@@ -179,12 +179,12 @@
     <string name="tokens__service_key_to_short">Sleutel is te kort. Minimaal 4 tekens</string>
     <string name="tokens__service_name">Servicenaam</string>
     <!-- tokens__this_private_key_exists_used_in -->
-    <string name="tokens__service_key_already_used_title">De geheime sleutel van de gescande code wordt al gebruikt in %s. U scant het waarschijnlijk opnieuw</string>
+    <string name="tokens__service_key_already_used_title">De geheime sleutel van de gescande code wordt al gebruikt in %s. U scant deze waarschijnlijk opnieuw</string>
     <string name="tokens__this_qr_code_is_inavlid">Deze code is onjuist of wordt niet ondersteund. Probeer het opnieuw.</string>
     <string name="tokens__type_service_name">Typ de Servicenaam</string>
     <string name="tokens__enter_service_name">Voer Servicenaam in</string>
     <!-- tokens__unfortunately_we_dont_know_that_service_name_it -->
-    <string name="tokens__service_name_unknown_title">Helaas kennen we die service niet. Hoe zou u het willen noemen?</string>
+    <string name="tokens__service_name_unknown_title">Helaas kennen we die service niet. Hoe zou u deze willen noemen?</string>
     <!-- tokens__you_wont_be_able_to_restore -->
     <string name="tokens__token_not_possible_to_restore">U kunt deze token niet meer herstellen.</string>
     <string name="tokens__badge_color">Badgekleur</string>
@@ -198,7 +198,7 @@
     <string name="tokens__remove_service_from_app">Deze service verwijderen uit 2FAS-app</string>
     <!-- tokens__label_one_or_two -->
     <string name="tokens__label_characters_title">Label (1 of 2 tekens):</string>
-    <string name="tokens__pick_background_color">Kies achtergrond kleur:</string>
+    <string name="tokens__pick_background_color">Kies achtergrondkleur:</string>
     <string name="tokens__num_added">%s toegevoegd</string>
     <string name="tokens__next_token">Volgende Token: %s</string>
     <string name="tokens__next_token_title">Volgende Tokenwaarde</string>
@@ -207,7 +207,7 @@
     <!-- tokens__all_tokens_will_be_moved -->
     <string name="tokens__all_tokens_moved_to_group_title">Alle tokens zullen worden verplaatst naar de groep: \"Mijn tokens\"</string>
     <string name="tokens__add_group">Groep toevoegen</string>
-    <string name="tokens__group_name">Groep naam:</string>
+    <string name="tokens__group_name">Groepsnaam:</string>
     <string name="tokens__select_from_gallery">Selecteren uit Galerij</string>
     <string name="tokens__camera_is_unavailable">Camera is niet beschikbaar</string>
     <!-- tokens__check_if_app_has_proper_permissions -->
@@ -219,16 +219,16 @@
     <string name="tokens__no_correct_qr_code_found_title">Er is geen correcte QR-code in de geselecteerde afbeelding. Probeer een andere afbeelding.</string>
     <string name="tokens__select_service">Service selecteren</string>
     <string name="tokens__adding_service_question_title">Welke service wilt u toevoegen?</string>
-    <string name="tokens__retype_this_token">Voer dit token opnieuw in</string>
+    <string name="tokens__retype_this_token">Voer deze token opnieuw in</string>
     <!-- tokens__unlock_and_retype_this_token -->
-    <string name="tokens__unlock_and_retype_token_title">Ontgrendel en voer dit token opnieuw in.</string>
+    <string name="tokens__unlock_and_retype_token_title">Ontgrendel en voer deze token opnieuw in</string>
     <string name="tokens__group">Groep</string>
     <string name="tokens__select_group">Groep selecteren</string>
-    <string name="tokens__google_auth_import">2FA tokens importeren van de Google Authenticator app</string>
+    <string name="tokens__google_auth_import">2FA-tokens importeren van de Google Authenticator app</string>
     <string name="tokens__google_auth_import_subtitle">Met deze QR-code kunnen tokens worden geïmporteerd uit Google Authenticator</string>
     <!-- A number replaces %d  -->
     <string name="tokens__google_auth_out_of_title">%1$d van de %2$d</string>
-    <string name="tokens__google_auth_import_subtitle_end">Token worden geïmporteerd</string>
+    <string name="tokens__google_auth_import_subtitle_end">tokens worden geïmporteerd</string>
     <string name="tokens__sort_by">Sorteer</string>
     <!-- tokens__sort_by_az -->
     <string name="tokens__sort_by_a_to_z">A - Z</string>
@@ -239,7 +239,7 @@
     <!-- tokens__advanced_alert_title -->
     <string name="tokens__advanced_alert">Waarschuwing</string>
     <!-- tokens__advanced_alert_description -->
-    <string name="tokens__advanced_alert_description_title">Het wijzigen van de standaardtokeninstellingen wordt niet aanbevolen. Doe dit alleen wanneer uw 2FA-provider dit vereist en wanneer u duidelijke instructies heeft.</string>
+    <string name="tokens__advanced_alert_description_title">Het wijzigen van de geavanceerde instellingen wordt niet aanbevolen. Doe dit alleen wanneer uw 2FA-provider dit vereist en wanneer u duidelijke instructies heeft.</string>
     <string name="tokens__token_settings">Tokeninstellingen</string>
     <string name="tokens__otp_authentication">OTP-authenticatie</string>
     <string name="tokens__algorithm">Algoritme</string>
@@ -251,20 +251,20 @@
     <string name="tokens__second">%d sec</string>
     <string name="tokens__hotp">HOTP</string>
     <string name="tokens__totp">TOTP</string>
-    <string name="tokens__advanced_settings_footer_title">Het wijzigen van de standaardtokeninstellingen wordt niet aanbevolen. Doe dit alleen wanneer uw 2FA-provider dit vereist en wanneer u duidelijke instructies heeft.</string>
+    <string name="tokens__advanced_settings_footer_title">Het wijzigen van de geavanceerde instellingen wordt niet aanbevolen. Doe dit alleen wanneer uw 2FA-provider dit vereist en wanneer u duidelijke instructies heeft.</string>
     <string name="tokens__gallery_advice_title">Beste werkwijze</string>
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Service succesvol toegevoegd. We raden u ten zeerste aan dat u\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">verwijder de QR-schermafbeelding van uw galerij.\u0020</string>
-    <string name="tokens__gallery_advice_content_last">Als iemand deze screenshot van de QR-code overneemt, kunnen ze uw 2FA-codes naar deze service sturen.</string>
-    <string name="tokens__request_icon_page_title">Verzoek een icoon</string>
+    <string name="tokens__gallery_advice_content_middle_bold">de QR-schermafbeelding uit uw galerij verwijdert.</string>
+    <string name="tokens__gallery_advice_content_last">\nAls iemand deze screenshot van de QR-code overneemt, kunnen ze uw 2FA-codes voor deze service verkrijgen.</string>
+    <string name="tokens__request_icon_page_title">Een icoon aanvragen</string>
     <string name="tokens__request_icon_social_title">Laat het ons weten op Discord</string>
     <string name="tokens__request_icon_social_link">Log in op onze Discord server</string>
     <string name="tokens__request_icon_social_description">en laat gebruikers stemmen op aangevraagde iconen.</string>
     <string name="tokens__request_icon_middle">of</string>
     <string name="tokens__request_icon_provider_title">Laat het de serviceverlener weten</string>
-    <string name="tokens__request_icon_provider_description">U kunt Sociale Media of e-mail gebruik om deze tekst met hen te delen:</string>
+    <string name="tokens__request_icon_provider_description">U kunt Sociale Media of e-mail gebruiken om deze tekst met hen te delen:</string>
     <string name="tokens__request_icon_provider_message">Hoi! Ik gebruik de 2FAS-app om met 2FA in te loggen op uw service. Uw icoon ontbreekt echter! U kunt uw icoon hier indienen: https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_footnote">Vergeet niet het officiële account van het bedrijf te taggen!</string>
@@ -272,24 +272,24 @@
     <string name="tokens__order_icon_link">Een merkicoon aanvragen</string>
     <string name="tokens__order_icon_title">Een merkicoon aanvragen</string>
     <string name="tokens__order_menu_title">Selecteer de aanvraagmethode</string>
-    <string name="tokens__order_menu_option_user">Verzoek icoon als gebruiker</string>
+    <string name="tokens__order_menu_option_user">Icoon aanvragen als gebruiker</string>
     <string name="tokens__order_menu_option_company">Icoon als een bedrijf indienen</string>
     <!-- tokens__you_will_not_be_able_to_sign_in_to_your -->
     <string name="tokens__sign_in_not_possible_title">U kunt niet inloggen op uw %1$s-account zonder deze token, zolang u tweefactorauthenticatie voor %2$s heeft ingeschakeld.</string>
     <string name="voiceover__show_service_key">Geheime Sleutel tonen</string>
-    <string name="voiceover__copy_service_key">Kopieer geheime code</string>
+    <string name="voiceover__copy_service_key">Kopieer Geheime Sleutel</string>
     <!-- voiceover__seconds_left -->
     <string name="voiceover__seconds_left_counter_title">Teller met tijd in seconden voordat de token verandert</string>
-    <string name="voiceover__delete_button">Verwijder knop</string>
+    <string name="voiceover__delete_button">Verwijderknop</string>
     <string name="voiceover__service_deleted">Service verwijderd</string>
     <!-- voiceover__hidden_secret_key_use_show button -->
-    <string name="voiceover__reveal_hidden_secret_key_button_title">Dit veld bevat een verborgen Geheime Sleutel. Gebruik de knop Tonen om het te onthullen. Het werkt alleen als u de pincode van de app voor het vergrendelingsscherm heeft ingesteld</string>
+    <string name="voiceover__reveal_hidden_secret_key_button_title">Dit veld bevat een verborgen Geheime Sleutel. Gebruik de knop Tonen om deze te onthullen. Het werkt alleen als u de pincode van de app voor het vergrendelingsscherm heeft ingesteld</string>
     <string name="voiceover__service_name">Servicenaam: %s</string>
     <string name="voiceover__additional_info">Extra informatie: %s</string>
     <string name="voiceover__token_tap_to_copy">Token %s. Klik om te kopiëren</string>
     <string name="voiceover__edit">Bewerk %s</string>
     <string name="voiceover__service_label_with_name_and_color">Servicelabel met de naam %1$s en de kleur %2$s</string>
-    <string name="voiceover__service_icon">%s service icoon</string>
+    <string name="voiceover__service_icon">%s service-icoon</string>
     <string name="voiceover__selected">Geselecteerd</string>
     <string name="voiceover__not_selected">Niet geselecteerd</string>
     <string name="voiceover__badge_color">Badgekleur: %s</string>
@@ -298,12 +298,12 @@
     <string name="voiceover__add_service">Service toevoegen</string>
     <string name="voiceover__add_group">Groep toevoegen</string>
     <!-- voiceover__use_add_service_button -->
-    <string name="voiceover__use_add_service_button_title">Gebruik de knop Service toevoegen om een ​​nieuwe service toe te voegen</string>
+    <string name="voiceover__use_add_service_button_title">Gebruik de knop Service toevoegen om een nieuwe service toe te voegen</string>
     <string name="voiceover__no_search_results">Geen zoekresultaten</string>
     <!-- voiceover__sort_by -->
     <string name="voiceover__sort_by_title">Gebruik Sorteren op om services te sorteren</string>
     <string name="voiceover__spinner">Content laden</string>
-    <string name="backup__incorrect_secret">Kan geen back-up maken van tokens omdat \"%s\"-geheim ongeldige tekens bevat.\u0020\u0020Verwijder het uit de lijst en probeer het opnieuw</string>
+    <string name="backup__incorrect_secret">Kan geen back-up maken van tokens omdat \"%s\"-geheim ongeldige tekens bevat. Verwijder het uit de lijst en probeer het opnieuw</string>
     <string name="backup__import">Importeren</string>
     <string name="backup__export">Exporteren</string>
     <string name="backup__backup_disabled_title">2FAS Back-up wordt uitgeschakeld om de integriteit te beschermen</string>
@@ -320,18 +320,18 @@
     <!-- restore_if_you_forgotten -->
     <string name="restore__reset_Pin_title">Als u de pincode bent vergeten of de 2FAS-app wilt resetten, moet u de app opnieuw installeren.</string>
     <!-- restore_please_remember -->
-    <string name="restore__backup_advice">Houd er rekening mee dat als u geen back-up heeft en de app opnieuw instelt, u de toegang tot al uw codes verliest. Dit geldt ook voor de toegang tot al u 2FA-beveiligde accounts.</string>
+    <string name="restore__backup_advice">Houd er rekening mee dat als u geen back-up heeft en de app opnieuw instelt, u de toegang tot al uw codes verliest. Dit geldt ook voor de toegang tot al uw 2FA-beveiligde accounts.</string>
     <!-- restore_if_you_have_backup -->
     <string name="restore__backup_title">Maakt u zich geen zorgen als u een back-up heeft, dan kunt u al uw tokens herstellen.</string>
     <string name="backup__cloud_backup">Cloudback-up</string>
-    <string name="backup__icloud_sync">iCloud Synchronisatie\u0020</string>
+    <string name="backup__icloud_sync">iCloud Synchronisatie</string>
     <string name="backup__section_description">AANBEVOLEN: iCloud Synchronisatie houdt uw tokens veilig in Apple iCloud in geval van verlies of schade aan uw apparaat. Houd het ingeschakeld.</string>
     <string name="backup__file_backup">Bestandsback-up</string>
     <!-- backup__use_file_backup_for -->
     <string name="backup__file_backup_offline_title">Gebruik Bestandsback-up voor een offline back-up van uw tokens.</string>
     <string name="backup__backup_removal">Back-up verwijderen</string>
-    <string name="backup__delete_2fas_backup">Verwijder 2FAS Backup</string>
-    <string name="backup__warning_introduction">Waarschuwing! Als u 2FAS Back-up verwijdert, wist u ook alle tokens van andere apparaten die met dit account zijn gesynchroniseerd. Om de tokens op andere apparaten te behouden, moet u ervoor zorgen dat u de 2FAS back-up heeft uitgeschakeld voordat u de tokens verwijdert.</string>
+    <string name="backup__delete_2fas_backup">Verwijder 2FAS Back-up</string>
+    <string name="backup__warning_introduction">Waarschuwing! Als u 2FAS Back-up verwijdert, wist u ook alle tokens van andere apparaten die met dit account zijn gesynchroniseerd. Om de tokens op andere apparaten te behouden, moet u ervoor zorgen dat u de 2FAS back-up heeft uitgeschakeld voordat u de back-up verwijdert.</string>
     <!-- backup__i_want_to_delete -->
     <string name="backup__delete_title">Ik wil de back-up verwijderen</string>
     <string name="backup__export_to_backup_file">Back-up exporteren naar bestand</string>
@@ -357,7 +357,7 @@
     <string name="backup__incorrect_character_error">Verkeerd teken. Gebruik alleen letters tussen A-Z, a-z, cijfers en speciale tekens: -_/!#$%&amp;+*~@?=^.,\'(){}[]:;&lt;&gt;|</string>
     <string name="backup__to_short_error">Opgegeven zin is te kort (min. 3 tekens)</string>
     <string name="backup__passwords_dont_match">Wachtwoorden komen niet overeen</string>
-    <string name="backup__save_and_export">Deel en exporteer</string>
+    <string name="backup__save_and_export">Opslaan en exporteren</string>
     <string name="backup__set_password_title">Stel een wachtwoord in om uw back-upbestand beter te beveiligen</string>
     <string name="backup__enter_password_title">Voer een wachtwoord in voor dit back-upbestand om door te gaan met het importeren</string>
     <string name="backup__backup_file_password_title">Stel een wachtwoord in voor dit back-upbestand</string>
@@ -389,11 +389,11 @@
     <string name="settings__about">Over</string>
     <string name="settings__privacy_policy">Privacybeleid</string>
     <string name="settings__terms_of_service">Gebruiksvoorwaarden</string>
-    <string name="settings__version">App versie %s</string>
+    <string name="settings__version">App-versie %s</string>
     <string name="settings__no_limit">Geen limiet</string>
     <string name="settings__pin_code">Pincode</string>
-    <string name="settings__app_security">App beveiliging</string>
-    <string name="settings__app_blocking">Vergendelingsinstellingen</string>
+    <string name="settings__app_security">App-beveiliging</string>
+    <string name="settings__app_blocking">Vergrendelingsinstellingen</string>
     <string name="settings__face_id">Face ID</string>
     <string name="settings__touch_id">Touch ID</string>
     <!-- settings__how_many_attempts_header -->
@@ -410,16 +410,16 @@
     <string name="settings__donations">Donaties</string>
     <string name="settings__donate_twofas">Doneer aan 2FAS</string>
     <string name="new_version__new_version_title">Nieuwe versie</string>
-    <string name="new_version__new_version_message_ios">Een nieuwe versie van 2FAS is beschikbaar in de AppStore. Update nu!</string>
+    <string name="new_version__new_version_message_ios">Een nieuwe versie van 2FAS is beschikbaar in de App Store. Update nu!</string>
     <string name="new_version__update_action">Nu updaten</string>
     <!-- new_version__skip_action -->
     <string name="new_version__skip_title">Deze versie overslaan</string>
     <!-- new_version__later_action -->
     <string name="new_version__update_later">Later updaten</string>
     <string name="browser__browser_extension">Browserextensie</string>
-    <string name="browser__info_title">2FAS Webbrowser extensie</string>
-    <string name="browser__info_description_first">Installeer de 2FAS browser extensie op uw desktopcomputer.</string>
-    <string name="browser__info_description_second">Het koppelen met uw 2FAS-app.</string>
+    <string name="browser__info_title">2FAS-webbrowserextensie</string>
+    <string name="browser__info_description_first">Installeer de 2FAS-browserextensie op uw desktopcomputer.</string>
+    <string name="browser__info_description_second">Koppel deze met uw 2FAS-app.</string>
     <string name="browser__more_info">Meer info:</string>
     <string name="browser__more_info_link_title">2fas.com/be</string>
     <string name="browser__pair_with_web_browser">Koppelen met webbrowser</string>
@@ -431,26 +431,26 @@
     <!-- browser__pairing_already_paired_title -->
     <string name="browser__already_paired_title">Al gekoppeld!</string>
     <!-- browser__pairing_already_paired_description -->
-    <string name="browser__already_paired_description">Deze Browser Extensie is al gekoppeld met dit apparaat.</string>
+    <string name="browser__already_paired_description">Deze browserextensie is al gekoppeld met dit apparaat.</string>
     <string name="browser__contact_support">Klantenservice</string>
     <string name="browser__pairing_with_browser">Koppelen met browser</string>
     <!-- browser__paired_devices -->
     <string name="browser__paired_devices_browser_title">Gekoppelde apparaten (webbrowsers)</string>
     <string name="browser__add_new">Toevoegen</string>
     <!-- browser__this_device -->
-    <string name="browser__this_device_name">Apparaat bijnaam</string>
-    <string name="browser__device_name">Apparaat bijnaam</string>
+    <string name="browser__this_device_name">Apparaatbijnaam</string>
+    <string name="browser__device_name">Apparaatbijnaam</string>
     <string name="browser__name">Naam</string>
     <string name="browser__this_device_footer">Met deze bijnaam kunt u dit apparaat identificeren tussen andere apparaten die zijn gekoppeld met de 2FAS-browserextensie</string>
-    <string name="browser__browser_extension_settings">Browser Extensie instellingen</string>
+    <string name="browser__browser_extension_settings">Browserextensie-instellingen</string>
     <string name="browser__unkown_name">&lt;ONBEKENDE_NAAM&gt;</string>
     <string name="browser__request_source_description">%1$s heeft een 2FA-token aangevraagd voor %2$s. Selecteer de service die u wilt autoriseren en sla deze op met dit domein.</string>
-    <string name="browser__request">Browser verzoek</string>
+    <string name="browser__request">Browserverzoek</string>
     <!-- browser__code_success -->
     <string name="browser__code_success_title">Token succesvol verzonden!</string>
     <string name="browser__code_failure">Fout bij het verzenden van de code. %s</string>
     <string name="browser__deleting_paired_device_title">Gekoppeld apparaat verwijderen</string>
-    <string name="browser__deleting_paired_device_content">Weet u het zeker dat u dit gekoppelde apparaat wilt verwijderen?</string>
+    <string name="browser__deleting_paired_device_content">Weet u zeker dat u dit gekoppelde apparaat wilt verwijderen?</string>
     <string name="browser__pairing_date">Datum gekoppeld</string>
     <string name="browser__forget_this_browser">Vergeet deze webbrowser</string>
     <!-- browser__service_is_paired_list_description -->
@@ -459,7 +459,7 @@
     <string name="browser__deleting_extension_pairing_content">De volgende keer dat u de browserextensie gebruikt om u aan te melden bij %s, wordt u gevraagd dit domein opnieuw te koppelen.</string>
     <string name="browser__push_notifications_title">Push-meldingen</string>
     <string name="browser__push_notifications_content">Om toegang te krijgen tot functies zoals de Browserextensie heeft de applicatie toegang nodig tot Pushmeldingen. U kunt deze instelling op elk moment wijzigen in de Systeeminstellingen.</string>
-    <string name="browser__request_expired">Aanvraag verlopen\n</string>
+    <string name="browser__request_expired">Aanvraag verlopen</string>
     <string name="browser__2fa_token_request_title">2FA-tokenverzoek</string>
     <!-- ADD A SPACE AT THE END! -->
     <string name="browser__2fa_token_request_content">Wilt u de 2FA-token delen voor\u0020</string>
@@ -471,9 +471,9 @@
     <string name="backup__update_required_to_import_title_2">U heeft een nieuwe versie van de app nodig om de inhoud van dit bestand te importeren. U vindt de nieuwste versie in de Google Store</string>
     <string name="tokens__qr_code_leads_to_google_store">Deze QR-code verwijst u naar de Google Store</string>
     <string name="introduction__page_4_content_android">Uw tokens worden offline opgeslagen in de apparaatopslag, dus vergeet niet een back-up van uw services te maken! Gebruik Google Drive Synchronisatie en een pincode om u te beschermen tegen ongeoorloofde toegang en schade aan het apparaat.</string>
-    <string name="new_version__new_version_message_android">Er is een nieuwe versie van 2FAS beschikbaar in de Google Store.\u0020\u0020Update nu!</string>
+    <string name="new_version__new_version_message_android">Er is een nieuwe versie van 2FAS beschikbaar in de Google Store. Update nu!</string>
     <string name="security_error_no_match">Pincode komt niet overeen! Probeer het opnieuw.</string>
-    <string name="settings_developer_options">Ontwikkelaar opties</string>
+    <string name="settings_developer_options">Ontwikkelaarsopties</string>
     <string name="settings__external_import">Tokens importeren</string>
     <string name="settings__browser_extension_result_toolbar_title">Koppelresultaat</string>
     <string name="tokens__caution">OPGELET</string>
@@ -484,14 +484,14 @@
     <string name="intent_error_no_gallery_app">Systeemfout! Er is geen systeemgalerij-app.</string>
     <string name="gdrive_permission_title">Google Drive-toestemming</string>
     <string name="gdrive_permission_msg">We hebben Google Drive-machtiging nodig om de back-upbestanden in app-gegevens op te slaan.</string>
-    <string name="gdrive_internet_title">Internet connectie vereist</string>
+    <string name="gdrive_internet_title">Internetverbinding vereist</string>
     <string name="gdrive_internet_msg">Om met Google te kunnen synchroniseren, moet u een internetverbinding inschakelen.</string>
     <string name="gdrive_wipe_internet_msg">Om de toegang tot Google Drive in te trekken, moet u de internetverbinding inschakelen.</string>
     <string name="backup_explanation_msg">Bewaar en synchroniseer uw back-upbestand automatisch in de verborgen map op uw Google Drive. Deze map is alleen toegankelijk voor de 2FAS app.</string>
     <string name="backup_error_unknown">Er is een fout opgetreden tijdens het synchroniseren van de back-up. Start de app na een paar minuten opnieuw op en probeer het opnieuw.</string>
     <string name="backup_error_encrypt_unknown">Er is een fout opgetreden tijdens het versleutelen van de back-up. Stel uw wachtwoord opnieuw in.</string>
     <string name="backup_error_decrypt_unknown">Er is een fout opgetreden tijdens het ontsleutelen van de back-up. Stel uw wachtwoord opnieuw in.</string>
-    <string name="backup__google_drive_problem_title">Er is een probleem met iCloud. Controleer de systeeminstellingen</string>
+    <string name="backup__google_drive_problem_title">Er is een probleem met Google Drive. Controleer de systeeminstellingen</string>
     <string name="backup_error_auth">Er is een probleem opgetreden met de machtigingen van uw Google Drive-account. Probeer de synchronisatie in en uit te schakelen.</string>
     <string name="backup_error_no_password">Uw back-up is beveiligd met een wachtwoord. Schakel het in en voer uw wachtwoord in.</string>
     <string name="backup_error_wrong_password">Uw back-up is beveiligd met een wachtwoord maar het opgegeven wachtwoord is incorrect. Schakel het in en voer uw wachtwoord in.</string>
@@ -506,7 +506,7 @@
     <string name="export_backup_msg">Exporteer dit bestand om uw 2FAS-tokens veilig te bewaren. U kunt het later importeren naar dit of andere apparaten met behulp van de 2FAS-app.</string>
     <string name="export_backup_pass">Bestand exporteren zonder wachtwoord (niet aanbevolen)</string>
     <string name="import_backup_msg2">Dit bestand zal worden gesynchroniseerd met de servicelijst van de app.</string>
-    <string name="backup_notice_later">Mischien Later</string>
+    <string name="backup_notice_later">Misschien later</string>
     <string name="backup_notice_cta">Aanzetten</string>
     <string name="widgets_empty_msg">Geen services toegevoegd</string>
     <string name="backup__section_description_google">AANBEVOLEN: Google Drive Synchronisatie houdt uw tokens veilig in Google Drive in geval van verlies of schade aan uw apparaat. Houd het ingeschakeld.</string>
@@ -516,7 +516,7 @@
     <string name="backup_settings_password_set_subtitle">Beveilig een Google Drive back-upbestand met een aangepast wachtwoord.</string>
     <string name="backup_settings_password_remove_title">Wachtwoord verwijderen</string>
     <string name="backup_settings_password_remove_subtitle">Het wachtwoord voor uw Google Drive back-upbestand verwijderen</string>
-    <string name="backup_settings_account_title">Google account</string>
+    <string name="backup_settings_account_title">Google-account</string>
     <string name="backup_settings_sync_title">Laatste synchronisatie</string>
     <string name="browser_extension_result_success_description">2FAS zal u PUSH-meldingen sturen wanneer u zich met deze webbrowser aanmeldt bij uw online services. U hoeft uw tokens niet langer elke keer opnieuw in te voeren.</string>
     <string name="browser_extension_browser_dialog">Browsernaam</string>
@@ -534,13 +534,13 @@
     <string name="commons__search">Zoeken</string>
     <string name="errors__no_app">Geen applicaties die deze link ondersteunen</string>
     <string name="permissions__camera_permission">Camera-toestemming</string>
-    <string name="permissions__camera_permission_description">Camera-toestemming is nodig om de QR-codes te scannen. Als u deze functie wilt gebruiken, gaat u eerst naar Applicatie-informatie, dan naar Machtigingen en klikt u tenslotte op Camera inschakelen.</string>
+    <string name="permissions__camera_permission_description">Camera-toestemming is nodig om de QR-codes te scannen. Als u deze functie wilt gebruiken, gaat u eerst naar Applicatie-informatie, dan naar Machtigingen en klikt u ten slotte op Camera inschakelen.</string>
     <string name="security__disable_pin">Pincode uitschakelen</string>
     <string name="security__enter_your_new_pin">Voer uw nieuwe %s pincode in</string>
     <string name="security__pin_error_incorrect">Pincode incorrect! Probeer het opnieuw</string>
     <string name="settings__biometrics">Biometrie</string>
     <string name="settings__support">2FAS-ondersteuning</string>
-    <string name="settings__developer">Ontwikkkelaarsopties</string>
+    <string name="settings__developer">Ontwikkelaarsopties</string>
     <string name="settings__option_fingerprint">Biometrisch slot</string>
     <string name="settings__option_theme">Thema</string>
     <string name="settings__theme_option_auto">Automatisch</string>
@@ -550,7 +550,7 @@
     <string name="tokens__copied_clipboard">Token gekopieerd naar klembord!</string>
     <string name="tokens__next_copied_clipboard">Volgende Token naar klembord gekopieerd!</string>
     <string name="tokens__do_you_really_want_to_remove_all_devices">Wilt u deze 2FA-service permanent verwijderen?</string>
-    <string name="tokens__fab_addmanually">Handmatige toevoegen</string>
+    <string name="tokens__fab_addmanually">Handmatig toevoegen</string>
     <string name="tokens__qr_does_not_work">Deze QR-code werkt niet!</string>
     <!-- Could not read QR code from the image! -->
     <string name="tokens__qr_read_image_failed">Kon de QR-code van de afbeelding niet lezen!</string>
@@ -559,11 +559,11 @@
     <!-- Service could not be added, Service Key is invalid. Try again. -->
     <string name="tokens__service_add_error">Service kon niet worden toegevoegd omdat de Geheime Sleutel ongeldig is. Probeer het opnieuw.</string>
     <!-- A service with this Service Key already exists. Do you want to override it? -->
-    <string name="tokens__service_already_exists">Er bestaat al een service met deze Geheime Sleutel. Wilt u het overschrijven?</string>
+    <string name="tokens__service_already_exists">Er bestaat al een service met deze Geheime Sleutel. Wilt u deze overschrijven?</string>
     <string name="tokens__service_key_invalid_characters">Sleutel bevat ongeldige tekens</string>
     <string name="tokens__show_service_key">Geheime Sleutel tonen</string>
     <!-- Your Service Key is protected. Please add PIN or Fingerprint lock in order to see it. -->
-    <string name="tokens__show_service_key_setup_lock">Uw Geheime Sleutel is beveiligd. Voeg een pincode of vingerafdrukvergrendeling toe om het te zien.</string>
+    <string name="tokens__show_service_key_setup_lock">Uw Geheime Sleutel is beveiligd. Voeg een pincode of biometrische vergrendeling toe om deze te zien.</string>
     <string name="tokens__tokens_list_is_empty">Lijst met services is leeg</string>
     <string name="tokens__use_plus_button_to_add_tokens">Gebruik de \"+\" knop om een nieuwe service toe te voegen</string>
     <string name="tokens__you_will_not_be_able_to_sign_in_to_your">U kunt niet inloggen op uw %1$s-account zonder deze token zolang u tweefactorauthenticatie voor %2$s heeft ingeschakeld.\n\nU kunt deze token niet herstellen vanuit de 2FAS-prullenbak.</string>
@@ -575,7 +575,7 @@
     <string name="update_app_msg">Update alstublieft naar de nieuwste versie van 2FAS om toegang te krijgen tot alle functies en een hoog beveiligingsniveau te behouden.</string>
     <string name="delete_service_title">U bent aan het verwijderen</string>
     <!-- from your 2FAS service list.\n\nRemember, as long as you have second factor authentication turned on, you will not log in to %s account without this token. -->
-    <string name="delete_service_msg">uit uw 2FAS-servicelijst.\n\n Onthoud dat zolang u tweefactorauthenticatie heeft ingeschakeld, u zonder dit token niet zult inloggen op %s account.</string>
+    <string name="delete_service_msg">uit uw 2FAS-servicelijst.\n\nOnthoud dat zolang u tweefactorauthenticatie heeft ingeschakeld, u zonder deze token niet zult inloggen op %s account.</string>
     <string name="delete_service_cta">Verwijder</string>
     <string name="export_backup_cta">Exporteren</string>
     <string name="export_backup_share_cta">Delen</string>
@@ -601,7 +601,7 @@
     <string name="browser__result_error_cta">Scan de QR-code opnieuw</string>
     <string name="browser__scan_error_dialog_title">Fout</string>
     <!-- Scanned QR code has unsupported format. Please try again. -->
-    <string name="browser__scan_error_dialog_msg_invalid_code">De gescand QR-code heeft een niet-ondersteunde indeling. Probeer het opnieuw.</string>
+    <string name="browser__scan_error_dialog_msg_invalid_code">De gescande QR-code heeft een niet-ondersteunde indeling. Probeer het opnieuw.</string>
     <string name="browser__scan_error_dialog_msg_unknown">Onbekende fout bij het scannen van de QR-code. Probeer het opnieuw.</string>
     <string name="biometric_dialog_auth_cancel">Gebruik deze keer een pincode</string>
     <string name="biometric_dialog_setup_title">Authenticatie inschakelen</string>
@@ -621,10 +621,10 @@
     <string name="extension__send_question_content">%1$s heeft een 2FA-token aangevraagd voor %2$s</string>
     <string name="extension__error_while_sending">Fout bij het verzenden van de token</string>
     <string name="extension__not_paired_title">Deze website is niet gekoppeld</string>
-    <string name="extension__not_paired_content">Open de app en selecteer een versie voor dit domein</string>
+    <string name="extension__not_paired_content">Open de app en selecteer een service voor dit domein</string>
     <string name="extension__error_open_the_app">Open de app en controleer of de Browserextensie correct is gekoppeld</string>
     <string name="extension__error_no_internet">Er is een verbindingsprobleem</string>
-    <string name="extension__try_again">Probeer het opnieuw\n</string>
+    <string name="extension__try_again">Probeer het opnieuw</string>
     <string name="extension__error">Fout</string>
     <string name="extension__error_no_services">Voeg services toe aan de 2FAS-app om de browserextensie te laten werken</string>
     <string name="extension__approve">Goedkeuren</string>
@@ -632,8 +632,8 @@
     <string name="settings__turn_pin_code_to_enable_faceid">Schakel de pincode- en Face ID-autorisatie in om ongeautoriseerde toegang tot uw tokens op dit apparaat te voorkomen.</string>
     <string name="settings__turn_pin_code_to_enable_touchid">Schakel de pincode- en Touch ID-autorisatie in om ongeautoriseerde toegang tot uw tokens op dit apparaat te voorkomen.</string>
     <string name="settings__send_logs_error_not_exists">Opgegeven code is incorrect. Controleer het alstublieft nogmaals</string>
-    <string name="settings__send_logs_error_expired">Opgegeven code is verlopen. Neem contact op met het ondersteuningsteam om een ​​nieuwe te verkrijgen</string>
-    <string name="settings__send_logs_error_no_internet">Internet niet beschikbaar. Controller uw verbinding en probeer het opnieuw.</string>
+    <string name="settings__send_logs_error_expired">Opgegeven code is verlopen. Neem contact op met het ondersteuningsteam om een nieuwe te verkrijgen</string>
+    <string name="settings__send_logs_error_no_internet">Internet niet beschikbaar. Controleer uw verbinding en probeer het opnieuw.</string>
     <string name="settings__send_logs_error_server">Er lijkt een probleem te zijn met onze server. Als het aanhoudt, neem dan contact op met ons ondersteuningsteam</string>
     <string name="settings__send_logs_error_title">Handeling mislukt</string>
     <string name="settings__send_logs_sent_title">Logboeken verzonden</string>
@@ -642,13 +642,13 @@
     <string name="settings__send_logs_title">Logboeken aan het versturen</string>
     <string name="settings__send_logs_description_link">De code die door het ondersteuningsteam is verstrekt, is automatisch ingevuld. Logboeken verzenden?</string>
     <string name="settings__send_logs_description_edit">Gelieve de code verkregen van ons ondersteuningsteam in te voeren of te plakken</string>
-    <string name="settings__send_logs">Logboeken Versturen</string>
+    <string name="settings__send_logs">Logboeken versturen</string>
     <string name="settings__recommendation">Bekijk deze geweldige tweefactorauthenticatie-app van 2FAS: https://2fas.com</string>
-    <string name="settings__acknowledgements">Erkenningen</string>
+    <string name="settings__acknowledgements">Dankbetuigingen</string>
     <string name="introduction__import_external_app">Importeren vanuit externe app</string>
     <plurals name="past_duration_seconds">
-        <item quantity="one">moment geleden</item>
-        <item quantity="other">momenten geleden</item>
+        <item quantity="one">een moment geleden</item>
+        <item quantity="other">enkele momenten geleden</item>
     </plurals>
     <plurals name="past_duration_minutes">
         <item quantity="one">%d minuut geleden</item>
@@ -673,19 +673,19 @@
     <string name="commons__unknown_error">Er is een onbekende fout opgetreden! Probeer het opnieuw!</string>
     <string name="backup__export_result_success">Bestand succesvol opgeslagen!</string>
     <string name="backup__share_result_failure">Kon bestand niet delen!</string>
-    <string name="backup__enter_password_dialog_title">Type uw wachtwoord</string>
+    <string name="backup__enter_password_dialog_title">Typ uw wachtwoord</string>
     <string name="backup__remove_password_msg">Voer het back-upwachtwoord in om door te gaan met verwijderen.</string>
     <string name="backup__revoke_google_access_msg">Voer het back-upwachtwoord in om door te gaan met het intrekken van de toegang tot Google.</string>
-    <string name="backup__synchronization_settings">Synchronisatie instellingen</string>
+    <string name="backup__synchronization_settings">Synchronisatie-instellingen</string>
     <string name="backup__local_file_title">Lokaal bestand</string>
     <string name="backup__drive_title">Google Drive synchronisatie</string>
-    <string name="backup__delete_file_title">Uw back-upbestand verwijderen uit Google Drive</string>
+    <string name="backup__delete_file_title">Uw back-upbestand verwijderen uit Google Drive?</string>
     <string name="backup__delete_file_msg">Google Synchronisatie wordt uitgeschakeld. Uw tokens blijven lokaal beschikbaar, maar de 2FAS-app wordt uitgelogd van uw Google-account op al uw gesynchroniseerde andere apparaten, waaronder deze.</string>
-    <string name="backup__sync_status_waiting">Wachten voor synchroniseren...</string>
+    <string name="backup__sync_status_waiting">Wachten op synchronisatie...</string>
     <string name="backup__sync_status_progress">Synchroniseren...</string>
     <string name="import_backup_msg1_encrypted">U gaat een versleuteld back-upbestand importeren.</string>
     <string name="externalimport__choose_json_cta">Kies JSON-bestand</string>
-    <string name="externalimport__aegis_msg">Exporteer uw accounts van Aegis naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle importatie het bestand te verwijderen.</string>
+    <string name="externalimport__aegis_msg">Exporteer uw accounts van Aegis naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle import het bestand te verwijderen.</string>
     <string name="externalimport__raivo_msg">Gebruik de optie \"Exporteer OTP\'s naar ZIP-archief\" in Raivo\'s Instellingen, sla een ZIP-bestand op, pak het uit en importeer het JSON-bestand met de knop \"Kies JSON-bestand\".</string>
     <string name="externalimport__no_tokens_msg">Er zijn echter geen services die kunnen worden geïmporteerd.</string>
     <string name="commons__try_again">Probeer opnieuw</string>
@@ -697,7 +697,7 @@
     <string name="externalimport__aegis_success_msg">Dit JSON-bestand maakt het mogelijk om Aegis tokens te importeren.</string>
     <string name="externalimport__raivo_success_msg">Dit JSON-bestand maakt het mogelijk om Raivo tokens te importeren.</string>
     <string name="externalimport__read_error">Kon geen tokens lezen. Probeer een ander bestand te selecteren.</string>
-    <string name="settings__gd_sync_info">Google Drive synchronisatie herinnering</string>
+    <string name="settings__gd_sync_info">Google Drive-synchronisatieherinnering</string>
     <string name="settings__gd_sync_disable_confirm">Weet u het zeker? Zonder Google Drive synchronisatie kunt u uw tokens niet herstellen als u uw telefoon verliest of reset!</string>
     <string name="extension__code_sent_msg">Code succesvol verzonden</string>
     <string name="extension__code_sent_error_msg">Fout opgetreden bij het verzenden van de code</string>
@@ -709,13 +709,13 @@
     <string name="settings__ssl_error_title">SSL-Fout</string>
     <string name="settings__ssl_error_description">Er is een SSL-fout opgetreden en er kan geen beveiligde verbinding met de server worden gemaakt. Zorg ervoor dat u de nieuwste versie van de app heeft of probeer het netwerk te wijzigen.</string>
     <string name="backup__import_error_file_size">Het bestand dat u probeert te importeren is te groot. Limiet is 10 MB.</string>
-    <string name="backup__import_error_file_invalid">bestand is ongeldig</string>
+    <string name="backup__import_error_file_invalid">Het bestand dat u probeert te importeren is ongeldig of beschadigd. Kies een ander bestand.</string>
     <string name="appearance__toggle_active_search">Actief zoeken</string>
     <string name="appearance__active_search_description">Actief zoeken bij opstarten.</string>
-    <string name="widgets__expires_in">verloopt in:</string>
+    <string name="widgets__expires_in">Verloopt in:</string>
     <string name="widgets__settings">Widget-instellingen</string>
-    <string name="errors__input_integer_number">geheel getal invullen</string>
-    <string name="errors__input_number">ingevoerd nummer</string>
+    <string name="errors__input_integer_number">Invoer moet een geheel getal zijn</string>
+    <string name="errors__input_number">Invoer moet een getal zijn</string>
     <string name="errors__input_empty">Invoer mag niet leeg zijn</string>
     <string name="errors__input_too_long">Invoer is te lang. Limiet: %d</string>
     <string name="commons__best_match">Beste overeenkomst</string>
@@ -726,12 +726,12 @@
     <string name="settings__show_next_token_desc">Laat de volgende token zien wanneer de huidige token bijna is verlopen</string>
     <string name="settings__list_style">Stijl van de lijst</string>
     <string name="backup__reminder_msg">Google Drive niet gesynchroniseerd.</string>
-    <string name="backup__reminder_cta">Ga naar back-up instellingen.</string>
+    <string name="backup__reminder_cta">Ga naar back-upinstellingen</string>
     <string name="settings__list_style_option_default">Standaard</string>
     <string name="settings__list_style_option_compact">Compact</string>
     <string name="externalimport_lastpass">LastPass</string>
-    <string name="externalimport__lastpass_msg">Exporteer uw accounts van LastPass naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle importatie het bestand te verwijderen.</string>
-    <string name="settings__about_crash_optout_title">Crash Rapporten</string>
+    <string name="externalimport__lastpass_msg">Exporteer uw accounts van LastPass naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle import het bestand te verwijderen.</string>
+    <string name="settings__about_crash_optout_title">Crashrapporten</string>
     <string name="externalimport__lastpass_title">2FA-tokens importeren uit de LastPass app</string>
     <string name="externalimport__lastpass_success_msg">Dit JSON-bestand maakt het mogelijk om LastPass tokens te importeren.</string>
     <string name="externalimport__info_lastpass_title">Importeer tokens vanuit LastPass</string>
@@ -743,11 +743,11 @@
     <string name="tokens__add_title">Koppel de service met 2FAS</string>
     <string name="tokens__add_description">Richt uw camera op het scherm om de QR-code vast te leggen.</string>
     <string name="tokens__add_other_methods">Andere methodes</string>
-    <string name="tokens__add_enter_manual">Geheime sleutel invoeren</string>
+    <string name="tokens__add_enter_manual">Geheime sleutel handmatig invoeren</string>
     <string name="tokens__add_from_gallery">Een afbeelding van de QR-code uploaden</string>
     <string name="tokens__add_success_title">Bijna klaar!</string>
-    <string name="tokens__add_success_description">Om het koppelen van de service te voltooien, moet u deze token opnieuw invoeren.</string>
-    <string name="tokens__add_manual_title">Koppel de service aan met 2FAS</string>
+    <string name="tokens__add_success_description">Voer deze token in op de website van de service om het koppelen te voltooien.</string>
+    <string name="tokens__add_manual_title">Koppel de service met 2FAS</string>
     <string name="tokens__add_manual_description">Typ de naam van de service en de geheime sleutel.</string>
     <string name="tokens__add_manual_service_name">Servicenaam</string>
     <string name="tokens__add_manual_service_key">Geheime Sleutel</string>
@@ -765,7 +765,7 @@
     <string name="social__social_media">Social media-links</string>
     <string name="social__discord">Discord</string>
     <string name="social__youtube">YouTube</string>
-    <string name="social__twitter">Twitter</string>
+    <string name="social__twitter">X (voorheen Twitter)</string>
     <string name="social__github">GitHub</string>
     <string name="social__linkedin">LinkedIn</string>
     <string name="social__reddit">Reddit</string>
@@ -776,36 +776,36 @@
     <string name="browser__pair_manually_hint">Koppelingscode</string>
     <string name="externalimport__info_authenticatorpro_title">Importeer tokens vanuit Authenticator Pro</string>
     <string name="externalimport__authenticatorpro_success_msg">Met dit tekstbestand kunt u tokens vanuit Authenticator Pro importeren.</string>
-    <string name="externalimport__authenticatorpro_title">Importeer 2FA tokens vanuit de Authenticator Pro app</string>
+    <string name="externalimport__authenticatorpro_title">Importeer 2FA-tokens vanuit de Authenticator Pro app</string>
     <string name="externalimport__authenticatorpro_msg">Exporteer uw accounts van Authenticator Pro naar een onbeveiligd tekstbestand en upload deze met de \"Kies tekstbestand\" knop. Vergeet niet om het bestand te verwijderen na een succesvolle import.</string>
     <string name="externalimport__authenticatorpro">Stratum (Authenticator Pro)</string>
     <string name="externalimport__choose_txt_cta">Tekstbestand kiezen</string>
     <string name="fingerprint__biometric_invalidated">Biometrische aanmelding is uitgeschakeld vanwege wijzigingen in de vingerafdrukinstellingen van het systeem</string>
-    <string name="tokens__last_pass_import">2FA tokens importeren van LastPass app</string>
+    <string name="tokens__last_pass_import">2FA-tokens importeren van LastPass app</string>
     <string name="tokens__last_pass_import_subtitle">Met deze QR-code kunnen tokens worden geïmporteerd uit LastPass</string>
     <string name="tokens__add_with_guide">Begeleid me</string>
     <string name="guides__select_title">Door services bladeren</string>
     <string name="guides__select_description">Selecteer een service om te koppelen met de 2FAS-app</string>
     <string name="guides__select_provide_guide">Wilt u 2FA-handleidingen aanbieden voor uw service?</string>
-    <string name="guides__select_provide_guide_cta">Nu toepassen</string>
+    <string name="guides__select_provide_guide_cta">Nu aanmelden</string>
     <string name="color__pink">Roze</string>
     <string name="color__brown">Bruin</string>
     <string name="tokens__other_methods_header">Andere manieren?</string>
     <string name="tokens__camera_is_unavailable_app_permission">Camera is niet beschikbaar. Controleer de app-rechten in Systeeminstellingen</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
     <string name="tokens__camera_is_unavailable_app_permission_underline">Systeeminstellingen</string>
-    <string name="commons__text_short_title">The opgegeven tekst is te kort (minstens %d tekens)</string>
+    <string name="commons__text_short_title">De opgegeven tekst is te kort (minstens %d tekens)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
-    <string name="tokens__add_manual_advanced_description_highlight">wordt afgeraden</string>
-    <string name="guides__guide_init_title">2FAS handleiding</string>
+    <string name="tokens__add_manual_advanced_description_highlight">wordt niet aanbevolen</string>
+    <string name="guides__guide_init_title">2FAS-handleiding</string>
     <string name="guides__guide_title">2FAS voor %s</string>
-    <string name="guides__guide_universal_title">Universele 2FA Handleiding</string>
+    <string name="guides__guide_universal_title">Universele 2FA-handleiding</string>
     <string name="browser__save_choice">Mijn keuze onthouden</string>
     <string name="externalimport_andotp">andOTP</string>
     <string name="externalimport__andotp_title">2FA-tokens importeren van de andOTP app</string>
     <string name="externalimport__andotp_success_msg">Dit JSON-bestand maakt het mogelijk om andOTP tokens te importeren.</string>
     <string name="externalimport__info_andotp_title">Importeer tokens vanuit andOTP</string>
-    <string name="externalimport__andotp_msg">Exporteer uw accounts van andOTP naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle importatie het bestand te verwijderen.</string>
+    <string name="externalimport__andotp_msg">Exporteer uw accounts van andOTP naar een niet-versleuteld JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle import het bestand te verwijderen.</string>
     <string name="introduction__backup_description">In de volgende stap wordt u gevraagd om uw Google Drive-account, waar de 2FA-tokens veilig worden opgeslagen, te kiezen.</string>
     <string name="introduction__backup_take_risk_cta">Ik aanvaard het risico, geen back-up</string>
     <string name="introduction__backup_success">Google Drive-synchronisatie succesvol ingeschakeld!</string>
@@ -815,43 +815,43 @@
     <!-- "**...**" means thar part between those asterisks will be in bold. -->
     <string name="introduction__backup_icloud_description">2FAS gebruikt iCloud voor een veilige back-up en synchronisatie van uw 2FA-tokens. De versleutelde back-upgegevens worden opgeslagen in iCloud en zijn alleen toegankelijk via de 2FAS-app. Bovendien helpt deze functie bij het herstellen en synchroniseren van tokens op iOS-apparaten.</string>
     <string name="introduction__backup_icloud_cta">Meer informatie over back-up</string>
-    <string name="backup__enter_password_google_drive_msg1">Het lijkt erop dat u Google Drive back-upbestand is beveiligd met een wachtwoord. Typ het juiste wachtwoord in om verder te gaan. Als u uw Google Drive-back-upbestand wilt wissen,</string>
+    <string name="backup__enter_password_google_drive_msg1">Het lijkt erop dat uw Google Drive-back-upbestand is beveiligd met een wachtwoord. Typ het juiste wachtwoord in om verder te gaan. Als u uw Google Drive-back-upbestand wilt wissen,</string>
     <string name="backup__enter_password_google_drive_msg2">tik hier om te zien hoe</string>
     <string name="settings__preferences">Voorkeuren</string>
     <string name="settings__it_matters">Het is belangrijk</string>
     <string name="settings__manage_tokens">Tokens beheren</string>
-    <string name="settings__info_footer">Dankzij uw steun kunnen we nieuwe functies en verbeteringen. Hartelijk dank!</string>
+    <string name="settings__info_footer">Dankzij uw steun kunnen we nieuwe functies en verbeteringen ontwikkelen. Hartelijk dank!</string>
     <string name="settings__trash_option">Ophalen uit prullenbak</string>
     <string name="periodic_notification_tips">Fijn dat u bij ons op 2FAS bent! 🌟 Neem even de tijd om nuttige Tips &amp; Tricks 🛠️ in de app te ontdekken voor meer veiligheid 🔒.</string>
-    <string name="periodic_notification_backup">Schakel 2FAS Backup &amp; Sync in om ervoor te zorgen dat u nooit wordt buitengesloten, zelfs als u uw telefoon verliest - uw gemoedsrust in één tik! 🔐📱</string>
-    <string name="periodic_notification_browser_extension">Versnel uw aanmeldingen met de 2FAS Browser Extension! 🚀 Download nu voor een snellere, gemakkelijkere verificatie. 🌐✨</string>
-    <string name="periodic_notification_donate">We zijn dankbaar voor uw steun aan 2FAS! 🌟 Als u onze app nuttig vindt, overweeg dan een donatie om ons te helpen jouw digitale wereld veilig te houden. Alle beetjes helpen! 🙏💙</string>
+    <string name="periodic_notification_backup">Schakel 2FAS Back-up &amp; Synchronisatie in om ervoor te zorgen dat u nooit wordt buitengesloten, zelfs als u uw telefoon verliest - uw gemoedsrust in één tik! 🔐📱</string>
+    <string name="periodic_notification_browser_extension">Versnel uw aanmeldingen met de 2FAS-browserextensie! 🚀 Download nu voor een snellere, gemakkelijkere verificatie. 🌐✨</string>
+    <string name="periodic_notification_donate">We zijn dankbaar voor uw steun aan 2FAS! 🌟 Als u onze app nuttig vindt, overweeg dan een donatie om ons te helpen uw digitale wereld veilig te houden. Alle beetjes helpen! 🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
     <string name="tokens__steam">STEAM</string>
     <string name="widget__placeholder">Placeholder</string>
     <string name="widget__size_not_supported">Deze grootte wordt nog niet ondersteund</string>
     <string name="widget__settings_description">Selecteer welke services u graag wilt tonen op de widget. Als er geen services beschikbaar zijn, controleer dan of u Widgets heeft ingeschakeld in de sectie app-instellingen</string>
     <string name="widget__service_icon">Service-icoon</string>
-    <string name="widget__not_enabled">De widget functionaliteit is niet ingeschakeld in de sectie 2FAS-instellingen</string>
-    <string name="widget__not_enabled_no_services">De widget functionaliteit is niet ingeschakeld in de sectie 2FAS-instellingen en er zijn geen services in de app waaruit u kunt kiezen</string>
+    <string name="widget__not_enabled">De widgetfunctionaliteit is niet ingeschakeld in de sectie 2FAS-instellingen</string>
+    <string name="widget__not_enabled_no_services">De widgetfunctionaliteit is niet ingeschakeld in de sectie 2FAS-instellingen en er zijn geen services in de app waaruit u kunt kiezen</string>
     <string name="widget__no_services">Er zijn geen services in de app waaruit u kunt kiezen</string>
     <string name="widget__select_service_intent_description">Selecteer de service die u wilt tonen op uw 2FAS-widget.</string>
     <string name="widget__my_secured_account">Mijn beveiligde account</string>
     <string name="widget__token">Token</string>
-    <string name="watch__intro">2FAS watchOS-app is een companie app voor de 2FAS iOS-applicatie. Het zal services tonen die worden geback-upt door iCloud sync.\n\nVoeg ze toe aan Favoriete services voor snelle toegang.\n\nVergeet niet te doneren, zodat we het 2FAS-platform verder kunnen verbeteren!</string>
+    <string name="watch__intro">De 2FAS watchOS-app is een begeleidende app voor de mobiele 2FAS Auth-app.\n\nDeze toont tokens waarvan een back-up is gemaakt met iCloud-synchronisatie.</string>
     <string name="tokens__hotp_not_supported">HOTP-services worden nog niet ondersteund</string>
     <string name="tokens__favorite_services">Favoriete services</string>
     <string name="security__enter_new_pin_short">Voer nieuwe pincode in</string>
     <string name="security__repeat_new_pin_short">Herhaal nieuwe pincode</string>
-    <string name="commons__success">Success</string>
+    <string name="commons__success">Succes</string>
     <string name="security__enter_pin_short">Voer pincode in</string>
-    <string name="settings__sort_tokens">Token sorteren</string>
+    <string name="settings__sort_tokens">Tokens sorteren</string>
     <string name="appleWatch__installation_info_title">2FAS Apple Watch-app installeren</string>
-    <string name="appleWatch__installation_first_step">Installeer 2FAS Auth via de Watch app</string>
-    <string name="appleWatch__installation_first_step_link">Open de Watch app</string>
-    <string name="appleWatch__installation_second_step">Zorg ervoor dat iCloud Sync is ingeschakeld</string>
-    <string name="appleWatch__installation_second_step_link">Ga naar 2FAS Backup instellingen</string>
-    <string name="settings__apple_watch">Apple Watch / horloge</string>
+    <string name="appleWatch__installation_first_step">Installeer 2FAS Auth via de Watch-app</string>
+    <string name="appleWatch__installation_first_step_link">Open de Watch-app</string>
+    <string name="appleWatch__installation_second_step">Zorg ervoor dat iCloud Synchronisatie is ingeschakeld</string>
+    <string name="appleWatch__installation_second_step_link">Ga naar de instellingen van 2FAS Back-up</string>
+    <string name="settings__apple_watch">Apple Watch</string>
     <string name="widget__no_selected_services">Houd de service ingedrukt en selecteer deze om de widget te activeren...</string>
     <string name="widget__reveal_tokens_long_message">Uw 2FAS tokens voor 60 seconden onthullen</string>
     <string name="widget__reveal_tokens_short_message">Voor 60 seconden onthullen</string>
@@ -860,48 +860,48 @@
     <string name="tokens__show_service_qr_setup_lock">Uw service is beveiligd. Voeg een pincode of vingerafdruk toe om de QR-code te zien.</string>
     <string name="tokens__copy_uri">URI kopiëren</string>
     <string name="backup__cloud_encrypted_user">iCloud is versleuteld met een eigen wachtwoord. Voer dit wachtwoord in en activeer synchronisatie.</string>
-    <string name="backup__cloud_encrypted_system">iCloud is versleuteld met een systeemsleutel. Controleer of de iCloud Keychain is ingeschakeld.</string>
-    <string name="backup__synced">Gesynchroniseerd\u0020</string>
+    <string name="backup__cloud_encrypted_system">iCloud is versleuteld met een systeemsleutel. Controleer of iCloud-sleutelhanger is ingeschakeld.</string>
+    <string name="backup__synced">Gesynchroniseerd</string>
     <string name="backup__checking">Controleren...</string>
     <string name="backup__sync_disabled">Synchronisatie uitgeschakeld.</string>
     <string name="backup__sync_not_available">Synchronisatie niet beschikbaar: %s</string>
-    <string name="backup__watch_pairing_title">Verbinden met Apple Watch / horloge</string>
-    <string name="backup__watch_pairing_description">Wilt u een Apple Watch / horloge verbinden met uw iCloud backup? Voer de naam in voor uw toestel:</string>
+    <string name="backup__watch_pairing_title">Koppelen met Apple Watch</string>
+    <string name="backup__watch_pairing_description">Wilt u een Apple Watch koppelen met uw iCloud-back-up? Voer de naam in voor uw toestel:</string>
     <string name="backup__watch_pairing_default_name">Apple Watch</string>
-    <string name="backup__watch_pairing_action">Apparaat verbinden</string>
-    <string name="backup__watch_pairing_error">Kan niet met watch / horloge verbinden op dit moment. Verzeker dat cloud backup is ingeschakeld en synchroniseert met een wachtwoord.</string>
-    <string name="backup__cloud_error_title">Cloud backup fout</string>
-    <string name="backup__cloud_error_missing_system_key_content">Kan cloud backup niet ontsleutelen omdat er geen systeemsleutel is. Controleer of de iCloud Keychain synchronisatie is ingeschakeld en correct wrkt.</string>
-    <string name="backup__cloud_error_mismatch_key_content">Kan cloud backup niet ontsleutelen omdat deze is versleuteld met een systeemsleutel en u gebruikmaakt van een eigen wachtwoord. Wilt u dit omwisselen?</string>
-    <string name="backup__cloud_error_new_version_content">Kan niet synchroniseren met cloud backup omdat deze gemigreerd is naar een nieuwere versie van de app. Werk de app bij om cloud backup verder te gebruiken.</string>
-    <string name="backup__enter_cloud_backup_password_title">Cloud backup wachtwoord ingeven</string>
-    <string name="backup__enter_password_description">iCloud backup is versleuteld met jouw wachtwoord. Voer dit in om synchronisatie in te schakelen.</string>
+    <string name="backup__watch_pairing_action">Apparaat koppelen</string>
+    <string name="backup__watch_pairing_error">Kan op dit moment niet met de Watch koppelen. Zorg ervoor dat de iCloud-back-up is ingeschakeld en synchroniseert met een wachtwoord.</string>
+    <string name="backup__cloud_error_title">Fout in cloudback-up</string>
+    <string name="backup__cloud_error_missing_system_key_content">Kan de iCloud-back-up niet ontsleutelen omdat er geen systeemsleutel is gevonden. Controleer of de synchronisatie van iCloud-sleutelhanger is ingeschakeld en correct werkt. Als u een kopie heeft van de systeemsleutel waarmee de back-up is gemaakt, kunt u deze handmatig importeren in de sectie Geavanceerd. U kunt ook de back-up verwijderen en opnieuw beginnen.</string>
+    <string name="backup__cloud_error_mismatch_key_content">Kan cloudback-up niet ontsleutelen omdat deze is versleuteld met een systeemsleutel en u gebruikmaakt van een eigen wachtwoord. Wilt u dit omwisselen?</string>
+    <string name="backup__cloud_error_new_version_content">Kan niet synchroniseren met cloudback-up omdat deze gemigreerd is naar een nieuwere versie van de app. Werk de app bij om cloudback-up verder te gebruiken.</string>
+    <string name="backup__enter_cloud_backup_password_title">Wachtwoord voor cloudback-up ingeven</string>
+    <string name="backup__enter_password_description">iCloud-back-up is versleuteld met jouw wachtwoord. Voer dit in om synchronisatie in te schakelen.</string>
     <string name="backup__enter_password_failure">Fout %s</string>
-    <string name="backup__enter_password_wrong_password">Foutief wachtwoord! Probeer opnieuw</string>
-    <string name="backup__migration_title">Cloud backup aan het migreren</string>
-    <string name="backup__migration_subtitle">De app niet sluiten!</string>
-    <string name="backup__migration_description">Uw backup is versleuteld met een systeemsleutel. Deze seleutel zal worden gedeeld met uw apps die gebruikmaken van de iCloud Keychain. Onthoud dat u deze optie aan dient te hebben staan. Als u uw wachtwoordt wilt gebruiken, kan u dit in de Cloud backup instellingen doen na de migratie.</string>
-    <string name="commons__success_ex">Success!</string>
-    <string name="backup__encryption_type">Encryptie type</string>
-    <string name="backup__encryption_select">Selecteer encryptie type</string>
+    <string name="backup__enter_password_wrong_password">Foutief wachtwoord! Probeer het opnieuw. Controleer ook of iCloud-sleutelhanger is ingeschakeld, of importeer de vereiste sleutels handmatig vanaf het apparaat waarmee deze back-up is gemaakt.</string>
+    <string name="backup__migration_title">Upgrade wordt uitgevoerd</string>
+    <string name="backup__migration_subtitle">Even geduld...</string>
+    <string name="backup__migration_description">We upgraden de app om u nieuwe, geweldige beveiligingsfuncties te bieden.</string>
+    <string name="commons__success_ex">Succes!</string>
+    <string name="backup__encryption_type">Encryptietype</string>
+    <string name="backup__encryption_select">Selecteer encryptietype</string>
     <string name="backup__encryption_enter_password">Wachtwoord ingeven</string>
     <string name="backup__encryption_change_password">Wachtwoord veranderen</string>
-    <string name="backup__encryption_password_description">Wachtwoord wordt gebruikt om uw data te versleutelen. Als u het verliest, is het onmogelijk om uw data te recupereren uit de cloud backup.</string>
-    <string name="backup__encryption_change_title">Verander encryptie type</string>
+    <string name="backup__encryption_password_description">Wachtwoord wordt gebruikt om uw data te versleutelen. Als u het verliest, is het onmogelijk om uw data te recupereren uit de iCloud-back-up.</string>
+    <string name="backup__encryption_change_title">Verander encryptietype</string>
     <string name="backup__encryption_method_footer">Kies systeemsleutel of eigen wachtwoord</string>
-    <string name="backup__manage_paired_watches_title">Beheer verbonden Apple Watches</string>
-    <string name="backup__manage_paired_watches_footer">Voeg toe, verwijder, of hernoem Apple Watches met toegant tot deze Cloud backup</string>
-    <string name="backup__manage_paired_watches_rename_title">Hernoem watch / horloge</string>
+    <string name="backup__manage_paired_watches_title">Gekoppelde Apple Watches beheren</string>
+    <string name="backup__manage_paired_watches_footer">Voeg gesynchroniseerde Apple Watches toe, verwijder ze of hernoem ze.</string>
+    <string name="backup__manage_paired_watches_rename_title">Hernoem Watch</string>
     <string name="backup__manage_paired_watches_rename_description">Voer een nieuwe toestelnaam in</string>
     <string name="backup__manage_paired_watches_rename_action">Hernoemen</string>
-    <string name="backup__manage_paired_watches_title_short">Beheer watches / Horloges</string>
-    <string name="backup__manage_paired_watches_empty_list">Lijst is leeg. Watch / horloge verbinden met de + knop</string>
-    <string name="backup__manage_paired_watches_syncing">Cloud backup is aan het synchroniseren...</string>
-    <string name="backup__watch_pair_title">Verbind uw Apple Watch / horloge</string>
-    <string name="backup__watch_pair_description">Ga naar 2FAS Backup instellingen in 2FAS Auth op uw iPhone/iPad en navigeer naar \"Beheer verbonden Apple Watches\". Deze optie wordt zichtbaar als de backup is gesynchroniseerd. Scan daar de QR code.</string>
-    <string name="backup__watch_pair_qr_error">Fout bij het genereren van de QR Code</string>
+    <string name="backup__manage_paired_watches_title_short">Apple Watches</string>
+    <string name="backup__manage_paired_watches_empty_list">Lijst is leeg. Koppel een Watch met de + knop</string>
+    <string name="backup__manage_paired_watches_syncing">Cloudback-up is aan het synchroniseren...</string>
+    <string name="backup__watch_pair_title">Koppel uw Apple Watch</string>
+    <string name="backup__watch_pair_description">Ga naar de instellingen van 2FAS Back-up in 2FAS Auth op uw iPhone/iPad en navigeer naar \"Gekoppelde Apple Watches beheren\". Deze optie wordt zichtbaar als de back-up is gesynchroniseerd. Scan daar de QR-code.</string>
+    <string name="backup__watch_pair_qr_error">Fout bij het genereren van de QR-code</string>
     <string name="backup__cloud_switch_system_key">Wissel naar systeemsleutel</string>
-    <string name="backup__cloud_turn_backup_off">Cloud backup uitschakelen</string>
+    <string name="backup__cloud_turn_backup_off">Cloudback-up uitschakelen</string>
     <string name="commons__apply">Toepassen</string>
     <string name="backup__state">Status:</string>
     <string name="backup__check_password">Controleer wachtwoord</string>
@@ -917,17 +917,17 @@
     <string name="settings_open_twofass_appstore">Installeer 2FAS Pass</string>
     <string name="settings_open_twofass">Open 2FAS Pass</string>
     <string name="settings_manage_passwords_title">Wachtwoorden beheren</string>
-    <string name="quick_setup_drive_sync_title">Kluis synchronisatie</string>
+    <string name="quick_setup_drive_sync_title">Kluissynchronisatie</string>
     <string name="quick_setup_drive_sync_description">Synchroniseer uw gegevens veilig met Google Drive voor het geval dit apparaat verloren gaat of beschadigd raakt.</string>
     <string name="commons__file_creation_error">Bestand aanmaken mislukt</string>
     <string name="settings__export_pin_needed">Uw Geheime Sleutels zijn beveiligd. Voeg een pincode of biometrische vergrendeling toe om ze te exporteren.</string>
     <string name="settings__export_title_tokens">Exporteer Tokens</string>
     <string name="settings__export_title_qr_codes">Exporteer QR-codes</string>
-    <string name="settings__export_title_options">Exporteer Opties</string>
-    <string name="settings__export_options_save_file">OTP-Authenticatie bestand opslaan</string>
+    <string name="settings__export_title_options">Exportopties</string>
+    <string name="settings__export_options_save_file">OTPAuth-bestand opslaan</string>
     <string name="settings__export_options_export_qr_codes">Exporteer QR-codes</string>
-    <string name="settings__export_options_footer">Kies hoe u Tokens wilt exporteren. U kunt ze naar het klembord kopiëren, opslaan als een OTP-Authenticatie bestand of exporteren als QR-codes.</string>
-    <string name="settings__import_otpauth_title">OTP-Authenticatie links</string>
+    <string name="settings__export_options_footer">Kies hoe u Tokens wilt exporteren.</string>
+    <string name="settings__import_otpauth_title">OTPAuth-links</string>
     <string name="settings__import_from_file">Importeer vanuit bestand</string>
     <string name="settings__import_from_text_file">Importeer Tokens vanuit tekstbestand</string>
     <string name="settings__import_from_text_file_description">Tekstbestand moet een lijst met links bevatten die beginnen met \'otpauth://\'.</string>
@@ -945,13 +945,13 @@
     <string name="transfer__export_otp_qr">Exporteer Tokens als QR-codes</string>
     <string name="exportwarning__title_file">Exporteer Tokens naar bestand</string>
     <string name="exportwarning__cta_file">Exporteer naar bestand</string>
-    <string name="exportwarning__description_file">U staat op het punt om al uw 2FA-tokens, inclusief geheime sleutels, naar een niet versleuteld bestand te exporteren. Iedereen die toegang heeft tot dit bestand kan het gebruiken om controle over uw accounts te krijgen. Bewaar het daarom op een veilige plaats.</string>
+    <string name="exportwarning__description_file">U staat op het punt om al uw 2FA-tokens, inclusief geheime sleutels, naar een niet-versleuteld bestand te exporteren. Iedereen die toegang heeft tot dit bestand kan het gebruiken om controle over uw accounts te krijgen. Bewaar het daarom op een veilige plaats.</string>
     <string name="exportwarning__toggle">Ik begrijp het risico</string>
     <string name="transfer__import_otpauth_file">Algemeen OTPAuth-bestand</string>
-    <string name="exportwarning__description_qr">U staat op het punt al uw 2FA-tokens te exporteren naar een niet versleuteld ZIP-bestand met QR-codes erin. Deze QR-codes kunnen worden gebruikt om controle over uw accounts te krijgen. Bewaar ze daarom op een veilige plaats.</string>
+    <string name="exportwarning__description_qr">U staat op het punt al uw 2FA-tokens te exporteren naar een niet-versleuteld ZIP-bestand met QR-codes erin. Deze QR-codes kunnen worden gebruikt om controle over uw accounts te krijgen. Bewaar ze daarom op een veilige plaats.</string>
     <string name="exportwarning__title_qr">Exporteer Tokens als QR-codes</string>
-    <string name="exportwarning__cta_qr">Exporteer als QR-code</string>
-    <string name="commons__icloud_backup_password">Wachtwoord voor iCloud backup</string>
+    <string name="exportwarning__cta_qr">Exporteer als QR-codes</string>
+    <string name="commons__icloud_backup_password">Wachtwoord voor iCloud-back-up</string>
     <string name="backup__manage_title">Back-up beheren</string>
     <string name="backup__password_length_error">Wachtwoord moet %1$d-%2$d tekens lang zijn.</string>
     <string name="backup__password_characters_error">Wachtwoord mag alleen letters, cijfers, spaties en symbolen bevatten.</string>
@@ -959,7 +959,7 @@
     <string name="backup__encryption_title">Encryptie</string>
     <string name="backup__removing_password">Wachtwoord verwijderen</string>
     <string name="backup__veryfing_password">Wachtwoord verifiëren</string>
-    <string name="backup__verify_password_description">iCloud backup is versleuteld met uw wachtwoord. Voer het in om wijzigingen toe te passen.</string>
+    <string name="backup__verify_password_description">iCloud-back-up is versleuteld met uw wachtwoord. Voer het in om wijzigingen toe te passen.</string>
     <string name="backup__password_set">Wachtwoord succesvol ingesteld</string>
     <string name="backup__setting_password">Wachtwoord instellen</string>
     <string name="backup__changing_password">Wachtwoord veranderen</string>
@@ -975,24 +975,24 @@
     <string name="appearance_dynamic_colors_description">Wijzig de appkleuren dynamisch op basis van je achtergrond.</string>
     <string name="backup__section_note">OPMERKING: iCloud-synchronisatie bewaart encryptiesleutels in iCloud-sleutelhanger. Als iCloud-sleutelhanger is uitgeschakeld, exporteer je sleutels dan handmatig via Back-up beheren. Zonder dit kun je je gegevens niet herstellen en niet synchroniseren met andere apparaten.</string>
     <string name="backup__keys_import_warning">Het importeren van sleutels overschrijft je huidige encryptiesleutels. Wil je doorgaan?</string>
-    <string name="backup__key_import_system_key">Systeemcode</string>
+    <string name="backup__key_import_system_key">Systeemsleutel</string>
     <string name="backup__keys_import_error">Importeren van sleutels mislukt.</string>
     <string name="watch__intro_step1">Volg deze instructies om je watch-app te koppelen.</string>
     <string name="watch__intro_step2">Ga naar de instellingen van ‘2FAS Back-up’ in de 2FAS Auth-app op je iPhone.</string>
-    <string name="watch__intro_step3">Controleer in de iOS-systeeminstellingen of iCloud-reservekopie is gesynchroniseerd en iCloud-sleutelhanger is ingeschakeld.</string>
+    <string name="watch__intro_step3">Controleer in de iOS-systeeminstellingen of iCloud-back-up is gesynchroniseerd en iCloud-sleutelhanger is ingeschakeld.</string>
     <string name="watch__intro_step4">Selecteer ‘Gekoppelde Apple Watches beheren’.</string>
     <string name="watch__intro_step5">Tik op ‘+’ en scan de QR-code op de volgende pagina.</string>
     <string name="watch__intro_step6">Je kunt dit venster nu sluiten. Synchroniseren kan even duren.</string>
-    <string name="tokens__empty_screen_in_trash">Je hebt **%d** diensten in je Prullenbak.</string>
+    <string name="tokens__empty_screen_in_trash">Je hebt **%d** services in je Prullenbak.</string>
     <string name="commons__go_to_trash">Ga naar Prullenbak</string>
     <string name="backup__moved_to_trash_title">Resultaat van iCloud-synchronisatie</string>
-    <string name="backup__moved_to_trash_message">De laatste iCloud-synchronisatie heeft al je diensten naar de Prullenbak verplaatst. Je kunt ze op elk moment herstellen.</string>
+    <string name="backup__moved_to_trash_message">De laatste iCloud-synchronisatie heeft al je services naar de Prullenbak verplaatst. Je kunt ze op elk moment herstellen.</string>
     <string name="commons__understood">Begrepen</string>
     <string name="introduction__backup_icloud_description_note">Dit is standaard ingeschakeld en kan op elk moment worden uitgeschakeld in de back-upinstellingen van de app.</string>
     <string name="introduction__call_1">Welkom bij</string>
     <string name="introduction__call_2">2FAS Auth</string>
     <string name="restore__reset__title">De app herstellen</string>
-    <string name="login__hello_header">Hallo, daar ben ik weer!</string>
+    <string name="login__hello_header">Hallo, daar ben je weer!</string>
     <string name="login__hello_header_1">Hallo!</string>
     <string name="login__hello_header_2">Welkom terug!</string>
     <string name="login__hello_header_3">Leuk je weer te zien!</string>
@@ -1002,7 +1002,7 @@
     <string name="guides__step_number">Stap %d</string>
     <string name="about__generate_logs">Logboeken genereren</string>
     <string name="about__generate_logs_alert_title">Logboeken genereren?</string>
-    <string name="about__generate_logs_alert_message">Wil je logboeken genereren?</string>
+    <string name="about__generate_logs_alert_message">Wil je logboeken genereren? Dit kan even duren.</string>
     <string name="about__generate_logs_alert_action">Genereren</string>
     <string name="introduction__backup_header">Back-up</string>
     <string name="home__app_review_title">Bevalt 2FAS Auth je?</string>
@@ -1037,12 +1037,12 @@
     <string name="tokens__service_autodetected_title">Mogelijk servicetype: %s</string>
     <string name="externalimport_proton">Proton Authenticator</string>
     <string name="externalimport__info_proton_title">Importeer tokens vanuit Proton Authenticator</string>
-    <string name="externalimport__proton_msg">Exporteer uw accounts van Proton Authenticator naar een JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle importatie het bestand te verwijderen.</string>
+    <string name="externalimport__proton_msg">Exporteer uw accounts van Proton Authenticator naar een JSON-bestand en upload het door de knop \"Kies JSON-bestand\" te gebruiken. Vergeet niet om na een succesvolle import het bestand te verwijderen.</string>
     <string name="externalimport__proton_success_msg">Dit JSON-bestand maakt het mogelijk om Proton Authenticator tokens te importeren.</string>
     <string name="externalimport__proton_title">2FA-tokens importeren uit de Proton Authenticator app</string>
     <string name="tokens__group_use_default_name">Standaard gebruiken</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
-    <string name="externalimport__bitwarden_msg">Exporteer uw accounts van Bitwarden Authenticator naar een niet-versleuteld JSON- of CSV-bestand en upload het door de knop \"Kies JSON- of CSV-bestand\" te gebruiken. Vergeet niet om na een succesvolle importatie het bestand te verwijderen.</string>
+    <string name="externalimport__bitwarden_msg">Exporteer uw accounts van Bitwarden Authenticator naar een niet-versleuteld JSON- of CSV-bestand en upload het door de knop \"Kies JSON- of CSV-bestand\" te gebruiken. Vergeet niet om na een succesvolle import het bestand te verwijderen.</string>
     <string name="externalimport__bitwarden_success_msg">Dit bestand maakt het mogelijk om Bitwarden tokens te importeren.</string>
     <string name="externalimport__bitwarden_title">2FA-tokens importeren uit de Bitwarden app</string>
     <string name="externalimport__choose_json_csv_cta">Kies JSON- of CSV-bestand</string>
@@ -1052,10 +1052,10 @@
     <string name="externalimport_onepassword">1Password</string>
     <string name="externalimport__ente_msg">Exporteer uw accounts van Ente Auth naar een tekstbestand en upload deze met de \"Tekstbestand kiezen\" knop. Vergeet niet om het bestand te verwijderen na een succesvolle import.</string>
     <string name="externalimport__ente_success_msg">Met dit tekstbestand kunt u tokens vanuit Ente Auth importeren.</string>
-    <string name="externalimport__ente_title">Importeer 2FA tokens vanuit de Ente Auth app</string>
+    <string name="externalimport__ente_title">Importeer 2FA-tokens vanuit de Ente Auth app</string>
     <string name="externalimport__onepassword_msg">Exporteer uw accounts van 1Password naar een CSV-bestand en upload deze met de \"Kies CSV-bestand\" knop. Vergeet niet om het bestand te verwijderen na een succesvolle import.</string>
     <string name="externalimport__onepassword_success_msg">Met dit CSV-bestand kunt u tokens vanuit 1Password importeren.</string>
-    <string name="externalimport__onepassword_title">Importeer 2FA tokens vanuit de 1Password app</string>
+    <string name="externalimport__onepassword_title">Importeer 2FA-tokens vanuit de 1Password app</string>
     <string name="externalimport__choose_csv_cta">Kies CSV-bestand</string>
     <string name="externalimport__info_ente_title">Importeer tokens vanuit Ente Auth</string>
     <string name="externalimport__info_onepassword_title">Importeer tokens vanuit 1Password</string>
@@ -1083,4 +1083,93 @@
     <string name="externalimport__ga_batch_already_scanned">Deze QR-code is al gescand</string>
     <string name="externalimport__ga_batch_different_export">Deze QR-code hoort bij een andere export</string>
     <string name="tokens__copy_token_long">Token kopiëren</string>
+    <string name="tokens__add_manual_other_settings">Andere optionele instellingen</string>
+    <string name="tokens__add_manual_service_name_placeholder">Naam</string>
+    <string name="tokens__add_manual_service_key_placeholder">Sleutel</string>
+    <string name="tokens__edit_icon">Icoon aanpassen</string>
+    <string name="tokens__icon_editor_icon">Icoon</string>
+    <string name="tokens__icon_editor_search">Services zoeken</string>
+    <string name="tokens__icon_editor_label_placeholder">1 of 2 tekens</string>
+    <string name="tokens__change_icon">Icoon veranderen</string>
+    <string name="tokens__service_name_too_short">De opgegeven naam is te kort (min. %d tekens)</string>
+    <string name="tokens__service_name_too_long">De opgegeven naam is te lang (max. %d tekens)</string>
+    <string name="extension__local_data_unavailable">Je services zijn momenteel niet beschikbaar. Open 2FAS Auth en probeer het opnieuw.</string>
+    <string name="storage__key_lost_auto_reset">Als de sleutel nog steeds ontbreekt, worden de lokale gegevens automatisch gereset. Resterende app-starts tot dat moment: %d</string>
+    <string name="storage__key_lost_msg">2FAS Auth kan de sleutel niet vinden die de gegevens op dit apparaat beschermt. De sleutel verlaat nooit het apparaat waarop hij is aangemaakt, dus dit gebeurt meestal na het herstellen van een back-up of de overstap naar een nieuw apparaat.\n\nAls het om hetzelfde apparaat gaat en er niets is hersteld, sluit 2FAS dan volledig af en open de app opnieuw, of start je apparaat opnieuw op – er wordt voorlopig niets verwijderd.\n\nAls je weet dat de sleutel verloren is gegaan, reset dan de lokale gegevens. Services die met iCloud zijn gesynchroniseerd, worden opnieuw gedownload; andere services moeten worden geïmporteerd uit je back-upbestand.</string>
+    <string name="storage__key_lost_title">Je gegevens kunnen niet worden ontgrendeld</string>
+    <string name="storage__local_data_unavailable_msg">2FAS Auth heeft momenteel geen toegang tot de sleutel die je gegevens beschermt, waardoor je services niet kunnen worden weergegeven. Je gegevens zijn veilig en er is niets gewijzigd.\n\nProbeer het zo meteen opnieuw. Helpt dat niet, sluit 2FAS dan volledig af en open de app opnieuw, of start je apparaat opnieuw op.\n\nHelpt dat ook niet, dan kun je de lokale gegevens resetten. Hiermee worden de services op dit apparaat verwijderd – services die met iCloud zijn gesynchroniseerd, worden opnieuw gedownload.</string>
+    <string name="storage__local_data_unavailable_title">Je gegevens zijn tijdelijk niet beschikbaar</string>
+    <string name="storage__migration_failed_msg">2FAS Auth kon de gegevens op dit apparaat niet bijwerken naar het nieuwe formaat. Je gegevens zijn niet gewijzigd.\n\nProbeer het opnieuw. Blijft het mislukken, maak dan wat opslagruimte vrij en start je apparaat opnieuw op.\n\nAls laatste redmiddel kun je de lokale gegevens resetten. Hiermee worden de services op dit apparaat verwijderd. Services die met iCloud zijn gesynchroniseerd, worden opnieuw gedownload.</string>
+    <string name="storage__migration_failed_title">Je gegevens konden niet worden bijgewerkt</string>
+    <string name="storage__reset_confirm_action">Resetten</string>
+    <string name="storage__reset_confirm_msg">Alle services op dit apparaat worden verwijderd. Deze actie kan niet ongedaan worden gemaakt. Services die met iCloud zijn gesynchroniseerd, worden opnieuw gedownload.</string>
+    <string name="storage__reset_confirm_title">Lokale gegevens resetten?</string>
+    <string name="storage__reset_local_data">Lokale gegevens resetten</string>
+    <string name="storage__still_unavailable">Nog steeds niet beschikbaar. Probeer het zo meteen opnieuw.</string>
+    <string name="storage__try_again">Probeer opnieuw</string>
+    <string name="widget__local_data_unavailable">Open 2FAS Auth om je services te laden</string>
+    <string name="backup__cant_create_keys_msg">De encryptiesleutels konden niet worden aangemaakt. Start je apparaat opnieuw op. Helpt dat niet, controleer dan of er vrije opslagruimte op je apparaat is en of iCloud-sleutelhanger is ingeschakeld.</string>
+    <string name="backup__error_cant_create_keys">De encryptiesleutels konden niet worden aangemaakt</string>
+    <string name="backup__error_missing_all_keys">De encryptiesleutels van de iCloud-back-up ontbreken</string>
+    <string name="backup__error_missing_system_key">De systeemsleutel van de iCloud-back-up ontbreekt</string>
+    <string name="backup__error_missing_user_key">Het back-upwachtwoord is nodig op dit apparaat</string>
+    <string name="backup__error_unreadable_records">Sommige gegevens in de iCloud-back-up kunnen niet worden gelezen</string>
+    <string name="backup__unreadable_records_msg">Sommige gegevens in je iCloud-back-up kunnen op dit apparaat niet worden gelezen, daarom is de back-up uitgeschakeld. Er is niets gewijzigd. Als je het back-upwachtwoord op een ander apparaat aan het wijzigen bent, wacht dan tot dat klaar is en schakel de back-up daarna weer in. Blijft dit gebeuren, wis dan de iCloud-back-up en begin opnieuw met de gegevens op dit apparaat.</string>
+    <string name="backup__missing_key_clear_action">Back-up wissen</string>
+    <string name="backup__missing_key_clear_confirm_msg">Alles in je iCloud-back-up wordt verwijderd en vervangen door de gegevens op dit apparaat. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="backup__missing_key_clear_confirm_title">iCloud-back-up wissen?</string>
+    <string name="backup__missing_key_clear_failed">De iCloud-back-up kon niet worden gewist. Controleer je internetverbinding en probeer het opnieuw. Er is niets gewijzigd.</string>
+    <string name="backup__missing_key_clear_msg">Wis de iCloud-back-up en begin opnieuw met de gegevens op dit apparaat.</string>
+    <string name="backup__missing_key_clear_title">Ik heb de sleutels niet</string>
+    <string name="backup__missing_key_import_msg">Als je je encryptiesleutels naar een bestand hebt geëxporteerd, importeer dat bestand dan om weer toegang te krijgen.</string>
+    <string name="backup__missing_key_import_title">Ontbrekende sleutels importeren</string>
+    <string name="backup__missing_key_keychain_msg">Open de app Instellingen, tik op je naam en daarna op iCloud, en controleer of \'Wachtwoorden en sleutelhanger\' is ingeschakeld. De ontbrekende sleutels worden dan mogelijk automatisch weer gesynchroniseerd.</string>
+    <string name="backup__missing_key_keychain_title">Controleer of iCloud-sleutelhanger aan staat</string>
+    <string name="backup__missing_key_password_action">Wachtwoord invoeren</string>
+    <string name="backup__missing_key_password_msg">Je iCloud-back-up is beveiligd met een wachtwoord. Voer het in om de back-up op dit apparaat te openen.</string>
+    <string name="backup__missing_key_password_title">Voer je back-upwachtwoord in</string>
+    <string name="backup__missing_key_password_wrong">Dit wachtwoord komt niet overeen met je iCloud-back-up. Probeer het opnieuw.</string>
+    <string name="backup__missing_key_title_all">De encryptiesleutels van je iCloud-back-up ontbreken</string>
+    <string name="backup__missing_key_title_system">De systeemsleutel van je iCloud-back-up ontbreekt</string>
+    <string name="backup__missing_key_title_user">Je back-upwachtwoord is nodig</string>
+    <string name="backup__keys_import_wrong_keys">Met deze sleutels kan je iCloud-back-up niet worden ontsleuteld – deze is versleuteld met andere sleutels of met een wachtwoord. Er is niets gewijzigd.</string>
+    <string name="backup__missing_key_create_action">Nieuwe sleutel maken</string>
+    <string name="backup__missing_key_create_confirm_msg">Als een ander apparaat de huidige systeemsleutel nog heeft, wordt de sleutel daar ook vervangen en vraagt dat apparaat opnieuw om het back-upwachtwoord. Sleutels die eerder naar een bestand zijn geëxporteerd, werken dan niet meer.</string>
+    <string name="backup__missing_key_create_confirm_title">Nieuwe systeemsleutel maken?</string>
+    <string name="backup__missing_key_create_msg">Gebruik dit alleen als geen van je andere apparaten de systeemsleutel heeft. Die apparaten vragen dan opnieuw om het back-upwachtwoord.</string>
+    <string name="backup__missing_key_create_title">Nieuwe systeemsleutel maken</string>
+    <string name="backup__missing_key_local_system_msg">Je iCloud-back-up is beveiligd met je wachtwoord. Zonder de systeemsleutel kan dit apparaat de encryptiesleutels niet exporteren en niet koppelen met een Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">De systeemsleutel van de iCloud-back-up ontbreekt op dit apparaat</string>
+    <string name="backup__encryption">Encryptie:</string>
+    <string name="backup__encryption_password">Eigen wachtwoord</string>
+    <string name="backup__encryption_system_key">Systeemsleutel</string>
+    <string name="backup__keys_import_unverified_title">Deze sleutels kunnen niet worden gecontroleerd</string>
+    <string name="backup__keys_import_unverified_warning">Je iCloud-back-up is beveiligd met een wachtwoord, dus de sleutels in het bestand kunnen er niet mee worden gecontroleerd. Ze vervangen de encryptiesleutels op al je apparaten. Als het niet de sleutels van deze back-up zijn, vragen je andere apparaten opnieuw om het back-upwachtwoord en moeten gekoppelde Apple Watches opnieuw worden gekoppeld. Importeer alleen een bestand dat uit deze back-up is geëxporteerd.</string>
+    <string name="backup__icloud_sync_status">Status van iCloud Synchronisatie</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

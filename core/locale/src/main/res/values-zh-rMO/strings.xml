@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: zh-Hant, Traditional Chinese
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:20 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:42 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -75,13 +75,13 @@
     <string name="fingerprint__use_pin_title">這次使用 PIN 碼</string>
     <!-- MARK: - Introduction -->
     <string name="introduction__page_1_title">你真棒！</string>
-    <string name="introduction__page_1_content">有了 2FAS 應用程式，您的手機就成了您線上服務的私人安全金鑰。 2FAS 應用程式 — 深受全球 600 多萬使用者的信賴。</string>
+    <string name="introduction__page_1_content">有了 2FAS 應用程式，您的手機就成了您線上服務的私人安全金鑰。 2FAS 應用程式 — 深受全球 1000 多萬使用者的信賴。</string>
     <string name="introduction__page_2_title">簡單</string>
     <string name="introduction__page_2_content">將 2FAS 與您的線上服務配對，使用 QR 碼在幾秒鐘內啟動雙重認證。</string>
     <string name="introduction__page_3_title">隱私</string>
     <string name="introduction__page_3_content">2FAS 尊重並保護您的隱私。本應用程式絕不會收集、處理或使用您的任何個人資料。</string>
     <string name="introduction__page_4_title">安全</string>
-    <string name="introduction__page_4_content_ios">由於您的令牌透過設備離線儲存，所以記得備份你的服務！使用 iCloud 同步和 PIN 碼來防止未經授權的存取和裝置損壞。</string>
+    <string name="introduction__page_4_content_ios">由於您的權杖透過裝置離線儲存，所以記得備份你的服務！使用 iCloud 同步和 PIN 碼來防止未經授權的存取和裝置損壞。</string>
     <!-- introduction__start_using -->
     <string name="introduction__title">開始使用 2FAS</string>
     <string name="introduction__tos">服務條款</string>
@@ -94,7 +94,7 @@
     <!-- introduction__not_sure -->
     <string name="introduction__what_to_do">不知道該怎麼做？</string>
     <!-- introduction__ga_import_description -->
-    <string name="introduction__google_authenticator_import_process">使用「轉移帳號」選項將您的帳戶從 Google Authenticator 匯出為 QR 碼。然後使用另一台裝置拍攝匯出的二維碼圖片，傳送到您的裝置（儘可能截圖），並使用下面的「選擇二維碼」選項。如果您正在從另一台裝置匯入代碼，請使用「掃描 QR 碼」按鈕。</string>
+    <string name="introduction__google_authenticator_import_process">使用「轉移帳號」選項將您的帳戶從 Google Authenticator 匯出為 QR 碼。然後使用另一台裝置拍攝匯出的 QR 碼圖片，傳送到您的裝置（或在可能的情況下截圖），並使用下面的「選擇 QR 碼」選項。如果您正在從另一台裝置匯入代碼，請使用「掃描 QR 碼」按鈕。</string>
     <!-- introduction__choose_qr -->
     <string name="introduction__choose_qr_code">選擇 QR 碼</string>
     <!-- introduction__scan_qr -->
@@ -147,7 +147,7 @@
     <!-- settings__after_you_enable_widgets -->
     <string name="settings__widgets_title">啟用小工具後，無需 PIN 碼即可存取您的所有權杖。\n\n您確定要啟用小工具嗎？</string>
     <string name="settings__show_next_token">顯示下一個權杖</string>
-    <string name="settings__see_incoming_tokens">在清單上檢視接收到的權杖</string>
+    <string name="settings__see_incoming_tokens">在清單上檢視下一個權杖</string>
     <string name="settings__trash">資源回收筒</string>
     <string name="settings__restore">還原</string>
     <string name="settings__trash_is_empty">資源回收筒已清空</string>
@@ -159,7 +159,7 @@
     <string name="tokens__choose_method">選擇方法</string>
     <string name="tokens__duplicated_private_key">金鑰已重複</string>
     <!-- tokens__incorrect_private_key -->
-    <string name="tokens__incorrect_service_key">金鑰錯誤：僅限允許使用數字 2 到 7 和字母，最大長度為 512 個字元。</string>
+    <string name="tokens__incorrect_service_key">金鑰錯誤：僅允許使用數字 2 到 7 和字母，最大長度為 512 個字元。</string>
     <string name="tokens__try_again">好的，讓我們再試一次</string>
     <!-- Original: To capture the QR code
          tokens__point_right_2fa_code -->
@@ -176,7 +176,7 @@
     <!-- Original: Take another try with a different search term
          tokens__search_take_another_try_different_search_term -->
     <string name="tokens__try_different_search_term">換個搜尋字詞再試一次</string>
-    <string name="tokens__service_key_to_short">密鑰太短，需要至少 4 個字元</string>
+    <string name="tokens__service_key_to_short">金鑰太短，需要至少 4 個字元</string>
     <string name="tokens__service_name">服務名稱</string>
     <!-- tokens__this_private_key_exists_used_in -->
     <string name="tokens__service_key_already_used_title">掃描 QR 碼中的金鑰已在 %s 中使用，您可能重複掃描。</string>
@@ -191,7 +191,7 @@
     <string name="tokens__change_brand_icon">變更品牌圖示</string>
     <string name="tokens__change_label">變更標籤</string>
     <string name="tokens__service_information">服務資訊</string>
-    <string name="tokens__personalization">個性化</string>
+    <string name="tokens__personalization">個人化</string>
     <string name="tokens__brand_icon">品牌圖示</string>
     <string name="tokens__label">標籤</string>
     <!-- tokens__remove_the_service -->
@@ -225,9 +225,9 @@
     <string name="tokens__group">群組</string>
     <string name="tokens__select_group">選擇群組</string>
     <string name="tokens__google_auth_import">從 Google Authenticator 應用程式匯入 2FA 權杖</string>
-    <string name="tokens__google_auth_import_subtitle">此 QR 碼可從 Google Authenticator 匯入令牌</string>
+    <string name="tokens__google_auth_import_subtitle">此 QR 碼可從 Google Authenticator 匯入權杖</string>
     <!-- A number replaces %d  -->
-    <string name="tokens__google_auth_out_of_title">%1$d 中的 %2$d</string>
+    <string name="tokens__google_auth_out_of_title">%1$d / %2$d</string>
     <string name="tokens__google_auth_import_subtitle_end">權杖將被匯入。</string>
     <string name="tokens__sort_by">排序方式</string>
     <!-- tokens__sort_by_az -->
@@ -254,10 +254,10 @@
     <string name="tokens__advanced_settings_footer_title">不建議變更進階設定。只有在您的 2FA 提供者要求且您有明確指示的情況下，才可以進行變更。</string>
     <string name="tokens__gallery_advice_title">最佳範例</string>
     <!-- ADD A SPACE AT THE END -->
-    <string name="tokens__gallery_advice_content_first">服務已成功新增。我們強烈建議您…</string>
+    <string name="tokens__gallery_advice_content_first">服務已成功新增。我們強烈建議您</string>
     <!-- ADD A SPACE AFTER COMA -->
     <string name="tokens__gallery_advice_content_middle_bold">刪除相簿內的 QR 碼截圖。</string>
-    <string name="tokens__gallery_advice_content_last">如果有人截取了這張 QR 碼截圖，他們就能取得您的 2FA 代碼使用這項服務。</string>
+    <string name="tokens__gallery_advice_content_last">\n如果有人取得了這張 QR 碼截圖，他們就能取得您的 2FA 代碼使用這項服務。</string>
     <string name="tokens__request_icon_page_title">申請圖示</string>
     <string name="tokens__request_icon_social_title">在 Discord 上通知我們</string>
     <string name="tokens__request_icon_social_link">登入我們的 Discord 伺服器</string>
@@ -272,7 +272,7 @@
     <string name="tokens__order_icon_link">申請品牌圖示</string>
     <string name="tokens__order_icon_title">申請品牌圖示</string>
     <string name="tokens__order_menu_title">選擇要求方法</string>
-    <string name="tokens__order_menu_option_user">以使用者身分申請圖示</string>
+    <string name="tokens__order_menu_option_user">以使用者身份申請圖示</string>
     <string name="tokens__order_menu_option_company">以公司身份提交圖示</string>
     <!-- tokens__you_will_not_be_able_to_sign_in_to_your -->
     <string name="tokens__sign_in_not_possible_title">只要開啟了 %1$s 的雙重認證，如果沒有此權杖，您將無法登入 %2$s 帳戶。</string>
@@ -289,7 +289,7 @@
     <string name="voiceover__token_tap_to_copy">權杖為 %s。按一下以複製。</string>
     <string name="voiceover__edit">編輯 %s</string>
     <string name="voiceover__service_label_with_name_and_color">帶有名稱 %1$s 和顏色 %2$s 的服務標籤</string>
-    <string name="voiceover__service_icon">%s 服务圖示</string>
+    <string name="voiceover__service_icon">%s 服務圖示</string>
     <string name="voiceover__selected">已選定</string>
     <string name="voiceover__not_selected">未選擇</string>
     <string name="voiceover__badge_color">徽章顏色：%s</string>
@@ -320,12 +320,12 @@
     <!-- restore_if_you_forgotten -->
     <string name="restore__reset_Pin_title">如果您忘記了 PIN 碼或想要重設 2FAS 應用程式，則必須重新安裝應用程式。</string>
     <!-- restore_please_remember -->
-    <string name="restore__backup_advice">請注意：如果您沒有備份就重設本應用程式，您將失去對所有密碼的存取權，同時也將失去對所有受 2FA 保護的帳戶的存取權限。</string>
+    <string name="restore__backup_advice">請注意：如果您沒有備份就重設本應用程式，您將失去對所有代碼的存取權，同時也將失去對所有受 2FA 保護的帳戶的存取權限。</string>
     <!-- restore_if_you_have_backup -->
     <string name="restore__backup_title">如果您有備份，不用緊張，您可以嘗試還原所有代碼。</string>
     <string name="backup__cloud_backup">雲端備份</string>
     <string name="backup__icloud_sync">iCloud 同步</string>
-    <string name="backup__section_description">建議：iCloud 同步可以在裝置遺失或損壞的情況下，將您的令牌安全地儲存在 Apple iCloud。請保持其開啟。</string>
+    <string name="backup__section_description">建議：iCloud 同步可以在裝置遺失或損壞的情況下，將您的權杖安全地儲存在 Apple iCloud。請保持其開啟。</string>
     <string name="backup__file_backup">檔案備份</string>
     <!-- backup__use_file_backup_for -->
     <string name="backup__file_backup_offline_title">使用檔案備份離線備份權杖。</string>
@@ -334,7 +334,7 @@
     <string name="backup__warning_introduction">警告！如果刪除 2FAS 備份，您也會刪除與此帳戶同步的其他裝置上的所有權杖。為保留其他裝置上的權杖，請確保在刪除前已關閉 2FAS 備份。</string>
     <!-- backup__i_want_to_delete -->
     <string name="backup__delete_title">我想刪除備份</string>
-    <string name="backup__export_to_backup_file">將備份匯出到文件</string>
+    <string name="backup__export_to_backup_file">將備份匯出到檔案</string>
     <!-- backup__you_can_import_exported_file -->
     <string name="backup__import_file_title">您可以使用 2FAS 應用程式將匯出的檔案匯入其他裝置</string>
     <string name="backup__export_to_file">匯出至檔案</string>
@@ -348,8 +348,8 @@
     <string name="backup__no_new_services">沒有可匯入的內容</string>
     <string name="backup__file_error">檔案錯誤！</string>
     <!-- backup__services_form_file_will_be_merged -->
-    <string name="backup__services_merge_title">文件中的服務將與您應用程式中的服務合併</string>
-    <string name="backup__no_new_services_error">此文件為空白，或其中的所有服務均已在應用程式中可用</string>
+    <string name="backup__services_merge_title">檔案中的服務將與您應用程式中的服務合併</string>
+    <string name="backup__no_new_services_error">此檔案為空白，或其中的所有服務均已在應用程式中可用</string>
     <string name="backup__update_required_to_import_title">您需要更新至最新版本的應用程式才能匯入此檔案的內容，您可以在 App Store 中找到最新版本。</string>
     <string name="backup__cant_read_file_error">無法讀取此檔案，檔案可能已損壞，或嘗試存取時出錯。請選擇另一個檔案。</string>
     <string name="backup__password">密碼</string>
@@ -363,13 +363,13 @@
     <string name="backup__backup_file_password_title">為備份檔案設定密碼</string>
     <string name="backup__incorrect_password">密碼錯誤</string>
     <!-- %d - number -->
-    <string name="backup__new_services">%d 新服務</string>
+    <string name="backup__new_services">%d 個新服務</string>
     <!-- %d - number -->
     <string name="backup__services_imported_count">從檔案匯入了 %d 個服務</string>
     <!-- backup__user_has_icloud_problem -->
     <string name="backup__icloud_problem">iCloud 發生問題，請檢查系統設定。</string>
     <!-- backup__encrypted_unsupported -->
-    <string name="backup__encrypted_files_not_supported">此文件已加密，我們僅支援未加密的檔案。</string>
+    <string name="backup__encrypted_files_not_supported">此檔案已加密，我們僅支援未加密的檔案。</string>
     <string name="tokens__copy_token">複製權杖</string>
     <!-- tokens__i_want_to_delete_this_servie -->
     <string name="tokens__i_want_to_delete_this_token">是，我想刪除此服務</string>
@@ -377,7 +377,7 @@
     <string name="color__light_blue">淺藍色</string>
     <string name="color__indigo">靛藍色</string>
     <string name="color__purple">紫色</string>
-    <string name="color__turquoise">綠松色</string>
+    <string name="color__turquoise">綠松石色</string>
     <string name="color__green">綠色</string>
     <string name="color__red">紅色</string>
     <string name="color__orange">橙色</string>
@@ -397,7 +397,7 @@
     <string name="settings__face_id">Face ID</string>
     <string name="settings__touch_id">Touch ID</string>
     <!-- settings__how_many_attempts_header -->
-    <string name="settings__too_many_attempts_header">在嘗試 X 次失敗後阻止連線：</string>
+    <string name="settings__too_many_attempts_header">失敗嘗試次數：</string>
     <string name="settings__how_many_attempts_footer">在應用程式被鎖定之前，選擇最大允許的連續失敗嘗試次數（鎖定時間可在下方變更）。</string>
     <string name="settings__block_for">鎖定時間</string>
     <string name="settings__3_minutes">3 分鐘</string>
@@ -441,9 +441,9 @@
     <string name="browser__this_device_name">裝置暱稱</string>
     <string name="browser__device_name">裝置暱稱</string>
     <string name="browser__name">名稱</string>
-    <string name="browser__this_device_footer">此暱稱將幫助您在與 2FAS 瀏覽器擴充功能配對的其他裝置中識別此設備</string>
+    <string name="browser__this_device_footer">此暱稱將幫助您在與 2FAS 瀏覽器擴充功能配對的其他裝置中識別此裝置</string>
     <string name="browser__browser_extension_settings">瀏覽器擴充功能設定</string>
-    <string name="browser__unkown_name">&lt;UNKOWN_NAME&gt;</string>
+    <string name="browser__unkown_name">&lt;未知名稱&gt;</string>
     <string name="browser__request_source_description">%1$s 為 %2$s 申請了一個 2FA 權杖。請選擇要授權並儲存到此網域的服務。</string>
     <string name="browser__request">瀏覽器請求</string>
     <!-- browser__code_success -->
@@ -491,7 +491,7 @@
     <string name="backup_error_unknown">備份同步期間發生錯誤，請在幾分鐘後重新啟動應用程式，並再試一次。</string>
     <string name="backup_error_encrypt_unknown">備份加密時發生錯誤，請重新設定密碼。</string>
     <string name="backup_error_decrypt_unknown">備份解密時發生錯誤，請重新設定密碼。</string>
-    <string name="backup__google_drive_problem_title">iCloud 發生問題，請檢查系統設定。</string>
+    <string name="backup__google_drive_problem_title">Google Drive 發生問題，請檢查系統設定。</string>
     <string name="backup_error_auth">您的 Google Drive 帳戶權限有問題。請嘗試開啟和關閉同步功能。</string>
     <string name="backup_error_no_password">您的備份已受密碼保護，請開啟並輸入密碼。</string>
     <string name="backup_error_wrong_password">您的備份已受密碼保護，但提供的密碼不正確。請開啟備份並輸入密碼。</string>
@@ -503,7 +503,7 @@
     <string name="customization_edit_label">編輯標籤</string>
     <string name="groups_delete_msg">您確定要刪除該群組嗎？</string>
     <string name="export_backup_title">您的備份檔案已準備好匯出</string>
-    <string name="export_backup_msg">匯出此文件以安全備份您的 2FAS 權杖，稍後您可以使用 2FAS 應用程式將其匯入本裝置或其他裝置。</string>
+    <string name="export_backup_msg">匯出此檔案以安全備份您的 2FAS 權杖，稍後您可以使用 2FAS 應用程式將其匯入本裝置或其他裝置。</string>
     <string name="export_backup_pass">匯出沒有密碼的檔案\n（不建議）</string>
     <string name="import_backup_msg2">該檔案將與應用程式的服務清單同步。</string>
     <string name="backup_notice_later">下次再說</string>
@@ -523,7 +523,7 @@
     <string name="biometric_dialog_auth_title">身份驗證</string>
     <string name="biometric_dialog_auth_subtitle">使用您的生物辨識認證</string>
     <string name="about_licenses">開放源碼授權</string>
-    <string name="externalimport_description">您可以從不同的應用程式將權杖匯入 2FAS。請先從清單中選擇一個應用，然後按照說明操作。</string>
+    <string name="externalimport_description">您可以從不同的應用程式將權杖匯入 2FAS。請先從清單中選擇一個應用程式，然後按照說明操作。</string>
     <string name="externalimport_select_app">選擇應用程式</string>
     <string name="externalimport_google_authenticator">Google Authenticator</string>
     <string name="externalimport_aegis">Aegis</string>
@@ -551,7 +551,7 @@
     <string name="tokens__next_copied_clipboard">下一個權杖已複製至剪貼簿！</string>
     <string name="tokens__do_you_really_want_to_remove_all_devices">您想永久刪除此 2FA 服務嗎？</string>
     <string name="tokens__fab_addmanually">手動新增</string>
-    <string name="tokens__qr_does_not_work">此 QR 碼為無效！</string>
+    <string name="tokens__qr_does_not_work">此 QR 碼無效！</string>
     <!-- Could not read QR code from the image! -->
     <string name="tokens__qr_read_image_failed">無法讀取圖片中的 QR 碼！</string>
     <string name="tokens__qr_read_image_try_again">嘗試選擇不同的圖片。</string>
@@ -580,13 +580,13 @@
     <string name="export_backup_cta">匯出</string>
     <string name="export_backup_share_cta">分享</string>
     <string name="import_backup_title">從檔案匯入備份</string>
-    <string name="import_backup_msg1">您將透過以下命令匯入備份檔案</string>
+    <string name="import_backup_msg1">您將匯入一個備份檔案，其中包括</string>
     <string name="import_backup_cta">匯入</string>
     <string name="widgets_warning_msg">在小工具中顯示的權杖不受您的 PIN 碼保護。\n\n您確定要在小工具中顯示您的權杖嗎？</string>
     <string name="widgets_warning_title">警告！</string>
     <string name="widgets_warning_cta">是的，我確定</string>
     <string name="backup_notice_title">2FAS 備份</string>
-    <string name="backup_notice_msg">啟用 2FAS 備份。在重置或遺失手機的情況下，您可以還原所有令牌。</string>
+    <string name="backup_notice_msg">啟用 2FAS 備份。在重設或遺失手機的情況下，您可以還原所有權杖。</string>
     <string name="brand_empty_msg">抱歉，未找到品牌</string>
     <!-- Select which services will be visible on widget: -->
     <string name="widgets_select_msg">選擇在小工具上顯示的服務：</string>
@@ -603,7 +603,7 @@
     <!-- Scanned QR code has unsupported format. Please try again. -->
     <string name="browser__scan_error_dialog_msg_invalid_code">掃描的 QR 碼格式不支援，請再試一次。</string>
     <string name="browser__scan_error_dialog_msg_unknown">掃描 QR 碼時發生未知錯誤，請再試一次。</string>
-    <string name="biometric_dialog_auth_cancel">使用 PIN 碼</string>
+    <string name="biometric_dialog_auth_cancel">這次使用 PIN 碼</string>
     <string name="biometric_dialog_setup_title">啟用身份驗證</string>
     <string name="biometric_dialog_setup_cancel">取消</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
@@ -645,7 +645,7 @@
     <string name="settings__send_logs">傳送日誌</string>
     <string name="settings__recommendation">試用這個來自 2FAS 的超棒的雙重認證應用程式吧！ https://2fas.com</string>
     <string name="settings__acknowledgements">鳴謝</string>
-    <string name="introduction__import_external_app">從外部應用程式導入</string>
+    <string name="introduction__import_external_app">從外部應用程式匯入</string>
     <plurals name="past_duration_seconds">
         <item quantity="other">剛剛</item>
     </plurals>
@@ -680,19 +680,19 @@
     <string name="import_backup_msg1_encrypted">您將匯入一個加密的備份檔案。</string>
     <string name="externalimport__choose_json_cta">選擇 JSON 檔案</string>
     <string name="externalimport__aegis_msg">將您的帳戶從 Aegis 匯出到未加密的 JSON 檔案並使用「選擇 JSON 檔案」按鈕上傳。匯入成功後，請記得刪除該檔案。</string>
-    <string name="externalimport__raivo_msg">使用 Raivo 設定中的「將 OTP 匯出到 ZIP 檔案」選項，先儲存 ZIP 文件，然後解壓縮並按一下「選擇 JSON 檔案」按鈕以匯入 JSON 檔案。</string>
+    <string name="externalimport__raivo_msg">使用 Raivo 設定中的「將 OTP 匯出到 ZIP 檔案」選項，先儲存 ZIP 檔案，然後解壓縮並按一下「選擇 JSON 檔案」按鈕以匯入 JSON 檔案。</string>
     <string name="externalimport__no_tokens_msg">不過，沒有可以匯入的服務。</string>
     <string name="commons__try_again">請再試一次</string>
     <string name="commons__proceed">繼續</string>
     <string name="externalimport__ga_title">從 Google Authenticator 應用程式匯入 2FA 權杖</string>
     <string name="externalimport__aegis_title">從 Aegis 應用程式匯入 2FA 權杖</string>
     <string name="externalimport__raivo_title">從 Raivo 應用程式匯入 2FA 權杖</string>
-    <string name="externalimport__ga_success_msg">此 QR 碼可從 Google Authenticator 匯入令牌。</string>
-    <string name="externalimport__aegis_success_msg">此 JSON 檔案可從 Aegis 匯入令牌。</string>
-    <string name="externalimport__raivo_success_msg">此 JSON 檔案可從 Raivo 匯入令牌。</string>
+    <string name="externalimport__ga_success_msg">此 QR 碼可從 Google Authenticator 匯入權杖。</string>
+    <string name="externalimport__aegis_success_msg">此 JSON 檔案可從 Aegis 匯入權杖。</string>
+    <string name="externalimport__raivo_success_msg">此 JSON 檔案可從 Raivo 匯入權杖。</string>
     <string name="externalimport__read_error">無法讀取任何權杖，請嘗試選擇其他檔案。</string>
     <string name="settings__gd_sync_info">Google Drive 同步提醒</string>
-    <string name="settings__gd_sync_disable_confirm">您確定嗎？如果沒有 Google Drive 同步，遺失或重設手機後將無法還厡權杖！</string>
+    <string name="settings__gd_sync_disable_confirm">您確定嗎？如果沒有 Google Drive 同步，遺失或重設手機後將無法還原權杖！</string>
     <string name="extension__code_sent_msg">驗證碼傳送成功</string>
     <string name="extension__code_sent_error_msg">傳送驗證碼時發生錯誤</string>
     <string name="tokens__add_service_title">新增新服務</string>
@@ -703,7 +703,7 @@
     <string name="settings__ssl_error_title">SSL 錯誤</string>
     <string name="settings__ssl_error_description">發生 SSL 錯誤，無法與伺服器建立安全連線。請確保您使用的是最新版本的應用程式，或嘗試更換網路。</string>
     <string name="backup__import_error_file_size">您嘗試匯入的檔案太大，大小限制為 10 MB。</string>
-    <string name="backup__import_error_file_invalid">您嘗試匯入的檔案無效或已損壞，請選擇其他文件。</string>
+    <string name="backup__import_error_file_invalid">您嘗試匯入的檔案無效或已損壞，請選擇其他檔案。</string>
     <string name="appearance__toggle_active_search">主動搜尋</string>
     <string name="appearance__active_search_description">啟動時打開搜尋框</string>
     <string name="widgets__expires_in">有效期：</string>
@@ -727,7 +727,7 @@
     <string name="externalimport__lastpass_msg">將您的帳戶從 LastPass 匯出到未加密的 JSON 檔案並使用「選擇 JSON 檔案」按鈕上傳。匯入成功後，請記得刪除該檔案。</string>
     <string name="settings__about_crash_optout_title">崩潰報告</string>
     <string name="externalimport__lastpass_title">從 LastPass 應用程式匯入 2FA 權杖</string>
-    <string name="externalimport__lastpass_success_msg">此 JSON 檔案可從 LastPass 匯入令牌。</string>
+    <string name="externalimport__lastpass_success_msg">此 JSON 檔案可從 LastPass 匯入權杖。</string>
     <string name="externalimport__info_lastpass_title">從 LastPass 匯入權杖</string>
     <string name="externalimport__info_aegis_title">從 Aegis 匯入權杖</string>
     <string name="externalimport__info_raivo_title">從 Raivo OTP 匯入權杖</string>
@@ -771,7 +771,7 @@
     <string name="externalimport__info_authenticatorpro_title">從 Authenticator Pro 匯入權杖</string>
     <string name="externalimport__authenticatorpro_success_msg">此文字檔案可從 Authenticator Pro 匯入權杖。</string>
     <string name="externalimport__authenticatorpro_title">從 Authenticator Pro 應用程式匯入 2FA 權杖</string>
-    <string name="externalimport__authenticatorpro_msg">將您的帳戶從 Authenticator Pro 匯出到未加密的文字文件，然後使用「選擇文字檔案」按鈕上傳。匯入成功後，請記得刪除該檔案。</string>
+    <string name="externalimport__authenticatorpro_msg">將您的帳戶從 Authenticator Pro 匯出到未加密的文字檔案，然後使用「選擇文字檔案」按鈕上傳。匯入成功後，請記得刪除該檔案。</string>
     <string name="externalimport__authenticatorpro">Stratum (Authenticator Pro)</string>
     <string name="externalimport__choose_txt_cta">選擇文字檔案</string>
     <string name="fingerprint__biometric_invalidated">由於系統指紋設定變更，生物辨識登入已停用</string>
@@ -809,16 +809,16 @@
     <!-- "**...**" means thar part between those asterisks will be in bold. -->
     <string name="introduction__backup_icloud_description">2FAS 使用 iCloud 對您的 2FA 權杖進行安全備份和同步。 加密備份資料儲存在 iCloud 中，只有 2FAS 應用程式才能存取。此外，該功能還有助於在 iOS 裝置間還原和同步權杖。</string>
     <string name="introduction__backup_icloud_cta">了解有關備份的更多資訊</string>
-    <string name="backup__enter_password_google_drive_msg1">看起來您的 Google Drive 備份檔案受到密碼保護，如果您想刪除 Google Drive 備份檔案，請輸入正確的密碼解鎖。</string>
+    <string name="backup__enter_password_google_drive_msg1">看起來您的 Google Drive 備份檔案受到密碼保護。請輸入正確的密碼以繼續。如果您想刪除 Google Drive 備份檔案，</string>
     <string name="backup__enter_password_google_drive_msg2">按一下這裡以了解更多</string>
     <string name="settings__preferences">偏好設定</string>
     <string name="settings__it_matters">重要提示</string>
     <string name="settings__manage_tokens">管理權杖</string>
     <string name="settings__info_footer">有了您的支持，我們才能開發新功能並不斷改進。謝謝您的支持！</string>
     <string name="settings__trash_option">從資源回收筒找回</string>
-    <string name="periodic_notification_tips">很高興您加入 2FAS！🌟 請花一點時間在應用程式中發掘有用的秘訣與技巧 🛠️，以加強安全性 🔒.</string>
+    <string name="periodic_notification_tips">很高興您加入 2FAS！🌟 請花一點時間在應用程式中發掘有用的秘訣與技巧 🛠️，以加強安全性 🔒。</string>
     <string name="periodic_notification_backup">啟用 2FAS 備份與同步功能，確保即使遺失手機也不會被鎖住 - 只需輕輕一按，安心無憂！ 🔐📱</string>
-    <string name="periodic_notification_browser_extension">使用 2FAS 瀏覽器擴充套件加快登入速度！🚀立即下載，以獲得更快速、更方便的身份驗證。🌐✨</string>
+    <string name="periodic_notification_browser_extension">使用 2FAS 瀏覽器擴充功能加快登入速度！🚀立即下載，以獲得更快速、更方便的身份驗證。🌐✨</string>
     <string name="periodic_notification_donate">感謝您對 2FAS 的支持！🌟 如果您覺得我們的應用程式對您有幫助，請考慮捐款幫助我們保護您在數位世界的安全。一分一毫都有幫助！🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
     <string name="tokens__steam">STEAM</string>
@@ -832,7 +832,7 @@
     <string name="widget__select_service_intent_description">選擇您想要在 2FAS 小工具上顯示的服務</string>
     <string name="widget__my_secured_account">我的安全帳戶</string>
     <string name="widget__token">權杖</string>
-    <string name="watch__intro">2FAS watchOS 應用程式是 2FAS iOS 應用程式的配套程式。它會顯示使用 iCloud 同步備份的服務。\n\n如要快速存取，請將它們加入「常用服務」。\n\n請記得捐款，讓我們能進一步改善 2FAS 平台！</string>
+    <string name="watch__intro">2FAS watchOS 應用程式是 2FAS Auth 行動應用程式的配套程式。\n\n它會顯示使用 iCloud 同步備份的權杖。</string>
     <string name="tokens__hotp_not_supported">暫不支援 HOTP 服務</string>
     <string name="tokens__favorite_services">常用服務</string>
     <string name="security__enter_new_pin_short">輸入新的 PIN 碼</string>
@@ -841,13 +841,13 @@
     <string name="security__enter_pin_short">請輸入 PIN 碼</string>
     <string name="settings__sort_tokens">權杖排序</string>
     <string name="appleWatch__installation_info_title">2FAS Apple Watch 應用程式安裝</string>
-    <string name="appleWatch__installation_first_step">透過 Watch 應用程式安裝 2FAS 身分驗證器</string>
+    <string name="appleWatch__installation_first_step">透過 Watch 應用程式安裝 2FAS 身份驗證器</string>
     <string name="appleWatch__installation_first_step_link">開啟 Watch 應用程式</string>
     <string name="appleWatch__installation_second_step">確保您的 iCloud 同步已啟用</string>
     <string name="appleWatch__installation_second_step_link">前往 2FAS 備份設定</string>
     <string name="settings__apple_watch">Apple Watch</string>
     <string name="widget__no_selected_services">按住並選擇服務以啟動小工具…</string>
-    <string name="widget__reveal_tokens_long_message">展示您的 2FAS 權杖 60 秒</string>
+    <string name="widget__reveal_tokens_long_message">顯示您的 2FAS 權杖 60 秒</string>
     <string name="widget__reveal_tokens_short_message">顯示 60 秒</string>
     <string name="settings__show_error_details">顯示錯誤詳細資訊</string>
     <string name="tokens__show_qr_code">服務 QR 碼</string>
@@ -865,13 +865,13 @@
     <string name="backup__watch_pairing_action">配對裝置</string>
     <string name="backup__watch_pairing_error">目前無法與手錶配對，請確保已啟用雲端備份並使用密碼同步。</string>
     <string name="backup__cloud_error_title">雲端備份錯誤</string>
-    <string name="backup__cloud_error_missing_system_key_content">無法解密雲端備份，因為沒有系統金鑰。請檢查 iCloud 鑰匙圈同步是否已啟用且正常執行。</string>
+    <string name="backup__cloud_error_missing_system_key_content">無法解密雲端備份，因為沒有系統金鑰。請檢查 iCloud 鑰匙圈同步是否已啟用且正常執行。如果您有建立備份時使用的系統金鑰副本，可以在「進階」部分手動匯入。您也可以刪除備份並重新開始。</string>
     <string name="backup__cloud_error_mismatch_key_content">無法解密雲端備份，因為它使用系統金鑰加密，而您使用的是自訂密碼。您想更換嗎？</string>
     <string name="backup__cloud_error_new_version_content">無法與雲端備份同步，因為雲端備份已遷移至較新版本的應用程式。請更新應用程式以繼續使用雲端備份。</string>
     <string name="backup__enter_cloud_backup_password_title">輸入雲端備份密碼</string>
     <string name="backup__enter_password_description">iCloud 備份透過您的密碼加密。輸入密碼以啟用同步。</string>
     <string name="backup__enter_password_failure">失敗！%s</string>
-    <string name="backup__enter_password_wrong_password">密碼錯誤！請再試一次。</string>
+    <string name="backup__enter_password_wrong_password">密碼錯誤！請再試一次。另外，請檢查 iCloud 鑰匙圈是否已啟用，或從建立此備份的裝置手動匯入所需的金鑰。</string>
     <string name="backup__migration_title">升級進行中</string>
     <string name="backup__migration_subtitle">請稍候…</string>
     <string name="backup__migration_description">我們正在升級應用程式，為您帶來全新的強大安全功能。</string>
@@ -920,10 +920,10 @@
     <string name="settings__export_title_options">匯出選項</string>
     <string name="settings__export_options_save_file">儲存 OTPAuth 檔案</string>
     <string name="settings__export_options_export_qr_codes">匯出 QR 碼</string>
-    <string name="settings__export_options_footer">請選擇您想要匯出權杖的方式：您可以將權杖複製至剪貼簿、儲存為 OTPAuth 檔案，或匯出為二維碼。</string>
+    <string name="settings__export_options_footer">請選擇您想要匯出權杖的方式：您可以儲存為 OTPAuth 檔案，或匯出為 QR 碼。</string>
     <string name="settings__import_otpauth_title">OTPAuth 連結</string>
     <string name="settings__import_from_file">從檔案匯入</string>
-    <string name="settings__import_from_text_file">從文字檔案匯入令牌</string>
+    <string name="settings__import_from_text_file">從文字檔案匯入權杖</string>
     <string name="settings__import_from_text_file_description">文字檔案應包括以「otpauth://」開頭的連結清單。</string>
     <string name="settings__import_contents_file">此檔案的內容將被匯入。</string>
     <string name="widget__open_app">開啟 2FAS Auth</string>
@@ -939,7 +939,7 @@
     <string name="transfer__export_otp_qr">將權杖匯出為 QR 碼</string>
     <string name="exportwarning__title_file">將權杖匯出至檔案</string>
     <string name="exportwarning__cta_file">匯出至檔案</string>
-    <string name="exportwarning__description_file">您即將把所有 2FA 權杖（包括金鑰）匯出至一個未加密的檔案，任何有權存取此文件的人都可以使用它來控制您的帳戶。請妥善保管。</string>
+    <string name="exportwarning__description_file">您即將把所有 2FA 權杖（包括金鑰）匯出至一個未加密的檔案，任何有權存取此檔案的人都可以使用它來控制您的帳戶。請妥善保管。</string>
     <string name="exportwarning__toggle">我了解風險</string>
     <string name="transfer__import_otpauth_file">一般 OTPAuth 檔案</string>
     <string name="exportwarning__description_qr">您即將把所有 2FA 權杖匯出至一個未加密的 ZIP 檔案中，其中包括 QR 碼。這些 QR 碼可用於控制您的帳戶。請妥善保管。</string>
@@ -948,7 +948,7 @@
     <string name="commons__icloud_backup_password">iCloud 備份密碼</string>
     <string name="backup__manage_title">管理備份</string>
     <string name="backup__password_length_error">密碼長度必須為%1$d-%2$d個字元。</string>
-    <string name="backup__password_characters_error">密碼僅限包括字母、數字、空格及符號。</string>
+    <string name="backup__password_characters_error">密碼僅能包括字母、數字、空格及符號。</string>
     <string name="backup__password_match_error">密碼不符。</string>
     <string name="backup__encryption_title">加密</string>
     <string name="backup__removing_password">移除密碼</string>
@@ -962,25 +962,25 @@
     <string name="backup__password_set_description">請輸入密碼以進一步保護備份內容。如果忘記密碼，您將需要移除備份並重新開始。</string>
     <string name="backup__password_rules_description">僅允許使用字母、數字、空格及特殊字元 (!@#$%^&amp;*()-_)。</string>
     <string name="pass_promo_banner_title">我們為你打造了全新功能！</string>
-    <string name="pass_promo_banner_msg">一個安全、本地優先的密碼管理器 – 2FAS Pass，可與 2FAS Auth 搭配使用，讓你的驗證器完全維持原樣。</string>
+    <string name="pass_promo_banner_msg">一個安全、本地優先的**密碼管理器 – 2FAS Pass**，可與 2FAS Auth 搭配使用，讓你的驗證器完全維持原樣。</string>
     <string name="pass_promo_banner_positive_cta">前往商店</string>
     <string name="pass_promo_banner_negative_cta">不再顯示</string>
     <string name="appearance_dynamic_colors">動態色彩</string>
     <string name="appearance_dynamic_colors_description">根據您的桌布動態變更應用程式的顏色。</string>
-    <string name="backup__section_note">**注意：**iCloud 同步會將加密金鑰儲存在 iCloud 鑰匙圈中。若 iCloud 鑰匙圈已停用，請在 管理備份 中手動匯出你的金鑰。否則將無法還原資料或與其他裝置同步。</string>
+    <string name="backup__section_note">注意：iCloud 同步會將加密金鑰儲存在 iCloud 鑰匙圈中。若 iCloud 鑰匙圈已停用，請在 管理備份 中手動匯出你的金鑰。否則將無法還原資料或與其他裝置同步。</string>
     <string name="backup__keys_import_warning">匯入金鑰將覆寫你目前的加密金鑰。要繼續嗎？</string>
     <string name="backup__key_import_system_key">系統金鑰</string>
     <string name="backup__keys_import_error">匯入金鑰失敗。</string>
-    <string name="watch__intro_step1">請依照以下指示配對你的手錶 App。</string>
-    <string name="watch__intro_step2">在 iPhone 上的 2FAS Auth App 中，前往 「2FAS 備份」 設定。</string>
+    <string name="watch__intro_step1">請依照以下指示配對你的手錶應用程式。</string>
+    <string name="watch__intro_step2">在 iPhone 上的 2FAS Auth 應用程式中，前往 「2FAS 備份」 設定。</string>
     <string name="watch__intro_step3">請在 iOS 系統設定中確認 iCloud 備份已同步，並已啟用 iCloud 鑰匙圈。</string>
     <string name="watch__intro_step4">選擇 「管理已配對的 Apple Watch」。</string>
-    <string name="watch__intro_step5">點選 「+」 並掃描下一頁的 QR Code。</string>
+    <string name="watch__intro_step5">點選 「+」 並掃描下一頁的 QR 碼。</string>
     <string name="watch__intro_step6">你現在可以關閉此視窗。同步可能需要一些時間。</string>
-    <string name="tokens__empty_screen_in_trash">你的垃圾桶中有 **%d** 項服務。</string>
-    <string name="commons__go_to_trash">前往垃圾桶</string>
+    <string name="tokens__empty_screen_in_trash">你的資源回收筒中有 **%d** 項服務。</string>
+    <string name="commons__go_to_trash">前往資源回收筒</string>
     <string name="backup__moved_to_trash_title">iCloud 同步結果</string>
-    <string name="backup__moved_to_trash_message">上一次 iCloud 同步已將你所有的服務移至垃圾桶。你可以隨時還原它們。</string>
+    <string name="backup__moved_to_trash_message">上一次 iCloud 同步已將你所有的服務移至資源回收筒。你可以隨時還原它們。</string>
     <string name="commons__understood">明白了</string>
     <string name="introduction__backup_icloud_description_note">此功能預設為啟用狀態，隨時可以在應用程式的備份設定中停用。</string>
     <string name="introduction__call_1">歡迎使用</string>
@@ -994,9 +994,9 @@
     <string name="tokens__empty_list_title">新增第一個服務</string>
     <string name="guides__request_service">請求</string>
     <string name="guides__step_number">步驟 %d</string>
-    <string name="about__generate_logs">產生記錄</string>
-    <string name="about__generate_logs_alert_title">產生記錄？</string>
-    <string name="about__generate_logs_alert_message">要產生記錄嗎？</string>
+    <string name="about__generate_logs">產生日誌</string>
+    <string name="about__generate_logs_alert_title">產生日誌？</string>
+    <string name="about__generate_logs_alert_message">要產生日誌嗎？這可能需要一些時間。</string>
     <string name="about__generate_logs_alert_action">產生</string>
     <string name="introduction__backup_header">備份</string>
     <string name="home__app_review_title">喜歡 2FAS Auth 嗎？</string>
@@ -1077,4 +1077,93 @@
     <string name="externalimport__ga_batch_already_scanned">此 QR 碼已被掃描</string>
     <string name="externalimport__ga_batch_different_export">此 QR 碼屬於另一個匯出</string>
     <string name="tokens__copy_token_long">複製權杖</string>
+    <string name="tokens__add_manual_other_settings">其他可選設定</string>
+    <string name="tokens__add_manual_service_name_placeholder">名稱</string>
+    <string name="tokens__add_manual_service_key_placeholder">金鑰</string>
+    <string name="tokens__edit_icon">編輯圖示</string>
+    <string name="tokens__icon_editor_icon">圖示</string>
+    <string name="tokens__icon_editor_search">搜尋服務</string>
+    <string name="tokens__icon_editor_label_placeholder">1 或 2 個字元</string>
+    <string name="tokens__change_icon">變更圖示</string>
+    <string name="tokens__service_name_too_short">提供的名稱過短（最少 %d 字元）</string>
+    <string name="tokens__service_name_too_long">提供的名稱過長（最多 %d 字元）</string>
+    <string name="extension__local_data_unavailable">您的服務目前無法使用。請開啟 2FAS Auth 並再試一次。</string>
+    <string name="storage__key_lost_auto_reset">如果仍然找不到金鑰，本機資料將會自動重設。在此之前剩餘的應用程式啟動次數：%d</string>
+    <string name="storage__key_lost_msg">2FAS Auth 找不到保護此裝置上所儲存資料的金鑰。金鑰永遠不會離開建立它的裝置，因此這種情況通常發生在還原備份或轉移到新裝置之後。\n\n如果這是同一部裝置且未還原任何資料，請完全關閉 2FAS 後重新開啟，或重新啟動您的裝置——目前不會刪除任何內容。\n\n如果您確定金鑰已遺失，請重設本機資料。與 iCloud 同步的服務將會重新下載；其他服務則需要從您的備份檔案匯入。</string>
+    <string name="storage__key_lost_title">無法解鎖您的資料</string>
+    <string name="storage__local_data_unavailable_msg">2FAS Auth 目前無法存取保護您資料的金鑰，因此無法顯示您的服務。您的資料很安全，且沒有任何變更。\n\n請稍後再試一次。如果仍無法解決，請完全關閉 2FAS 後重新開啟，或重新啟動您的裝置。\n\n如果問題仍然存在，您可以重設本機資料。這將會移除儲存在此裝置上的服務——與 iCloud 同步的服務將會重新下載。</string>
+    <string name="storage__local_data_unavailable_title">您的資料暫時無法使用</string>
+    <string name="storage__migration_failed_msg">2FAS Auth 無法將此裝置上儲存的資料更新為新格式。您的資料沒有變更。\n\n請再試一次。如果仍然失敗，請釋放一些儲存空間並重新啟動您的裝置。\n\n作為最後手段，您可以重設本機資料。這將會移除儲存在此裝置上的服務。與 iCloud 同步的服務將會重新下載。</string>
+    <string name="storage__migration_failed_title">無法更新您的資料</string>
+    <string name="storage__reset_confirm_action">重設</string>
+    <string name="storage__reset_confirm_msg">儲存在此裝置上的所有服務都將被移除。此動作無法復原。與 iCloud 同步的服務將會重新下載。</string>
+    <string name="storage__reset_confirm_title">要重設本機資料嗎？</string>
+    <string name="storage__reset_local_data">重設本機資料</string>
+    <string name="storage__still_unavailable">仍然無法使用。請稍後再試一次。</string>
+    <string name="storage__try_again">再試一次</string>
+    <string name="widget__local_data_unavailable">開啟 2FAS Auth 以載入您的服務</string>
+    <string name="backup__cant_create_keys_msg">無法建立加密金鑰。請重新啟動您的裝置。如果仍無法解決，請確認裝置有可用的儲存空間，且 iCloud 鑰匙圈已開啟。</string>
+    <string name="backup__error_cant_create_keys">無法建立加密金鑰</string>
+    <string name="backup__error_missing_all_keys">缺少 iCloud 備份加密金鑰</string>
+    <string name="backup__error_missing_system_key">缺少 iCloud 備份系統金鑰</string>
+    <string name="backup__error_missing_user_key">此裝置需要輸入備份密碼</string>
+    <string name="backup__error_unreadable_records">無法讀取 iCloud 備份中的部分資料</string>
+    <string name="backup__unreadable_records_msg">此裝置無法讀取您 iCloud 備份中的部分資料，因此備份已關閉。沒有任何變更。如果您正在另一部裝置上變更備份密碼，請等待變更完成後再重新開啟備份。如果此問題持續發生，請清除 iCloud 備份，並使用此裝置上的資料重新開始。</string>
+    <string name="backup__missing_key_clear_action">清除備份</string>
+    <string name="backup__missing_key_clear_confirm_msg">iCloud 備份中的所有內容都將被刪除，並以此裝置上的資料取代。此動作無法復原。</string>
+    <string name="backup__missing_key_clear_confirm_title">要清除 iCloud 備份嗎？</string>
+    <string name="backup__missing_key_clear_failed">無法清除 iCloud 備份。請檢查您的網路連線，然後再試一次。沒有任何變更。</string>
+    <string name="backup__missing_key_clear_msg">清除 iCloud 備份，並使用此裝置上的資料重新開始。</string>
+    <string name="backup__missing_key_clear_title">我沒有金鑰</string>
+    <string name="backup__missing_key_import_msg">如果您曾將加密金鑰匯出為檔案，請匯入該檔案以恢復存取權。</string>
+    <string name="backup__missing_key_import_title">匯入遺失的金鑰</string>
+    <string name="backup__missing_key_keychain_msg">打開「設定」App，點一下您的名稱，然後點一下「iCloud」，確認「密碼與鑰匙圈」已開啟。遺失的金鑰之後可能會自動同步回來。</string>
+    <string name="backup__missing_key_keychain_title">確認 iCloud 鑰匙圈已開啟</string>
+    <string name="backup__missing_key_password_action">輸入密碼</string>
+    <string name="backup__missing_key_password_msg">您的 iCloud 備份受密碼保護。請輸入密碼，以在此裝置上存取備份。</string>
+    <string name="backup__missing_key_password_title">輸入您的備份密碼</string>
+    <string name="backup__missing_key_password_wrong">此密碼與您的 iCloud 備份不符。請再試一次。</string>
+    <string name="backup__missing_key_title_all">找不到您的 iCloud 備份加密金鑰</string>
+    <string name="backup__missing_key_title_system">找不到您的 iCloud 備份系統金鑰</string>
+    <string name="backup__missing_key_title_user">需要您的備份密碼</string>
+    <string name="backup__keys_import_wrong_keys">這些金鑰無法解密您的 iCloud 備份——此備份是使用其他金鑰或密碼加密的。沒有任何變更。</string>
+    <string name="backup__missing_key_create_action">建立新金鑰</string>
+    <string name="backup__missing_key_create_confirm_msg">如果其他裝置上仍有目前的系統金鑰，該裝置上的金鑰也會被取代，且該裝置會再次要求輸入備份密碼。先前匯出為檔案的金鑰將無法再使用。</string>
+    <string name="backup__missing_key_create_confirm_title">要建立新的系統金鑰嗎？</string>
+    <string name="backup__missing_key_create_msg">僅在您的其他裝置都沒有系統金鑰時才使用此選項。這些裝置將會再次要求輸入備份密碼。</string>
+    <string name="backup__missing_key_create_title">建立新的系統金鑰</string>
+    <string name="backup__missing_key_local_system_msg">您的 iCloud 備份受您的密碼保護。沒有系統金鑰，此裝置將無法匯出加密金鑰，也無法與 Apple Watch 配對。</string>
+    <string name="backup__missing_key_title_local_system">此裝置上缺少 iCloud 備份系統金鑰</string>
+    <string name="backup__encryption">加密：</string>
+    <string name="backup__encryption_password">自訂密碼</string>
+    <string name="backup__encryption_system_key">系統金鑰</string>
+    <string name="backup__keys_import_unverified_title">無法驗證這些金鑰</string>
+    <string name="backup__keys_import_unverified_warning">您的 iCloud 備份受密碼保護，因此無法驗證檔案中的金鑰是否與其相符。這些金鑰將取代您所有裝置上的加密金鑰。如果它們不是此備份的金鑰，您的其他裝置將再次要求輸入備份密碼，且已配對的 Apple Watch 需要重新配對。請僅匯入從此備份匯出的檔案。</string>
+    <string name="backup__icloud_sync_status">iCloud 同步狀態</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

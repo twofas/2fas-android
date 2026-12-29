@@ -10,7 +10,9 @@ composeNavigation = "2.10.1"
 core = "1.19.0"
 firebase = "34.19.0"
 glance = "1.2.0"
+junit = "4.13.2"
 koin = "4.2.2"
+kotest = "6.2.4"
 kotlin = "2.4.20"
 kotlinCoroutines = "1.11.0"
 kotlinKsp = "2.3.11"
@@ -65,8 +67,11 @@ googleApiClientGson = "com.github.cryptomator:google-http-java-client:1.44.2-dev
 googleAuth = "com.google.android.gms:play-services-auth:21.6.0"
 googleDrive = "com.google.apis:google-api-services-drive:v3-rev20250717-2.0.0"
 javaxInject = "javax.inject:javax.inject:1"
+junit = { module = "junit:junit", version.ref = "junit" }
 koinCompose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+kotest = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotlinCoroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinCoroutines" }
+kotlinCoroutinesTest = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinCoroutines" }
 kotlinSerialization = "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0"
 ktorAuth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktorContentNegotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
@@ -82,6 +87,7 @@ lifecycleProcess = { module = "androidx.lifecycle:lifecycle-process", version.re
 lifecycleSavedstate = { module = "androidx.lifecycle:lifecycle-viewmodel-savedstate", version.ref = "lifecycle" }
 lottie = "com.airbnb.android:lottie-compose:6.7.1"
 material = "com.google.android.material:material:1.14.0"
+mockk = "io.mockk:mockk:1.14.11"
 navigation3Runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
 navigation3Ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 navigation3ViewModel = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
@@ -102,6 +108,7 @@ roomRuntime = { module = "androidx.room:room-runtime", version.ref = "room" }
 securityCrypto = "androidx.security:security-crypto:1.1.0"
 sqlCipher = "net.zetetic:sqlcipher-android:4.19.0"
 timber = "com.jakewharton.timber:timber:5.0.1"
+turbine = "app.cash.turbine:turbine:1.2.1"
 workManager = "androidx.work:work-runtime-ktx:2.11.2"
 zxing = "com.google.zxing:core:3.5.4"
 
@@ -176,6 +183,13 @@ room = [
     "roomKtx",
     "roomRuntime",
     "sqlCipher",
+]
+unitTest = [
+    "junit",
+    "kotest",
+    "kotlinCoroutinesTest",
+    "mockk",
+    "turbine",
 ]
 viewModel = [
     "lifecycle",

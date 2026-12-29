@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: sv-SE, Swedish (Sweden)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -34,7 +34,7 @@
     <!-- backup__icloud_has_been_disabled_by_user -->
     <string name="backup__icloud_disabled_title">iCloud-synkning är avstängd</string>
     <!-- backup__turned_off_description_bold_part -->
-    <string name="backup__2fas_backup">2FAS Säkerhetskopiering</string>
+    <string name="backup__2fas_backup">2FAS-säkerhetskopiering</string>
     <string name="commons__close">Stäng</string>
     <string name="commons__continue">Fortsätt</string>
     <string name="commons__copy">Kopiera</string>
@@ -256,7 +256,7 @@
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Kontot har lagts till. Vi rekommenderar starkt att du\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">raderar bilden av QR-koden från ditt galleri.\u0020</string>
+    <string name="tokens__gallery_advice_content_middle_bold">raderar bilden av QR-koden från ditt galleri.</string>
     <string name="tokens__gallery_advice_content_last">\nOm någon kommer åt QR-koden kan hen få 2FA-koderna till det här kontot.</string>
     <string name="tokens__request_icon_page_title">Begär en ikon</string>
     <string name="tokens__request_icon_social_title">Berätta för oss på Discord</string>
@@ -275,7 +275,7 @@
     <string name="tokens__order_menu_option_user">Begär ikon som användare</string>
     <string name="tokens__order_menu_option_company">Skicka in ikon som företag</string>
     <!-- tokens__you_will_not_be_able_to_sign_in_to_your -->
-    <string name="tokens__sign_in_not_possible_title">Du kommer inte att kunna logga in på ditt %1$s-konto utan koden så länge tvåfaktorsautentisering är aktiverat på %2$s.</string>
+    <string name="tokens__sign_in_not_possible_title">Du kommer inte att kunna logga in på ditt %1$s-konto utan koden så länge tvåfaktorsautentisering är aktiverad på %2$s.</string>
     <string name="voiceover__show_service_key">Visa hemlig nyckel</string>
     <string name="voiceover__copy_service_key">Kopiera hemlig nyckel</string>
     <!-- voiceover__seconds_left -->
@@ -491,7 +491,7 @@
     <string name="backup_error_unknown">Ett fel uppstod när säkerhetskopian skulle synkroniseras. Starta om appen och försök igen om några minuter.</string>
     <string name="backup_error_encrypt_unknown">Ett fel uppstod när säkerhetskopian skulle krypteras. Vänligen ange lösenordet igen.</string>
     <string name="backup_error_decrypt_unknown">Ett fel uppstod när säkerhetskopian skulle dekrypteras. Vänligen ange lösenordet igen.</string>
-    <string name="backup__google_drive_problem_title">Det finns ett problem med iCloud. Kontrollera systeminställningarna.</string>
+    <string name="backup__google_drive_problem_title">Det finns ett problem med Google Drive. Kontrollera systeminställningarna.</string>
     <string name="backup_error_auth">Åtkomst till ditt Google Drive-konto nekades. Prova att slå på och av synkroniseringen.</string>
     <string name="backup_error_no_password">Din säkerhetskopia är lösenordsskyddad. Aktivera och ange lösenordet.</string>
     <string name="backup_error_wrong_password">Din säkerhetskopia är lösenordsskyddad men lösenordet du angav är felaktigt. Aktivera och ange lösenordet.</string>
@@ -539,7 +539,7 @@
     <string name="security__enter_your_new_pin">Välj en %s PIN-kod</string>
     <string name="security__pin_error_incorrect">Felaktig PIN-kod! Vänligen försök igen.</string>
     <string name="settings__biometrics">Biometri</string>
-    <string name="settings__support">2FAS support</string>
+    <string name="settings__support">2FAS-support</string>
     <string name="settings__developer">Utvecklaralternativ</string>
     <string name="settings__option_fingerprint">Biometrisk låsning</string>
     <string name="settings__option_theme">Tema</string>
@@ -566,7 +566,7 @@
     <string name="tokens__show_service_key_setup_lock">Den hemliga nyckeln är skyddad. Ställ in en PIN-kod eller fingeravtryck för att visa den.</string>
     <string name="tokens__tokens_list_is_empty">Det finns inga konton i listan</string>
     <string name="tokens__use_plus_button_to_add_tokens">Tryck på \"+\"-knappen för att lägga till ett konto</string>
-    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Du kommer inte att kunna logga in på ditt %1$s-konto utan koden så länge tvåfaktorsautentisering är aktiverat på %2$s.\n\nDu kommer inte att kunna återställa kontot från papperskorgen.</string>
+    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Du kommer inte att kunna logga in på ditt %1$s-konto utan koden så länge tvåfaktorsautentisering är aktiverad på %2$s.\n\nDu kommer inte att kunna återställa kontot från papperskorgen.</string>
     <string name="import_ga_success">Kontona har importerats!</string>
     <!-- You need active Internet connection in order to sync your backup. Please turn on your network connection and try again. -->
     <string name="backup_error_network">Du behöver vara ansluten till internet för att synkronisera säkerhetskopian. Kontrollera din nätverksanslutning och försök igen.</string>
@@ -575,7 +575,7 @@
     <string name="update_app_msg">Uppdatera 2FAS till den senaste versionen för att få alla funktioner och en hög säkerhetsnivå.</string>
     <string name="delete_service_title">Du är på väg att radera</string>
     <!-- from your 2FAS service list.\n\nRemember, as long as you have second factor authentication turned on, you will not log in to %s account without this token. -->
-    <string name="delete_service_msg">från 2FAS-appen.\n\nObservera: Så länge tvåfaktorsautentisering är aktiverat på kontot så kan du inte logga in %s utan koden.</string>
+    <string name="delete_service_msg">från 2FAS-appen.\n\nObservera: Så länge tvåfaktorsautentisering är aktiverad på kontot så kan du inte logga in på %s utan koden.</string>
     <string name="delete_service_cta">Radera</string>
     <string name="export_backup_cta">Exportera</string>
     <string name="export_backup_share_cta">Dela</string>
@@ -746,7 +746,7 @@
     <string name="tokens__add_enter_manual">Ange hemlig nyckel manuellt</string>
     <string name="tokens__add_from_gallery">Välj skärmdump av QR-kod</string>
     <string name="tokens__add_success_title">Nästan klar!</string>
-    <string name="tokens__add_success_description">För att slutföra kopplingen, ange den här koden.</string>
+    <string name="tokens__add_success_description">För att slutföra kopplingen, ange den här koden på tjänstens webbplats.</string>
     <string name="tokens__add_manual_title">Koppla ett konto till 2FAS</string>
     <string name="tokens__add_manual_description">Ange kontots namn och hemliga nyckel.</string>
     <string name="tokens__add_manual_service_name">Namn för kontot</string>
@@ -784,7 +784,7 @@
     <string name="tokens__last_pass_import">Importerar koder från LastPass</string>
     <string name="tokens__last_pass_import_subtitle">Den här QR-koden låter dig importera koder från LastPass.</string>
     <string name="tokens__add_with_guide">Vägled mig</string>
-    <string name="guides__select_title">Bläddra bland tjänster</string>
+    <string name="guides__select_title">Bläddra bland konton</string>
     <string name="guides__select_description">Välj ett konto att lägga till i 2FAS-appen</string>
     <string name="guides__select_provide_guide">Vill du tillhandahålla 2FA-guider för din tjänst?</string>
     <string name="guides__select_provide_guide_cta">Ansök nu</string>
@@ -824,7 +824,7 @@
     <string name="settings__trash_option">Återställ från papperskorgen</string>
     <string name="periodic_notification_tips">Kul att du är ombord med oss på 2FAS! 🌟 Ta en stund att upptäcka de användbara tipsen 🛠️ i appen för att stärka din säkerhet 🔒.</string>
     <string name="periodic_notification_backup">Aktivera 2FAS-säkerhetskopiering så att du inte blir utelåst även om du tappar bort din mobil – få sinnesro med ett tryck! 🔐📱</string>
-    <string name="periodic_notification_browser_extension">Snabba upp dina inloggningar med 2FAS webbläsartillägg! 🚀 Ladda ner den nu för snabbare och bekvämare autentisering. 🌐✨</string>
+    <string name="periodic_notification_browser_extension">Snabba upp dina inloggningar med 2FAS webbläsartillägg! 🚀 Ladda ner det nu för snabbare och bekvämare autentisering. 🌐✨</string>
     <string name="periodic_notification_donate">Vi uppskattar ditt intresse och stöd för 2FAS! 🌟 Om du har nytta av vår app, överväg gärna att donera för att hjälpa oss att hålla din digitala värld säker. Varje krona hjälper! 🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
     <string name="tokens__steam">STEAM</string>
@@ -838,7 +838,7 @@
     <string name="widget__select_service_intent_description">Välj vilka konton du vill se i 2FAS-widgeten</string>
     <string name="widget__my_secured_account">Mitt säkrade konto</string>
     <string name="widget__token">Kod</string>
-    <string name="watch__intro">2FAS app för watchOS är ett komplement till iOS-appen. Den visar alla konton som har säkerhetskopierats på iCloud.\n\nFör snabb åtkomst kan du markera konton som favoriter.\n\nDonera gärna för att hjälpa oss att utveckla 2FAS-plattformen!</string>
+    <string name="watch__intro">2FAS-appen för watchOS är ett komplement till mobilappen 2FAS Auth.\n\nDen visar koder som har säkerhetskopierats med iCloud-synkronisering.</string>
     <string name="tokens__hotp_not_supported">HOTP-konton stöds inte än</string>
     <string name="tokens__favorite_services">Favoritkonton</string>
     <string name="security__enter_new_pin_short">Ange ny PIN-kod</string>
@@ -848,9 +848,9 @@
     <string name="settings__sort_tokens">Sortera koder</string>
     <string name="appleWatch__installation_info_title">Installation av 2FAS på klockan</string>
     <string name="appleWatch__installation_first_step">Installera 2FAS på klockan</string>
-    <string name="appleWatch__installation_first_step_link">Öppna appen på klockan</string>
+    <string name="appleWatch__installation_first_step_link">Öppna Watch-appen</string>
     <string name="appleWatch__installation_second_step">Se till att iCloud-synkronisering är aktiverad</string>
-    <string name="appleWatch__installation_second_step_link">Gå till 2FAS backup inställningar</string>
+    <string name="appleWatch__installation_second_step_link">Gå till inställningar för 2FAS-säkerhetskopiering</string>
     <string name="settings__apple_watch">Apple Watch</string>
     <string name="widget__no_selected_services">Håll in och välj konton för att aktivera widgeten…</string>
     <string name="widget__reveal_tokens_long_message">Visa dina 2FAS-koder i 60 sekunder</string>
@@ -863,7 +863,7 @@
     <string name="backup__cloud_encrypted_system">iCloud-säkerhetskopian är krypterad med en systemnyckel. Se till att du har aktiverat iCloud-nyckelring.</string>
     <string name="backup__synced">Synkroniserad</string>
     <string name="backup__checking">Kontrollerar...</string>
-    <string name="backup__sync_disabled">Synkronisering är avstängt.</string>
+    <string name="backup__sync_disabled">Synkronisering är avstängd.</string>
     <string name="backup__sync_not_available">Synkronisering inte tillgänglig: %s</string>
     <string name="backup__watch_pairing_title">Parkoppla en Apple Watch</string>
     <string name="backup__watch_pairing_description">Vill du koppla en Apple Watch till din iCloud-säkerhetskopia? Välj ett namn för enheten:</string>
@@ -871,13 +871,13 @@
     <string name="backup__watch_pairing_action">Parkoppla enhet</string>
     <string name="backup__watch_pairing_error">Kunde inte parkoppla klockan. Se till att säkerhetskopiering i molnet är påslagen och synkroniserad med ett lösenord.</string>
     <string name="backup__cloud_error_title">Fel på molnsäkerhetskopia</string>
-    <string name="backup__cloud_error_missing_system_key_content">Kunde inte dekryptera säkerhetskopian eftersom systemnyckeln saknas. Kontrollera att iCloud-nyckelring är påslagen och fungerar.</string>
+    <string name="backup__cloud_error_missing_system_key_content">Kunde inte dekryptera säkerhetskopian eftersom systemnyckeln saknas. Kontrollera att iCloud-nyckelring är påslagen och fungerar. Om du har en kopia av systemnyckeln som användes för att skapa säkerhetskopian kan du importera den manuellt under Avancerat. Du kan också radera säkerhetskopian och börja om.</string>
     <string name="backup__cloud_error_mismatch_key_content">Kunde inte dekryptera säkerhetskopian eftersom den är krypterad med en systemnyckel medan du använder ett anpassat lösenord. Vill du byta?</string>
     <string name="backup__cloud_error_new_version_content">Kunde inte synkronisera säkerhetskopian i molnet eftersom den har migrerats till en nyare version av appen. Uppdatera appen för att fortsätta säkerhetskopiera.</string>
     <string name="backup__enter_cloud_backup_password_title">Ange lösenord till säkerhetskopia</string>
     <string name="backup__enter_password_description">iCloud-säkerhetskopian är krypterad med ett anpassat lösenord. Ange lösenordet för att synkronisera.</string>
     <string name="backup__enter_password_failure">Fel! %s</string>
-    <string name="backup__enter_password_wrong_password">Fel lösenord! Försök igen</string>
+    <string name="backup__enter_password_wrong_password">Fel lösenord! Försök igen. Kontrollera också att iCloud-nyckelring är påslagen, eller importera de nödvändiga nycklarna manuellt från enheten som skapade säkerhetskopian.</string>
     <string name="backup__migration_title">Uppgradering pågår</string>
     <string name="backup__migration_subtitle">Vänligen vänta...</string>
     <string name="backup__migration_description">Vi uppgraderar appen för att ge dig nya spännande säkerhetsfunktioner.</string>
@@ -926,7 +926,7 @@
     <string name="settings__export_title_options">Exportalternativ</string>
     <string name="settings__export_options_save_file">Spara OTPAuth-fil</string>
     <string name="settings__export_options_export_qr_codes">Exportera QR-koder</string>
-    <string name="settings__export_options_footer">Välj hur du vill exportera dina konton. Du kan kopiera dem till urklippet, spara dem i en OTPAuth-fil eller exportera som QR-koder.</string>
+    <string name="settings__export_options_footer">Välj hur du vill exportera dina konton.</string>
     <string name="settings__import_otpauth_title">OTPAuth-länkar</string>
     <string name="settings__import_from_file">Importera från fil</string>
     <string name="settings__import_from_text_file">Importera konton från textfil</string>
@@ -959,7 +959,7 @@
     <string name="backup__encryption_title">Kryptering</string>
     <string name="backup__removing_password">Tar bort lösenord</string>
     <string name="backup__veryfing_password">Kontrollerar lösenord</string>
-    <string name="backup__verify_password_description">iCloud-säkerhetskopian är kypterad med ditt lösenord. Ange det för att spara ändringarna.</string>
+    <string name="backup__verify_password_description">iCloud-säkerhetskopian är krypterad med ditt lösenord. Ange det för att spara ändringarna.</string>
     <string name="backup__password_set">Lösenordet har ställts in</string>
     <string name="backup__setting_password">Ställer in lösenord</string>
     <string name="backup__changing_password">Byter lösenord</string>
@@ -968,7 +968,7 @@
     <string name="backup__password_set_description">Ange ditt lösenord för att ytterligare skydda innehållet i din säkerhetskopia. Om du glömmer ditt lösenord måste du ta bort säkerhetskopian och börja om från början.</string>
     <string name="backup__password_rules_description">Endast bokstäver, siffror, mellanslag och specialtecken (!@#$%^&amp;*()-_) tillåts.</string>
     <string name="pass_promo_banner_title">Vi har skapat något nytt för dig!</string>
-    <string name="pass_promo_banner_msg">2FAS Pass – en säker, lokal lösenordshanterare utformad för att fungera tillsammans med 2FAS Auth, så att din autentiserare förblir precis som den är.</string>
+    <string name="pass_promo_banner_msg">**2FAS Pass** – en säker, lokal lösenordshanterare utformad för att fungera tillsammans med 2FAS Auth, så att din autentiserare förblir precis som den är.</string>
     <string name="pass_promo_banner_positive_cta">Skaffa appen</string>
     <string name="pass_promo_banner_negative_cta">Visa inte igen</string>
     <string name="appearance_dynamic_colors">Dynamiska färger</string>
@@ -997,12 +997,12 @@
     <string name="login__hello_header_2">Välkommen tillbaka!</string>
     <string name="login__hello_header_3">Kul att se dig igen!</string>
     <string name="login__hello_header_4">Hej!</string>
-    <string name="tokens__empty_list_title">Lägg till första tjänsten</string>
+    <string name="tokens__empty_list_title">Lägg till första kontot</string>
     <string name="guides__request_service">Förfrågan</string>
     <string name="guides__step_number">Steg %d</string>
     <string name="about__generate_logs">Skapa loggar</string>
     <string name="about__generate_logs_alert_title">Skapa loggar?</string>
-    <string name="about__generate_logs_alert_message">Vill du skapa loggar?</string>
+    <string name="about__generate_logs_alert_message">Vill du skapa loggar? Det kan ta en stund.</string>
     <string name="about__generate_logs_alert_action">Skapa</string>
     <string name="introduction__backup_header">Säkerhetskopia</string>
     <string name="home__app_review_title">Gillar du 2FAS Auth?</string>
@@ -1012,29 +1012,29 @@
     <string name="settings__backup_and_transfer">Säkerhetskopiering och överföring</string>
     <string name="settings__browser_extension_header">Webbläsartillägg</string>
     <string name="settings__more">Mer</string>
-    <string name="settings__removed_items">Borttagna tokens</string>
+    <string name="settings__removed_items">Borttagna koder</string>
     <string name="settings__connected_extensions">Anslutna tillägg</string>
     <string name="settings__security_description">Hantera appens säkerhets- och sekretessinställningar.</string>
     <string name="settings__appearance_description">Anpassa appens utseende och funktioner.</string>
-    <string name="settings__removed_items_description">Återställ eller radera permanent tokens som du har tagit bort från appen.</string>
-    <string name="settings__backup_description">Säkerhetskopiera och synkronisera dina tokens mellan enheter.</string>
-    <string name="settings__import_tokens_description">Importera tokens från andra appar.</string>
+    <string name="settings__removed_items_description">Återställ eller radera permanent koder som du har tagit bort från appen.</string>
+    <string name="settings__backup_description">Säkerhetskopiera och synkronisera dina koder mellan enheter.</string>
+    <string name="settings__import_tokens_description">Importera koder från andra appar.</string>
     <string name="settings__connected_extensions_description">Hantera anslutna webbläsartillägg.</string>
     <string name="settings__about_description">Appinformation, version och licenser.</string>
     <string name="settings__support_description">2FAS-support</string>
     <string name="settings__donate_description">Stöd utvecklingen av 2FAS.</string>
     <string name="shortcuts__backup_title">RADERA MIG INTE utan en fullständig säkerhetskopia</string>
     <string name="shortcuts__support_title">Support</string>
-    <string name="shortcuts__pair_title">Parkoppla tjänst</string>
-    <string name="shortcuts__search_title">Sök efter tjänst</string>
-    <string name="tokens__empty_screen_trashed_title">Letar du efter dina tjänster?</string>
+    <string name="shortcuts__pair_title">Lägg till konto</string>
+    <string name="shortcuts__search_title">Sök efter konto</string>
+    <string name="tokens__empty_screen_trashed_title">Letar du efter dina konton?</string>
     <string name="settings__trash_selected">%d valda</string>
-    <string name="tokens__delete_service_msg">Är du säker på att du vill ta bort den här tjänsten?</string>
-    <string name="tokens__delete_selected_msg">Är du säker på att du vill ta bort de %d valda tjänsterna?</string>
+    <string name="tokens__delete_service_msg">Är du säker på att du vill ta bort det här kontot?</string>
+    <string name="tokens__delete_selected_msg">Är du säker på att du vill ta bort de %d valda kontona?</string>
     <string name="settings__list_style_option_large">Stor</string>
     <string name="commons__select">Välj</string>
     <string name="commons__clear">Rensa</string>
-    <string name="tokens__service_autodetected_title">Möjlig tjänsttyp: %s</string>
+    <string name="tokens__service_autodetected_title">Möjlig kontotyp: %s</string>
     <string name="externalimport_proton">Proton Authenticator</string>
     <string name="externalimport__info_proton_title">Importera koder från Proton Authenticator</string>
     <string name="externalimport__proton_msg">Exportera dina konton från Proton Authenticator till en JSON-fil och tryck sedan på ”Välj JSON-fil”. Kom ihåg att radera filen efter att importen är klar.</string>
@@ -1083,4 +1083,93 @@
     <string name="externalimport__ga_batch_already_scanned">Den här QR-koden har redan skannats</string>
     <string name="externalimport__ga_batch_different_export">Den här QR-koden tillhör en annan export</string>
     <string name="tokens__copy_token_long">Kopiera kod</string>
+    <string name="tokens__add_manual_other_settings">Fler valfria inställningar</string>
+    <string name="tokens__add_manual_service_name_placeholder">Namn</string>
+    <string name="tokens__add_manual_service_key_placeholder">Nyckel</string>
+    <string name="tokens__edit_icon">Redigera ikon</string>
+    <string name="tokens__icon_editor_icon">Ikon</string>
+    <string name="tokens__icon_editor_search">Sök konton</string>
+    <string name="tokens__icon_editor_label_placeholder">1 eller 2 tecken</string>
+    <string name="tokens__change_icon">Ändra ikon</string>
+    <string name="tokens__service_name_too_short">Namnet är för kort (minst %d tecken)</string>
+    <string name="tokens__service_name_too_long">Namnet är för långt (högst %d tecken)</string>
+    <string name="extension__local_data_unavailable">Dina konton är inte tillgängliga just nu. Öppna 2FAS Auth och försök igen.</string>
+    <string name="storage__key_lost_auto_reset">Om nyckeln fortfarande saknas kommer lokal data att rensas automatiskt. Antal appstarter kvar innan dess: %d</string>
+    <string name="storage__key_lost_msg">2FAS Auth hittar inte nyckeln som skyddar data som lagras på den här enheten. Nyckeln lämnar aldrig enheten där den skapades, så detta händer oftast efter att en säkerhetskopia har återställts eller vid byte till en ny enhet.\n\nOm det är samma enhet och inget har återställts, stäng 2FAS helt och öppna appen igen, eller starta om enheten – inget tas bort just nu.\n\nOm du vet att nyckeln är borta, rensa lokal data. Konton som synkroniseras med iCloud laddas ned igen; övriga konton måste importeras från din säkerhetskopia.</string>
+    <string name="storage__key_lost_title">Din data kan inte låsas upp</string>
+    <string name="storage__local_data_unavailable_msg">2FAS Auth kan inte komma åt nyckeln som skyddar din data just nu, så dina konton kan inte visas. Din data är säker och inget har ändrats.\n\nFörsök igen om en stund. Om det inte hjälper, stäng 2FAS helt och öppna appen igen, eller starta om enheten.\n\nOm det fortfarande inte hjälper kan du rensa lokal data. Då tas kontona som lagras på den här enheten bort – konton som synkroniseras med iCloud laddas ned igen.</string>
+    <string name="storage__local_data_unavailable_title">Din data är tillfälligt otillgänglig</string>
+    <string name="storage__migration_failed_msg">2FAS Auth kunde inte uppdatera data som lagras på den här enheten till det nya formatet. Din data har inte ändrats.\n\nFörsök igen. Om det fortsätter att misslyckas, frigör lite lagringsutrymme och starta om enheten.\n\nSom en sista utväg kan du rensa lokal data. Då tas kontona som lagras på den här enheten bort. Konton som synkroniseras med iCloud laddas ned igen.</string>
+    <string name="storage__migration_failed_title">Din data kunde inte uppdateras</string>
+    <string name="storage__reset_confirm_action">Rensa</string>
+    <string name="storage__reset_confirm_msg">Alla konton som lagras på den här enheten tas bort. Åtgärden kan inte ångras. Konton som synkroniseras med iCloud laddas ned igen.</string>
+    <string name="storage__reset_confirm_title">Rensa lokal data?</string>
+    <string name="storage__reset_local_data">Rensa lokal data</string>
+    <string name="storage__still_unavailable">Fortfarande otillgänglig. Försök igen om en stund.</string>
+    <string name="storage__try_again">Försök igen</string>
+    <string name="widget__local_data_unavailable">Öppna 2FAS Auth för att läsa in dina konton</string>
+    <string name="backup__cant_create_keys_msg">Krypteringsnycklarna kunde inte skapas. Starta om enheten. Om det inte hjälper, se till att det finns ledigt lagringsutrymme på enheten och att iCloud-nyckelring är påslagen.</string>
+    <string name="backup__error_cant_create_keys">Krypteringsnycklarna kunde inte skapas</string>
+    <string name="backup__error_missing_all_keys">Krypteringsnycklarna för iCloud-säkerhetskopian saknas</string>
+    <string name="backup__error_missing_system_key">Systemnyckeln för iCloud-säkerhetskopian saknas</string>
+    <string name="backup__error_missing_user_key">Lösenordet för säkerhetskopian behövs på den här enheten</string>
+    <string name="backup__error_unreadable_records">Viss data i iCloud-säkerhetskopian kan inte läsas</string>
+    <string name="backup__unreadable_records_msg">Viss data i din iCloud-säkerhetskopia kan inte läsas på den här enheten, så säkerhetskopieringen har stängts av. Inget har ändrats. Om du håller på att byta lösenord för säkerhetskopian på en annan enhet, vänta tills det är klart och slå sedan på säkerhetskopieringen igen. Om det fortsätter att hända, rensa iCloud-säkerhetskopian och börja om med data från den här enheten.</string>
+    <string name="backup__missing_key_clear_action">Rensa säkerhetskopia</string>
+    <string name="backup__missing_key_clear_confirm_msg">Allt i din iCloud-säkerhetskopia raderas och ersätts med data från den här enheten. Det går inte att ångra.</string>
+    <string name="backup__missing_key_clear_confirm_title">Rensa iCloud-säkerhetskopian?</string>
+    <string name="backup__missing_key_clear_failed">iCloud-säkerhetskopian kunde inte rensas. Kontrollera internetanslutningen och försök igen. Inget har ändrats.</string>
+    <string name="backup__missing_key_clear_msg">Rensa iCloud-säkerhetskopian och börja om med data från den här enheten.</string>
+    <string name="backup__missing_key_clear_title">Jag har inte nycklarna</string>
+    <string name="backup__missing_key_import_msg">Om du har exporterat dina krypteringsnycklar till en fil kan du importera filen för att få åtkomst igen.</string>
+    <string name="backup__missing_key_import_title">Importera nycklarna som saknas</string>
+    <string name="backup__missing_key_keychain_msg">Öppna appen Inställningar, tryck på ditt namn och sedan på iCloud och se till att \"Lösenord och nyckelring\" är påslaget. Nycklarna som saknas kan då synkroniseras tillbaka automatiskt.</string>
+    <string name="backup__missing_key_keychain_title">Se till att iCloud-nyckelring är påslagen</string>
+    <string name="backup__missing_key_password_action">Ange lösenord</string>
+    <string name="backup__missing_key_password_msg">Din iCloud-säkerhetskopia är skyddad med ett lösenord. Ange det för att komma åt säkerhetskopian på den här enheten.</string>
+    <string name="backup__missing_key_password_title">Ange lösenordet för säkerhetskopian</string>
+    <string name="backup__missing_key_password_wrong">Lösenordet matchar inte din iCloud-säkerhetskopia. Försök igen.</string>
+    <string name="backup__missing_key_title_all">Krypteringsnycklarna för din iCloud-säkerhetskopia saknas</string>
+    <string name="backup__missing_key_title_system">Systemnyckeln för din iCloud-säkerhetskopia saknas</string>
+    <string name="backup__missing_key_title_user">Lösenordet för säkerhetskopian behövs</string>
+    <string name="backup__keys_import_wrong_keys">De här nycklarna kan inte dekryptera din iCloud-säkerhetskopia – den krypterades med andra nycklar eller med ett lösenord. Inget har ändrats.</string>
+    <string name="backup__missing_key_create_action">Skapa ny nyckel</string>
+    <string name="backup__missing_key_create_confirm_msg">Om en annan enhet fortfarande har den nuvarande systemnyckeln ersätts nyckeln även där, och den enheten frågar efter lösenordet för säkerhetskopian igen. Nycklar som tidigare har exporterats till en fil slutar att fungera.</string>
+    <string name="backup__missing_key_create_confirm_title">Skapa en ny systemnyckel?</string>
+    <string name="backup__missing_key_create_msg">Använd det här endast om ingen av dina andra enheter har systemnyckeln. De enheterna frågar då efter lösenordet för säkerhetskopian igen.</string>
+    <string name="backup__missing_key_create_title">Skapa en ny systemnyckel</string>
+    <string name="backup__missing_key_local_system_msg">Din iCloud-säkerhetskopia är skyddad med ditt lösenord. Utan systemnyckeln kan den här enheten inte exportera krypteringsnycklarna eller parkopplas med en Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">Systemnyckeln för iCloud-säkerhetskopian saknas på den här enheten</string>
+    <string name="backup__encryption">Kryptering:</string>
+    <string name="backup__encryption_password">Anpassat lösenord</string>
+    <string name="backup__encryption_system_key">Systemnyckel</string>
+    <string name="backup__keys_import_unverified_title">De här nycklarna kan inte kontrolleras</string>
+    <string name="backup__keys_import_unverified_warning">Din iCloud-säkerhetskopia är skyddad med ett lösenord, så nycklarna i filen kan inte kontrolleras mot den. De ersätter krypteringsnycklarna på alla dina enheter. Om de inte är nycklarna för den här säkerhetskopian frågar dina andra enheter efter lösenordet för säkerhetskopian igen, och parkopplade Apple Watch-klockor måste parkopplas på nytt. Importera bara en fil som har exporterats från den här säkerhetskopian.</string>
+    <string name="backup__icloud_sync_status">Status för synkning med iCloud</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

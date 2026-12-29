@@ -17,5 +17,6 @@ interface SecurityRepository {
     suspend fun editLockMethod(lockMethod: LockMethod)
 
     fun observeInvalidPinStatus(): Flow<InvalidPinStatus>
+    suspend fun recordInvalidPinAttempt(): InvalidPinStatus
     suspend fun editInvalidPinStatus(invalidPinStatus: InvalidPinStatus)
 }

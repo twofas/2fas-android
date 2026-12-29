@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: sk-SK, Slovak (Slovakia)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -17,7 +17,7 @@
     <string name="app__name">2FAS Authenticator</string>
     <string name="commons__2fas">2FA Authenticator (2FAS App)</string>
     <string name="commons__OK">OK</string>
-    <string name="commons__add">Add</string>
+    <string name="commons__add">Pridať</string>
     <!-- MARK: - Commons -->
     <string name="commons__cancel">Zrušiť</string>
     <string name="commons__notifications">Notifikácie</string>
@@ -34,7 +34,7 @@
     <!-- backup__icloud_has_been_disabled_by_user -->
     <string name="backup__icloud_disabled_title">iCloud bol deaktivovaný používateľom</string>
     <!-- backup__turned_off_description_bold_part -->
-    <string name="backup__2fas_backup">2FAS Záloha</string>
+    <string name="backup__2fas_backup">2FAS záloha</string>
     <string name="commons__close">Zatvoriť</string>
     <string name="commons__continue">Pokračovať</string>
     <string name="commons__copy">Kopírovať</string>
@@ -50,8 +50,8 @@
     <string name="commons__off">Vyp</string>
     <string name="commons__on">Zap</string>
     <!-- commons__point_your_camera_at_code_on_website -->
-    <string name="commons__camera_title">Nasmerujte fotoaparát na obrazovku, aby ste nasnímali QR kód</string>
-    <string name="commons__rename">Pomenovať</string>
+    <string name="commons__camera_title">Nasmerujte fotoaparát na obrazovku a naskenujte QR kód</string>
+    <string name="commons__rename">Premenovať</string>
     <string name="commons__retry">Zopakovať</string>
     <string name="commons__save">Uložiť</string>
     <string name="commons__scan_qr_code">Skenovať QR kód</string>
@@ -132,7 +132,7 @@
     <string name="security__too_many_attempts_error_2">Príliš veľa pokusov. Skúste to prosím o minútu neskôr.</string>
     <string name="settings__backup_and_synchronization">Zálohovanie a synchronizácia</string>
     <string name="settings__choose_topic">Vyberte tému</string>
-    <string name="settings__configure_mail_service_try_again">Nakonfigovať emailovú službu a skúsiť to znova</string>
+    <string name="settings__configure_mail_service_try_again">Nakonfigurovať emailovú službu a skúsiť to znova</string>
     <string name="settings__general">Všeobecné</string>
     <string name="settings__mail_services_not_available">Poštové služby nie sú k dispozícii</string>
     <string name="settings__problem">Problém</string>
@@ -147,7 +147,7 @@
     <!-- settings__after_you_enable_widgets -->
     <string name="settings__widgets_title">Po aktivácii widgetov bude možné pristupovať ku všetkým vašim tokenom bez zadávania PIN kódu.\n\nNaozaj chcete aktivovať widgety?</string>
     <string name="settings__show_next_token">Zobraziť ďalší token</string>
-    <string name="settings__see_incoming_tokens">V zozname si pozrite prichádzajúce tokeny.</string>
+    <string name="settings__see_incoming_tokens">Zobrazovať nasledujúce tokeny.</string>
     <string name="settings__trash">Kôš</string>
     <string name="settings__restore">Obnoviť</string>
     <string name="settings__trash_is_empty">Kôš je prázdny</string>
@@ -168,7 +168,7 @@
     <string name="tokens__service_key">Tajný kľúč</string>
     <string name="tokens__qr_code_leads_to_app_store">Tento QR kód vás presmeruje do App Store</string>
     <!-- tokens__remove_it_forever -->
-    <string name="tokens__remove_forever">Odstrániť token\u0020</string>
+    <string name="tokens__remove_forever">Odstrániť token</string>
     <!-- tokens__search_by_service_name_or_login -->
     <string name="tokens__search_service_title">Vyhľadať</string>
     <!-- tokens__search_sorry_service_not_found -->
@@ -179,7 +179,7 @@
     <string name="tokens__service_key_to_short">Tajný kľúč je príliš krátky. Minimálne 4 znaky</string>
     <string name="tokens__service_name">Názov služby</string>
     <!-- tokens__this_private_key_exists_used_in -->
-    <string name="tokens__service_key_already_used_title">Tajný kľúč zo naskenovaného kódu sa už používa v %s. Pravdepodobne ho skenujete znova.</string>
+    <string name="tokens__service_key_already_used_title">Tajný kľúč z naskenovaného kódu sa už používa v %s. Pravdepodobne ho skenujete znova.</string>
     <string name="tokens__this_qr_code_is_inavlid">Tento QR kód je nesprávny alebo nie je podporovaný. Skúste to znova.</string>
     <string name="tokens__type_service_name">Zadajte názov služby</string>
     <string name="tokens__enter_service_name">Zadajte názov služby</string>
@@ -189,16 +189,16 @@
     <string name="tokens__token_not_possible_to_restore">Tento token už nebude možné obnoviť.</string>
     <string name="tokens__badge_color">Farba odznaku</string>
     <string name="tokens__change_brand_icon">Zmeniť ikonu značky</string>
-    <string name="tokens__change_label">Zmeniť popis</string>
-    <string name="tokens__service_information">Informácie o službách</string>
+    <string name="tokens__change_label">Zmeniť štítok</string>
+    <string name="tokens__service_information">Informácie o službe</string>
     <string name="tokens__personalization">Personalizácia</string>
     <string name="tokens__brand_icon">Ikona značky</string>
     <string name="tokens__label">Štítok</string>
     <!-- tokens__remove_the_service -->
     <string name="tokens__remove_service_from_app">Odstrániť túto službu z 2FAS aplikácie</string>
     <!-- tokens__label_one_or_two -->
-    <string name="tokens__label_characters_title">Popis (1 alebo 2 znaky):</string>
-    <string name="tokens__pick_background_color">Vyberte farbu pozadia:</string>
+    <string name="tokens__label_characters_title">Štítok (1 alebo 2 znaky):</string>
+    <string name="tokens__pick_background_color">Farba pozadia:</string>
     <string name="tokens__num_added">%s pridané</string>
     <string name="tokens__next_token">Ďalší token: %s</string>
     <string name="tokens__next_token_title">Hodnota nasledujúceho tokenu</string>
@@ -235,7 +235,7 @@
     <!-- tokens__sort_by_za -->
     <string name="tokens__sort_by_z_to_a">Z - A</string>
     <string name="tokens__sort_by_manual">Ručne</string>
-    <string name="tokens__advanced">Advanced</string>
+    <string name="tokens__advanced">Pokročilé</string>
     <!-- tokens__advanced_alert_title -->
     <string name="tokens__advanced_alert">Upozornenie</string>
     <!-- tokens__advanced_alert_description -->
@@ -244,7 +244,7 @@
     <string name="tokens__otp_authentication">OTP overovanie</string>
     <string name="tokens__algorithm">Algoritmus</string>
     <string name="tokens__refresh_time">Čas obnovenia</string>
-    <string name="tokens__number_of_digits">Number of digits</string>
+    <string name="tokens__number_of_digits">Počet číslic</string>
     <string name="tokens__counter">Počítadlo</string>
     <string name="tokens__initial_counter">Počiatočné počítadlo</string>
     <!-- A number replaces %d -->
@@ -256,16 +256,16 @@
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Služba bola úspešne pridaná. Dôrazne odporúčame, aby ste\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">odstráňte snímku s QR kódom zo svojej galérie.</string>
+    <string name="tokens__gallery_advice_content_middle_bold">odstránili snímku s QR kódom zo svojej galérie.</string>
     <string name="tokens__gallery_advice_content_last">\nAk sa niekto zmocní tejto snímky obrazovky s QR kódom, bude môcť získať vaše kódy dvojfaktorovej autentifikácie pre túto službu.</string>
     <string name="tokens__request_icon_page_title">Požiadať o ikonu</string>
     <string name="tokens__request_icon_social_title">Dajte nám vedieť na Discorde</string>
     <string name="tokens__request_icon_social_link">Prihláste sa na náš Discord server</string>
-    <string name="tokens__request_icon_social_description">a umožniť používateľom hlasovať za požadované ikony.</string>
+    <string name="tokens__request_icon_social_description">a umožnite používateľom hlasovať za požadované ikony.</string>
     <string name="tokens__request_icon_middle">alebo</string>
     <string name="tokens__request_icon_provider_title">Informujte poskytovateľa služieb</string>
     <string name="tokens__request_icon_provider_description">Môžete využiť sociálne siete alebo email a zdieľať s nimi tento text:</string>
-    <string name="tokens__request_icon_provider_message">Hey! I’m using the 2FAS app to log in to your service with 2FA. However, your icon is missing! You can submit your icon here: https://2fas.com/yb\n\nZdravím! Používam aplikáciu 2FAS na prihlasovanie do vašej služby pomocou 2FA. Chýba mi však vaša ikona! Ikonu môžete odoslať tu: https://2fas.com/yb</string>
+    <string name="tokens__request_icon_provider_message">Zdravím! Používam aplikáciu 2FAS na prihlasovanie do vašej služby pomocou 2FA. Chýba mi však vaša ikona! Ikonu môžete odoslať tu: https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_footnote">Nezabudnite označiť oficiálny účet spoločnosti!</string>
     <string name="tokens__order_icon_description">Nemôžete nájsť ikonu značky v 2FAS?</string>
@@ -324,7 +324,7 @@
     <!-- restore_if_you_have_backup -->
     <string name="restore__backup_title">Ak máte zálohu, nezúfajte, všetky svoje kódy budete môcť obnoviť.</string>
     <string name="backup__cloud_backup">Cloud záloha</string>
-    <string name="backup__icloud_sync">iCloud Syncynchronizácia</string>
+    <string name="backup__icloud_sync">iCloud synchronizácia</string>
     <string name="backup__section_description">ODPORÚČANÉ: iCloud Sync zabezpečuje ochranu vašich tokenov v službe Apple iCloud v prípade straty alebo poškodenia vášho zariadenia. Nechajte ju zapnutú.</string>
     <string name="backup__file_backup">Zálohovanie súborov</string>
     <!-- backup__use_file_backup_for -->
@@ -336,7 +336,7 @@
     <string name="backup__delete_title">Chcem vymazať zálohu</string>
     <string name="backup__export_to_backup_file">Export zálohy do súboru</string>
     <!-- backup__you_can_import_exported_file -->
-    <string name="backup__import_file_title">Pomocou aplikácie 2FAS môžete importovať exportované súbory z iných zariadení</string>
+    <string name="backup__import_file_title">Pomocou aplikácie 2FAS môžete importovať exportované súbory na iných zariadeniach</string>
     <string name="backup__export_to_file">Exportovať do súboru</string>
     <string name="backup__verify_pin">Overiť PIN</string>
     <string name="backup__save_file">Uložiť súbor</string>
@@ -360,7 +360,7 @@
     <string name="backup__save_and_export">Uložiť a exportovať</string>
     <string name="backup__set_password_title">Ak chcete zvýšiť ochranu vášho záložného súboru, nastavte, prosím, heslo</string>
     <string name="backup__enter_password_title">Zadajte heslo pre tento záložný súbor, aby ste mohli pokračovať v importe</string>
-    <string name="backup__backup_file_password_title">Nastavte heslo pre tento záložný súbor</string>
+    <string name="backup__backup_file_password_title">Nastaviť heslo záložného súboru</string>
     <string name="backup__incorrect_password">Nesprávne heslo</string>
     <!-- %d - number -->
     <string name="backup__new_services">%d nových služieb</string>
@@ -491,10 +491,10 @@
     <string name="backup_error_unknown">Počas synchronizácie zálohy došlo k chybe. Po niekoľkých minútach prosím reštartujte aplikáciu a skúste to znova.</string>
     <string name="backup_error_encrypt_unknown">Počas šifrovania zálohy došlo k chybe. Zadajte, prosím, heslo znovu.</string>
     <string name="backup_error_decrypt_unknown">Počas dešifrovania zálohy došlo k chybe. Zadajte, prosím, heslo znovu.</string>
-    <string name="backup__google_drive_problem_title">V službe iCloud sa vyskytol problém. Skontrolujte nastavenia systému.</string>
+    <string name="backup__google_drive_problem_title">V službe Google Drive sa vyskytol problém. Skontrolujte nastavenia systému.</string>
     <string name="backup_error_auth">Vyskytol sa problém s oprávneniami vášho Google Drive účtu. Skúste synchronizáciu vypnúť a znova zapnúť.</string>
     <string name="backup_error_no_password">Vaša záloha je chránená heslom. Zapnite ju a zadajte heslo.</string>
-    <string name="backup_error_wrong_password">Vaša záloha je chránená heslom, ale zadané heslo je nesprávne. Zapnite zariadenie a zadajte heslo.</string>
+    <string name="backup_error_wrong_password">Vaša záloha je chránená heslom, ale zadané heslo je nesprávne. Zapnite ju a zadajte heslo.</string>
     <string name="customization_service_assignment">Pridelenie služby</string>
     <string name="customization_personalization">Personalizácia</string>
     <string name="customization_change_brand">Zmena značky</string>
@@ -516,7 +516,7 @@
     <string name="backup_settings_password_set_subtitle">Zabezpečte záložný súbor na Google Drive pomocou vlastného hesla.</string>
     <string name="backup_settings_password_remove_title">Odstrániť heslo</string>
     <string name="backup_settings_password_remove_subtitle">Odstráňte heslo zo záložného súboru na Google Drive.</string>
-    <string name="backup_settings_account_title">Google účet\u0020</string>
+    <string name="backup_settings_account_title">Google účet</string>
     <string name="backup_settings_sync_title">Posledná synchronizácia</string>
     <string name="browser_extension_result_success_description">2FAS vám pošle PUSH notifikácie vždy, keď sa prihlásite do svojich online služieb prostredníctvom tohto webového prehliadača. Už nebudete musieť pri každom použití znova zadávať vaše tokeny.</string>
     <string name="browser_extension_browser_dialog">Názov prehliadača</string>
@@ -543,7 +543,7 @@
     <string name="settings__developer">Možnosti pre vývojárov</string>
     <string name="settings__option_fingerprint">Biometrický zámok</string>
     <string name="settings__option_theme">Téma</string>
-    <string name="settings__theme_option_auto">Automaticá</string>
+    <string name="settings__theme_option_auto">Automatická</string>
     <string name="settings__theme_option_auto_system">Automatická - nastavené systémom</string>
     <string name="settings__theme_option_dark">Tmavá</string>
     <string name="settings__theme_option_light">Svetlá</string>
@@ -553,13 +553,13 @@
     <string name="tokens__fab_addmanually">Pridať ručne</string>
     <string name="tokens__qr_does_not_work">Tento QR kód nefunguje!</string>
     <!-- Could not read QR code from the image! -->
-    <string name="tokens__qr_read_image_failed">Nepodarilo sa prečítať QR kód z obrázku!</string>
+    <string name="tokens__qr_read_image_failed">Nepodarilo sa prečítať QR kód z obrázka!</string>
     <string name="tokens__qr_read_image_try_again">Skúste vybrať iný obrázok.</string>
     <string name="tokens__remove_it_forever">Odstrániť</string>
     <!-- Service could not be added, Service Key is invalid. Try again. -->
     <string name="tokens__service_add_error">Službu sa nepodarilo pridať, pretože tajný kľúč je neplatný. Skúste to znova.</string>
     <!-- A service with this Service Key already exists. Do you want to override it? -->
-    <string name="tokens__service_already_exists">Služba s týmto tajným kľúčom už existuje. Chcete ho prepísať?</string>
+    <string name="tokens__service_already_exists">Služba s týmto tajným kľúčom už existuje. Chcete ju prepísať?</string>
     <string name="tokens__service_key_invalid_characters">Kľúč obsahuje neplatné znaky</string>
     <string name="tokens__show_service_key">Zobraziť tajný kľúč</string>
     <!-- Your Service Key is protected. Please add PIN or Fingerprint lock in order to see it. -->
@@ -580,7 +580,7 @@
     <string name="export_backup_cta">Export</string>
     <string name="export_backup_share_cta">Zdieľať</string>
     <string name="import_backup_title">Načítať zálohu zo súboru</string>
-    <string name="import_backup_msg1">Záložný sa chystáte importovať pomocou</string>
+    <string name="import_backup_msg1">Chystáte sa importovať záložný súbor, ktorý obsahuje</string>
     <string name="import_backup_cta">Import</string>
     <string name="widgets_warning_msg">Tokeny zobrazené vo widgete nie sú chránené vaším PIN kódom.\n\nNaozaj chcete zobraziť svoje tokeny vo widgete?</string>
     <string name="widgets_warning_title">UPOZORNENIE!</string>
@@ -595,7 +595,7 @@
     <string name="backup_settings_password_set_title">Nastaviť heslo</string>
     <string name="backup_settings_delete_title">Odstrániť záložný súbor z Google Drive</string>
     <!-- If you delete this file from your Google Drive, synchronization on all synchronized devices will be disabled and tokens will remain only on this and other devices via local storage. -->
-    <string name="backup_settings_delete_subtitle">Ak tento súbor odstránite z Google Drive, synchronizácia na všetkých synchronizovaných zariadeniach sa deaktivuje a tokeny zostanú iba na tomto a ostatných zariadeniach prostredníctrom lokálneho úložiska.</string>
+    <string name="backup_settings_delete_subtitle">Ak tento súbor odstránite z Google Drive, synchronizácia na všetkých synchronizovaných zariadeniach sa deaktivuje a tokeny zostanú iba na tomto a ostatných zariadeniach prostredníctvom lokálneho úložiska.</string>
     <string name="browser__result_error_browser_paired">Vaša 2FAS aplikácia je už spárovaná s týmto prehliadačom.</string>
     <!-- Scan QR code again -->
     <string name="browser__result_error_cta">Znovu naskenujte QR kód</string>
@@ -608,8 +608,8 @@
     <string name="biometric_dialog_setup_cancel">Zrušiť</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
     <string name="settings__option_fingerprint_description">Ak chcete aktivovať biometrické odomknutie, musíte najprv aktivovať a nastaviť PIN kód.</string>
-    <string name="settings__block_for_footer">Vyberte čas, po ktorom bude aplikácia uzamknutá.</string>
-    <string name="error__out_of_disk_space">Zdá sa, že vám práve voľný priestor na disku, alebo takáto udalosť v minulosti poškodila databázu</string>
+    <string name="settings__block_for_footer">Vyberte čas, na ktorý bude aplikácia uzamknutá.</string>
+    <string name="error__out_of_disk_space">Zdá sa, že vám práve došiel voľný priestor na disku, alebo takáto udalosť v minulosti poškodila databázu</string>
     <string name="error__cloud_backup_newer_version">Zálohovanie do cloudu bolo migrované do novej verzie. Aktualizujte aplikáciu.</string>
     <string name="error__cloud_backup_encrypted_not_supported">Cloudová záloha je šifrovaná. Aktualizujte aplikáciu, aby podporovala túto funkciu.</string>
     <string name="extension__continue_to_app">Prejsť do aplikácie</string>
@@ -737,7 +737,7 @@
     <string name="settings__list_style_option_compact">Kompaktný</string>
     <string name="externalimport_lastpass">LastPass</string>
     <string name="externalimport__lastpass_msg">Exportujte svoje účty z LastPass do nezašifrovaného JSON súboru a nahrajte ho pomocou tlačidla „Vybrať JSON súbor“. Nezabudnite súbor po úspešnom importe odstrániť.</string>
-    <string name="settings__about_crash_optout_title">Správy o nehodách</string>
+    <string name="settings__about_crash_optout_title">Hlásenia o zlyhaní</string>
     <string name="externalimport__lastpass_title">Import 2FA tokenov z aplikácie LastPass</string>
     <string name="externalimport__lastpass_success_msg">Tento JSON súbor vám umožňuje importovať tokeny z LastPass.</string>
     <string name="externalimport__info_lastpass_title">Importovať tokeny z LastPass</string>
@@ -750,9 +750,9 @@
     <string name="tokens__add_description">Nasmerujte fotoaparát na obrazovku a naskenujte QR kód.</string>
     <string name="tokens__add_other_methods">Iné spôsoby</string>
     <string name="tokens__add_enter_manual">Zadať tajný kľúč ručne</string>
-    <string name="tokens__add_from_gallery">Nahrať snímku obrazovky s QR kódom</string>
+    <string name="tokens__add_from_gallery">Nahrať obrázok s QR kódom</string>
     <string name="tokens__add_success_title">Takmer hotovo!</string>
-    <string name="tokens__add_success_description">Na dokončenie spárovania služby je potrebné tento token zadať znova.</string>
+    <string name="tokens__add_success_description">Na dokončenie párovania zadajte tento token na webovej stránke služby.</string>
     <string name="tokens__add_manual_title">Spárujte túto službu s 2FAS</string>
     <string name="tokens__add_manual_description">Zadajte názov služby a tajný kľúč</string>
     <string name="tokens__add_manual_service_name">Názov služby</string>
@@ -789,17 +789,17 @@
     <string name="fingerprint__biometric_invalidated">Biometrické prihlásenie je deaktivované z dôvodu zmien v nastaveniach systému týkajúcich sa odtlačkov prstov</string>
     <string name="tokens__last_pass_import">Import 2FA tokenov z aplikácie LastPass</string>
     <string name="tokens__last_pass_import_subtitle">Tento QR kód vám umožňuje importovať tokeny z LastPass</string>
-    <string name="tokens__add_with_guide">Veď ma</string>
+    <string name="tokens__add_with_guide">Viesť ma</string>
     <string name="guides__select_title">Prehliadať služby</string>
     <string name="guides__select_description">Vyberte službu, ktorú chcete spárovať s aplikáciou 2FAS</string>
     <string name="guides__select_provide_guide">Chcete pre svoju službu poskytovať návody na dvojfaktorovú autentizáciu (2FA)?</string>
-    <string name="guides__select_provide_guide_cta">Použiť teraz</string>
+    <string name="guides__select_provide_guide_cta">Prihláste sa teraz</string>
     <string name="color__pink">Ružová</string>
     <string name="color__brown">Hnedá</string>
     <string name="tokens__other_methods_header">Iné spôsoby?</string>
     <string name="tokens__camera_is_unavailable_app_permission">Fotoaparát nie je k dispozícii. Skontrolujte oprávnenia aplikácií v systémových nastaveniach.</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
-    <string name="tokens__camera_is_unavailable_app_permission_underline">Nastavenia systému</string>
+    <string name="tokens__camera_is_unavailable_app_permission_underline">systémových nastaveniach</string>
     <string name="commons__text_short_title">Zadaný text je príliš krátky (min. %d znakov)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
     <string name="tokens__add_manual_advanced_description_highlight">sa neodporúča</string>
@@ -823,7 +823,7 @@
     <string name="introduction__backup_icloud_cta">Získajte viac informácií o zálohovaní</string>
     <string name="backup__enter_password_google_drive_msg1">Vyzerá to, že váš záložný súbor na Google Drive je chránený heslom. Zadajte správne heslo, aby ste mohli pokračovať. Ak chcete vymazať svoj záložný súbor z Google Drive,</string>
     <string name="backup__enter_password_google_drive_msg2">kliknite sem a zistite, ako na to</string>
-    <string name="settings__preferences">Preferences</string>
+    <string name="settings__preferences">Predvoľby</string>
     <string name="settings__it_matters">Je to dôležité</string>
     <string name="settings__manage_tokens">Správa tokenov</string>
     <string name="settings__info_footer">Vaša podpora nám umožňuje vyvíjať nové funkcie a vylepšenia. Ďakujeme!</string>
@@ -853,10 +853,10 @@
     <string name="security__enter_pin_short">Zadajte PIN</string>
     <string name="settings__sort_tokens">Zoradiť tokeny</string>
     <string name="appleWatch__installation_info_title">Inštalácia 2FAS Auth na Apple Watch</string>
-    <string name="appleWatch__installation_first_step">Nainštalovať 2FAS Auth prostredníctvom aplikácie Watch</string>
-    <string name="appleWatch__installation_first_step_link">Otvoriť aplikáciu Watch</string>
+    <string name="appleWatch__installation_first_step">Nainštalujte 2FAS Auth prostredníctvom aplikácie Watch</string>
+    <string name="appleWatch__installation_first_step_link">Otvorte aplikáciu Watch</string>
     <string name="appleWatch__installation_second_step">Uistite sa, že je zapnutá iCloud synchronizácia</string>
-    <string name="appleWatch__installation_second_step_link">Prejsť do nastavenia „2FAS záloha“</string>
+    <string name="appleWatch__installation_second_step_link">Prejdite do nastavení „2FAS záloha“</string>
     <string name="settings__apple_watch">Apple Watch</string>
     <string name="widget__no_selected_services">Podržte a vyberte službu na aktiváciu widgetu...</string>
     <string name="widget__reveal_tokens_long_message">Zobrazí vaše 2FAS tokeny na 60 sekúnd</string>
@@ -866,7 +866,7 @@
     <string name="tokens__show_service_qr_setup_lock">Vaša služba je chránená. Ak chcete zobraziť QR kód, nastavte si prosím PIN alebo odomknutie pomocou odtlačku prsta.</string>
     <string name="tokens__copy_uri">Kopírovať URI</string>
     <string name="backup__cloud_encrypted_user">iCloud je šifrovaný pomocou vlastného hesla. Zadajte heslo a aktivujte synchronizáciu.</string>
-    <string name="backup__cloud_encrypted_system">iCloud is encrypted with a System Key. Ensure that you have enabled the iCloud Keychain.</string>
+    <string name="backup__cloud_encrypted_system">iCloud je šifrovaný pomocou systémového kľúča. Uistite sa, že máte zapnutý iCloud Keychain.</string>
     <string name="backup__synced">Synchronizované</string>
     <string name="backup__checking">Kontrolujem...</string>
     <string name="backup__sync_disabled">Synchronizácia je vypnutá.</string>
@@ -898,7 +898,7 @@
     <string name="backup__manage_paired_watches_title">Spravovať spárované hodinky Apple Watch</string>
     <string name="backup__manage_paired_watches_footer">Pridajte, odstráňte alebo premenujte synchronizované hodinky Apple Watch.</string>
     <string name="backup__manage_paired_watches_rename_title">Premenovať hodinky</string>
-    <string name="backup__manage_paired_watches_rename_description">Zadajte názov nového zariadenia</string>
+    <string name="backup__manage_paired_watches_rename_description">Zadajte nový názov zariadenia</string>
     <string name="backup__manage_paired_watches_rename_action">Premenovať</string>
     <string name="backup__manage_paired_watches_title_short">Hodinky Apple Watch</string>
     <string name="backup__manage_paired_watches_empty_list">Zoznam je prázdny. Spárujte hodinky pomocou tlačidla +</string>
@@ -941,7 +941,7 @@
     <string name="widget__open_app">Otvoriť 2FAS Auth</string>
     <string name="widget__open_app_description">Rýchly prístup k 2FAS Auth</string>
     <!-- Used on a tokens list in context menu to move service up on that list -->
-    <string name="tokens__move_up">Posunúť nahor</string>
+    <string name="tokens__move_up">Presunúť nahor</string>
     <!-- Used on a tokens list in context menu to move service down on that list -->
     <string name="tokens__move_down">Presunúť nadol</string>
     <string name="settings__transfer">Prenos tokenov</string>
@@ -951,13 +951,13 @@
     <string name="transfer__export_otp_qr">Exportovať tokeny ako QR kódy</string>
     <string name="exportwarning__title_file">Exportovať tokeny do súboru</string>
     <string name="exportwarning__cta_file">Exportovať do súboru</string>
-    <string name="exportwarning__description_file">Chystáte sa exportovať všetky svoje 2FA tokeny vrátane ich tajných kľúčov, do nezašifrovaného súboru. Ktokoľvek, kto bude mať prístup k tomuto súboru, ho môže využiť na prevzatie kontroly nad vašimi účtami. Uložte si ho na bezpečnom mieste.</string>
+    <string name="exportwarning__description_file">Chystáte sa exportovať všetky svoje 2FA tokeny vrátane ich tajných kľúčov do nezašifrovaného súboru. Ktokoľvek, kto bude mať prístup k tomuto súboru, ho môže využiť na prevzatie kontroly nad vašimi účtami. Uložte si ho na bezpečnom mieste.</string>
     <string name="exportwarning__toggle">Chápem toto riziko</string>
     <string name="transfer__import_otpauth_file">Všeobecný súbor OTPAuth</string>
     <string name="exportwarning__description_qr">Chystáte sa exportovať všetky svoje 2FA tokeny do nezašifrovaného ZIP súboru, ktorý obsahuje QR kódy. Tieto QR kódy môžu byť použité na prevzatie kontroly nad vašimi účtami. Uložte si ich na bezpečnom mieste.</string>
     <string name="exportwarning__title_qr">Exportovať tokeny ako QR kódy</string>
     <string name="exportwarning__cta_qr">Exportovať ako QR kódy</string>
-    <string name="commons__icloud_backup_password">Heslo pre zálohu v iCloud</string>
+    <string name="commons__icloud_backup_password">Heslo pre zálohu v iCloude</string>
     <string name="backup__manage_title">Správa záloh</string>
     <string name="backup__password_length_error">Heslo musí mať dĺžku %1$d-%2$d znakov.</string>
     <string name="backup__password_characters_error">Heslo môže obsahovať iba písmená, čísla, medzery a symboly.</string>
@@ -984,7 +984,7 @@
     <string name="backup__key_import_system_key">Systémový kľúč</string>
     <string name="backup__keys_import_error">Import kľúčov sa nepodaril.</string>
     <string name="watch__intro_step1">Postupujte podľa týchto pokynov na spárovanie aplikácie v hodinkách.</string>
-    <string name="watch__intro_step2">V aplikácii 2FAS Auth na vašom iPhone prejdite do nastavenia „2FAS Záloha“.</string>
+    <string name="watch__intro_step2">V aplikácii 2FAS Auth na vašom iPhone prejdite do nastavenia „2FAS záloha“.</string>
     <string name="watch__intro_step3">Uistite sa, že je záloha iCloud synchronizovaná a že je v nastaveniach systému iOS zapnutý iCloud Keychain.</string>
     <string name="watch__intro_step4">Vyberte možnosť „Spravovať spárované hodinky Apple Watch“.</string>
     <string name="watch__intro_step5">Kliknite na „+“ a naskenujte QR kód z nasledujúcej stránky.</string>
@@ -1068,14 +1068,14 @@
     <string name="tokens__google_import_already_scanned_message">Tento QR kód ste už naskenovali.</string>
     <string name="tokens__google_import_already_scanned_title">Už naskenované</string>
     <string name="tokens__google_import_different_batch_message">Tento QR kód pochádza z iného exportu aplikácie Google Authenticator. Naskenujte všetky kódy z jedného exportu.</string>
-    <string name="tokens__google_import_different_batch_title">Iný spôsob exportu</string>
+    <string name="tokens__google_import_different_batch_title">Iný export</string>
     <string name="tokens__google_import_multi_subtitle">Toto je súčasť hromadného exportu QR kódov</string>
     <string name="tokens__google_import_only_scanned">Načítať iba naskenované kódy</string>
     <string name="tokens__google_import_scanned_count">Naskenovalo sa %1$d z %2$d QR kódov</string>
     <string name="tokens__google_import_title">Import z Google Authenticator</string>
-    <string name="logs_title">Protokoly</string>
-    <string name="logs_empty">Žiadne protokoly nie sú k dispozícii</string>
-    <string name="logs_share_title">Zdieľať protokoly</string>
+    <string name="logs_title">Záznamy</string>
+    <string name="logs_empty">Žiadne záznamy nie sú k dispozícii</string>
+    <string name="logs_share_title">Zdieľať záznamy</string>
     <string name="externalimport__ga_batch_title">Bolo zistených viacero QR kódov</string>
     <string name="externalimport__ga_batch_msg">Export z aplikácie Google Authenticator obsahuje %1$d QR kódov. Všetky ich naskenujte, ak chcete importovať všetky vaše tokeny.</string>
     <string name="externalimport__ga_batch_qr_code">QR kód %1$d z %2$d</string>
@@ -1084,9 +1084,98 @@
     <string name="externalimport__ga_batch_progress">%1$d z %2$d naskenovaných</string>
     <string name="externalimport__ga_batch_scan_cta">Naskenujte ďalší QR kód</string>
     <string name="externalimport__ga_batch_pick_cta">Vyberte ďalší QR kód</string>
-    <string name="externalimport__ga_batch_read_error">V tomto obrázku sa nenašiel QR kód</string>
+    <string name="externalimport__ga_batch_read_error">Na tomto obrázku sa nenašiel QR kód</string>
     <string name="externalimport__ga_batch_import_cta">Importovať tokeny</string>
     <string name="externalimport__ga_batch_already_scanned">Tento QR kód už bol naskenovaný</string>
     <string name="externalimport__ga_batch_different_export">Tento QR kód patrí k inému exportu</string>
     <string name="tokens__copy_token_long">Skopírovať token</string>
+    <string name="tokens__add_manual_other_settings">Ďalšie voliteľné nastavenia</string>
+    <string name="tokens__add_manual_service_name_placeholder">Názov</string>
+    <string name="tokens__add_manual_service_key_placeholder">Kľúč</string>
+    <string name="tokens__edit_icon">Upraviť ikonu</string>
+    <string name="tokens__icon_editor_icon">Ikona</string>
+    <string name="tokens__icon_editor_search">Vyhľadať služby</string>
+    <string name="tokens__icon_editor_label_placeholder">1 alebo 2 znaky</string>
+    <string name="tokens__change_icon">Zmeniť ikonu</string>
+    <string name="tokens__service_name_too_short">Zadaný názov je príliš krátky (min. %d znakov)</string>
+    <string name="tokens__service_name_too_long">Zadaný názov je príliš dlhý (max. %d znakov)</string>
+    <string name="extension__local_data_unavailable">Vaše služby sú momentálne nedostupné. Otvorte aplikáciu 2FAS a skúste to znova.</string>
+    <string name="storage__key_lost_auto_reset">Ak kľúč stále chýba, lokálne údaje sa automaticky zresetujú. Počet spustení aplikácie, ktoré zostávajú do tohto momentu: %d</string>
+    <string name="storage__key_lost_msg">Aplikácia 2FAS nedokáže nájsť kľúč, ktorý chráni údaje uložené na tomto zariadení. Kľúč nikdy neopúšťa zariadenie, na ktorom bol vytvorený, takže k tejto situácii zvyčajne dochádza po obnovení zálohy alebo po prechode na nové zariadenie.\n\nAk ide o to isté zariadenie a nebola vykonaná žiadna obnova, úplne zatvorte aplikáciu 2FAS a znovu ju otvorte, alebo reštartujte zariadenie – zatiaľ sa nič neodstráni.\n\nAk viete, že sa kľúč stratil, zresetujte lokálne údaje. Služby synchronizované s iCloudom sa stiahnu znova; ostatné služby je potrebné importovať zo záložného súboru.</string>
+    <string name="storage__key_lost_title">Vaše údaje nie je možné odomknúť</string>
+    <string name="storage__local_data_unavailable_msg">Aplikácia 2FAS momentálne nemá prístup ku kľúču, ktorý chráni vaše údaje, a preto sa vaše služby nemôžu zobraziť. Vaše údaje sú v bezpečí a nič sa nezmenilo.\n\nSkúste to o chvíľu znova. Ak to nepomôže, úplne zatvorte aplikáciu 2FAS a otvorte ju znova, alebo reštartujte zariadenie.\n\nAk nič nepomôže, môžete obnoviť lokálne údaje. Tým sa odstránia služby uložené na tomto zariadení – služby synchronizované s iCloudom sa stiahnu znova.</string>
+    <string name="storage__local_data_unavailable_title">Vaše údaje sú dočasne nedostupné</string>
+    <string name="storage__migration_failed_msg">Aplikácii 2FAS sa nepodarilo aktualizovať údaje uložené v tomto zariadení do nového formátu. Vaše údaje sa nezmenili.\n\nSkúste to znova. Ak sa chyba opakuje, uvoľnite miesto v úložisku a reštartujte zariadenie.\n\nAko poslednú možnosť môžete obnoviť lokálne údaje. Týmto krokom sa odstránia služby uložené v tomto zariadení – služby synchronizované s iCloudom sa stiahnu znova.</string>
+    <string name="storage__migration_failed_title">Vaše údaje sa nepodarilo aktualizovať</string>
+    <string name="storage__reset_confirm_action">Vyresetovať</string>
+    <string name="storage__reset_confirm_msg">Všetky služby uložené v tomto zariadení budú odstránené. Túto akciu nie je možné vrátiť späť. Služby synchronizované s iCloudom sa stiahnu znova.</string>
+    <string name="storage__reset_confirm_title">Obnoviť lokálne údaje?</string>
+    <string name="storage__reset_local_data">Obnoviť lokálne údaje</string>
+    <string name="storage__still_unavailable">Stále nie je k dispozícii. Skúste to o chvíľu.</string>
+    <string name="storage__try_again">Skúsiť znova</string>
+    <string name="widget__local_data_unavailable">Otvoriť 2FAS a načítať služby</string>
+    <string name="backup__cant_create_keys_msg">Šifrovacie kľúče sa nepodarilo vytvoriť. Reštartujte zariadenie. Ak to nepomôže, skontrolujte, či máte v zariadení voľné miesto a či je zapnutá funkcia iCloud Keychain.</string>
+    <string name="backup__error_cant_create_keys">Šifrovacie kľúče sa nepodarilo vytvoriť</string>
+    <string name="backup__error_missing_all_keys">Chýbajú šifrovacie kľúče zálohy v iCloude</string>
+    <string name="backup__error_missing_system_key">Chýba systémový kľúč zálohy v iCloude</string>
+    <string name="backup__error_missing_user_key">Na tomto zariadení je potrebné heslo k zálohe</string>
+    <string name="backup__error_unreadable_records">Niektoré údaje zo zálohy v iCloude nie je možné prečítať</string>
+    <string name="backup__unreadable_records_msg">Niektoré údaje z vašej zálohy v iCloude nie je možné na tomto zariadení prečítať, preto bolo zálohovanie vypnuté. Nič sa nezmenilo. Ak práve meníte heslo k zálohe na inom zariadení, počkajte, kým sa to dokončí, a potom zálohovanie znova zapnite. Ak sa to opakuje, vymažte zálohu v iCloude a začnite odznova s údajmi z tohto zariadenia.</string>
+    <string name="backup__missing_key_clear_action">Vymazať zálohu</string>
+    <string name="backup__missing_key_clear_confirm_msg">Všetko vo vašej zálohe v iCloude sa vymaže a nahradí údajmi z tohto zariadenia. Túto akciu nie je možné vrátiť späť.</string>
+    <string name="backup__missing_key_clear_confirm_title">Vymazať zálohu v iCloude?</string>
+    <string name="backup__missing_key_clear_failed">Zálohu v iCloude sa nepodarilo vymazať. Skontrolujte pripojenie k internetu a skúste to znova. Nedošlo k žiadnym zmenám.</string>
+    <string name="backup__missing_key_clear_msg">Vymažte zálohu v iCloude a začnite odznova s údajmi z tohto zariadenia.</string>
+    <string name="backup__missing_key_clear_title">Nemám kľúče</string>
+    <string name="backup__missing_key_import_msg">Ak ste svoje šifrovacie kľúče exportovali do súboru, importujte ho, aby ste obnovili prístup.</string>
+    <string name="backup__missing_key_import_title">Importovať chýbajúce kľúče</string>
+    <string name="backup__missing_key_keychain_msg">Otvorte aplikáciu Nastavenia, klepnite na svoje meno, potom na iCloud a skontrolujte, či je zapnutá položka Heslá a kľúčenka. Chýbajúce kľúče sa potom môžu automaticky synchronizovať späť.</string>
+    <string name="backup__missing_key_keychain_title">Uistite sa, že je zapnutá funkcia iCloud Keychain</string>
+    <string name="backup__missing_key_password_action">Zadajte heslo</string>
+    <string name="backup__missing_key_password_msg">Vaša záloha v iCloude je chránená heslom. Zadajte ho, aby ste získali prístup k zálohe na tomto zariadení.</string>
+    <string name="backup__missing_key_password_title">Zadajte heslo k zálohe</string>
+    <string name="backup__missing_key_password_wrong">Toto heslo nezodpovedá vašej zálohe v iCloude. Skúste to znova.</string>
+    <string name="backup__missing_key_title_all">Chýbajú šifrovacie kľúče vašej zálohy v iCloude</string>
+    <string name="backup__missing_key_title_system">Chýba systémový kľúč vašej zálohy v iCloude</string>
+    <string name="backup__missing_key_title_user">Je potrebné heslo k vašej zálohe</string>
+    <string name="backup__keys_import_wrong_keys">Tieto kľúče nedokážu dešifrovať vašu zálohu v iCloude – bola zašifrovaná inými kľúčmi alebo heslom. Nič sa nezmenilo.</string>
+    <string name="backup__missing_key_create_action">Vytvoriť nový kľúč</string>
+    <string name="backup__missing_key_create_confirm_msg">Ak má iné zariadenie stále aktuálny systémový kľúč, kľúč sa nahradí aj tam a dané zariadenie znova požiada o heslo k zálohe. Kľúče, ktoré ste predtým exportovali do súboru, prestanú fungovať.</string>
+    <string name="backup__missing_key_create_confirm_title">Vytvoriť nový systémový kľúč?</string>
+    <string name="backup__missing_key_create_msg">Použite túto možnosť, iba ak žiadne z vašich ďalších zariadení nemá systémový kľúč. Tie vás znova požiadajú o heslo k zálohe.</string>
+    <string name="backup__missing_key_create_title">Vytvoriť nový systémový kľúč</string>
+    <string name="backup__missing_key_local_system_msg">Vaša záloha v iCloude je chránená vaším heslom. Bez systémového kľúča toto zariadenie nemôže exportovať šifrovacie kľúče ani sa spárovať s hodinkami Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">Na tomto zariadení chýba systémový kľúč zálohy v iCloude</string>
+    <string name="backup__encryption">Šifrovanie:</string>
+    <string name="backup__encryption_password">Vlastné heslo</string>
+    <string name="backup__encryption_system_key">Systémový kľúč</string>
+    <string name="backup__keys_import_unverified_title">Tieto kľúče nie je možné overiť</string>
+    <string name="backup__keys_import_unverified_warning">Vaša záloha v iCloude je chránená heslom, preto kľúče v súbore nie je možné s ňou overiť. Nahradia šifrovacie kľúče vo všetkých vašich zariadeniach. Ak to nie sú kľúče tejto zálohy, vaše ostatné zariadenia znova požiadajú o heslo k zálohe a spárované hodinky Apple Watch bude potrebné znova spárovať. Importujte iba súbor exportovaný z tejto zálohy.</string>
+    <string name="backup__icloud_sync_status">Stav iCloud synchronizácie</string>
+    <string name="backup__cloud_error_resolve_action">Vyriešiť</string>
+    <string name="commons__check">Skontrolovať</string>
+    <string name="autofill__add_address">Pridať webovú stránku</string>
+    <string name="autofill__address_duplicate">Na túto webovú stránku už vedie odkaz.</string>
+    <string name="autofill__address_invalid">Zadajte platnú adresu webovej stránky.</string>
+    <string name="autofill__address_placeholder">priklad.sk</string>
+    <string name="autofill__biometry_reason">Odomknúť pre vyplnenie kódu</string>
+    <string name="autofill__blocked_description">Vaša organizácia blokuje zadávanie kódov.</string>
+    <string name="autofill__empty_description">Pridať službu v 2FAS a vyplňte jej kódy tu.</string>
+    <string name="autofill__empty_title">Žiadne služby</string>
+    <string name="autofill__enable">Vyplniť kódy z 2FAS</string>
+    <string name="autofill__enable_footer">Umožňuje vám zadávať overovacie kódy priamo v prehliadači Safari a v aplikáciách. Túto funkciu môžete zapnúť alebo vypnúť v systémových nastaveniach.</string>
+    <string name="autofill__link_permanently">Vždy používať pre %s</string>
+    <string name="autofill__linked_addresses">Prepojené webové stránky</string>
+    <string name="autofill__linked_addresses_footer">Kódy pre túto službu sú uvedené na týchto webových stránkach.</string>
+    <string name="autofill__managed_by_organization">Spravované vašou organizáciou</string>
+    <string name="autofill__remove_address_title">Odstrániť túto webovú stránku?</string>
+    <string name="autofill__select_service">Vybrať službu</string>
+    <string name="autofill__skip_pin">Vyplniť prepojené služby bez PIN kódu</string>
+    <string name="autofill__skip_pin_footer">Kódy služieb prepojených s webovou stránkou sa vyplňujú pomocou návrhov z klávesnice bez toho, aby sa od vás vyžadoval PIN alebo biometrické údaje.</string>
+    <string name="autofill__status_off">Vyp</string>
+    <string name="autofill__status_on">Zap</string>
+    <string name="autofill__suggested">Odporúčané</string>
+    <string name="autofill__title">Kódy automatického vypĺňania</string>
+    <string name="autofill__unavailable_description">Spustite 2FAS, aby sa dokončila aktualizácia, a potom to skúste znova.</string>
+    <string name="autofill__unavailable_title">Je potrebné otvoriť 2FAS</string>
 </resources>

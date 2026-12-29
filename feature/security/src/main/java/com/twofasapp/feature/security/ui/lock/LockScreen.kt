@@ -1,19 +1,16 @@
 package com.twofasapp.feature.security.ui.lock
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.twofasapp.data.session.domain.LockMethod
 import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.feature.security.ui.pin.PinScreen
+import com.twofasapp.feature.security.ui.pin.formattedTimeLeft
 import com.twofasapp.feature.security.ui.pin.notifyInvalidPin
 import com.twofasapp.feature.security.ui.pin.rememberCurrentPinState
 import com.twofasapp.locale.R
@@ -22,14 +19,12 @@ import org.koin.compose.koinInject
 
 @Composable
 internal fun LockScreen(
-    lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current,
     viewModel: LockViewModel = koinViewModel(),
     biometricKeyProvider: BiometricKeyProvider = koinInject(),
     onSuccess: () -> Unit = {},
 ) {
-    val uiState = viewModel.uiState.collectAsState().value
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val currentPinState = rememberCurrentPinState()
-    val onResume by rememberUpdatedState { viewModel.refreshBlockTimeLeft() }
 
     uiState.events.firstOrNull()?.let {
         when (it) {
@@ -41,15 +36,8 @@ internal fun LockScreen(
         viewModel.consumeEvent(it)
     }
 
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                onResume()
-            }
-        }
-
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.refreshBlockTimeLeft()
     }
 
     PinScreen(
@@ -57,11 +45,10 @@ internal fun LockScreen(
         errorMessage = when {
             uiState.invalidPinStatus.shouldBlock -> stringResource(
                 id = R.string.security__too_many_attempts_try_again_after,
-                uiState.invalidPinStatus.timeLeftMin.toString(),
+                uiState.invalidPinStatus.formattedTimeLeft(),
             )
 
-            uiState.errorMessage != null -> stringResource(id = uiState.errorMessage)
-            else -> ""
+            else -> uiState.errorMessage?.let { stringResource(id = it) }.orEmpty()
         },
         digits = uiState.digits.value,
         showLogo = true,

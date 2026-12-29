@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: lt-LT, Lithuanian (Lithuania)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -26,7 +26,7 @@
     <!-- notifications__service_already_removed_from_backup -->
     <string name="notifications__service_already_removed_title">Paslauga jau pašalinta iš atsarginės kopijos</string>
     <!-- notifications__service_already_modified_in_backup -->
-    <string name="notifications__service_already_modified_title">Paslauga jau pakeista „Backup“</string>
+    <string name="notifications__service_already_modified_title">Paslauga jau pakeista atsarginėje kopijoje</string>
     <!-- backup__user_is_over_quota_on_icloud -->
     <string name="backup__user_over_quota_icloud">Naudotojas viršijo „iCloud“ kvotą</string>
     <!-- backup__icloud_is_not_available -->
@@ -55,7 +55,7 @@
     <string name="commons__retry">Bandyk dar kartą</string>
     <string name="commons__save">Išsaugoti</string>
     <string name="commons__scan_qr_code">Nuskaitykite QR kodą</string>
-    <string name="commons__service">Paslaugos</string>
+    <string name="commons__service">Paslauga</string>
     <string name="commons__set">Nustatyti</string>
     <string name="commons__skip">Praleisti</string>
     <string name="commons__tokens">Raktai</string>
@@ -109,7 +109,7 @@
     <string name="notifications__token_copied">Raktas nukopijuotas</string>
     <string name="notifications__next_token_copied">Kitas raktas nukopijuotas</string>
     <!-- notifications__would_you_like_to_add_this_code -->
-    <string name="notifications__add_code_question_title">Ar norėtumėte įterpti šį kodą: %s?</string>
+    <string name="notifications__add_code_question_title">Ar norėtumėte pridėti šį kodą: %s?</string>
     <!-- MARK: - Permissions -->
     <string name="permissions__open_settings">Atidaryti nustatymus</string>
     <string name="security__incorrect_PIN">Neteisingas PIN kodas</string>
@@ -146,7 +146,7 @@
     <string name="settings__display_selected_services">Rodyti pasirinktas paslaugas valdiklyje</string>
     <!-- settings__after_you_enable_widgets -->
     <string name="settings__widgets_title">Įgalinus valdiklį visi jūsų raktai bus matomi be PIN kodo.\n\nAr tikrai norite įgalinti valdiklį?</string>
-    <string name="settings__show_next_token">Rodyti sekantį raktą</string>
+    <string name="settings__show_next_token">Rodyti kitą raktą</string>
     <string name="settings__see_incoming_tokens">Pamatyti gaunamus raktus sąraše.</string>
     <string name="settings__trash">Šiukšliadėžė</string>
     <string name="settings__restore">Atstatyti</string>
@@ -154,7 +154,7 @@
     <string name="settings__share_app">Pasidalinkite šia programa</string>
     <!-- tokens__remove_from_list -->
     <string name="tokens__delete_token">Ar tikrai norite ištrinti raktą, skirtą:</string>
-    <string name="tokens__move_to_trash">Perkelti į šiukšlinę</string>
+    <string name="tokens__move_to_trash">Perkelti į šiukšliadėžę</string>
     <string name="tokens__additional_info">Papildoma informacija</string>
     <string name="tokens__choose_method">Pasirinkite metodą</string>
     <string name="tokens__duplicated_private_key">Pakartotinis slaptasis raktas</string>
@@ -168,7 +168,7 @@
     <string name="tokens__service_key">Slaptas raktas</string>
     <string name="tokens__qr_code_leads_to_app_store">Šis QR kodas nukreips jus į „App Store“</string>
     <!-- tokens__remove_it_forever -->
-    <string name="tokens__remove_forever">Ištrinti raktą\u0020</string>
+    <string name="tokens__remove_forever">Ištrinti raktą</string>
     <!-- tokens__search_by_service_name_or_login -->
     <string name="tokens__search_service_title">Paieška</string>
     <!-- tokens__search_sorry_service_not_found -->
@@ -192,7 +192,7 @@
     <string name="tokens__change_label">Pakeisti etiketę</string>
     <string name="tokens__service_information">Informacija apie paslaugas</string>
     <string name="tokens__personalization">Individualizavimas</string>
-    <string name="tokens__brand_icon">Prekės ženklo simbolis</string>
+    <string name="tokens__brand_icon">Prekės ženklo piktograma</string>
     <string name="tokens__label">Etiketė</string>
     <!-- tokens__remove_the_service -->
     <string name="tokens__remove_service_from_app">Pašalinti šią paslaugą iš „2FAS“ programėlės</string>
@@ -239,7 +239,7 @@
     <!-- tokens__advanced_alert_title -->
     <string name="tokens__advanced_alert">Įspėjimas</string>
     <!-- tokens__advanced_alert_description -->
-    <string name="tokens__advanced_alert_description_title">Nerekomenduojama keisti išplėstinius nustatymus. Tai darykite tik tuomet, kai to reikalauja jūsų dviejų veiksnių autentifikavimo (2FA) paslaugos teikėjas ir kai turite aiškias instrukcijas.</string>
+    <string name="tokens__advanced_alert_description_title">Nerekomenduojama keisti išplėstinių nustatymų. Tai darykite tik tuomet, kai to reikalauja jūsų dviejų veiksnių autentifikavimo (2FA) paslaugos teikėjas ir kai turite aiškias instrukcijas.</string>
     <string name="tokens__token_settings">Raktų nustatymai</string>
     <string name="tokens__otp_authentication">OTP autentifikavimas</string>
     <string name="tokens__algorithm">Algoritmas</string>
@@ -251,13 +251,13 @@
     <string name="tokens__second">%d s.</string>
     <string name="tokens__hotp">HOTP</string>
     <string name="tokens__totp">TOTP</string>
-    <string name="tokens__advanced_settings_footer_title">Nerekomenduojama keisti išplėstinius nustatymus. Tai darykite tik tuomet, kai to reikalauja jūsų dviejų veiksnių autentifikavimo (2FA) paslaugos teikėjas ir kai turite aiškias instrukcijas.</string>
+    <string name="tokens__advanced_settings_footer_title">Nerekomenduojama keisti išplėstinių nustatymų. Tai darykite tik tuomet, kai to reikalauja jūsų dviejų veiksnių autentifikavimo (2FA) paslaugos teikėjas ir kai turite aiškias instrukcijas.</string>
     <string name="tokens__gallery_advice_title">Geriausia praktika</string>
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Paslauga sėkmingai pridėta. Labai rekomenduojame, kad jūs\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">ištrinkite QR kodo ekrano kopiją iš savo galerijos.</string>
-    <string name="tokens__gallery_advice_content_last">\nJei kas nors pasisavins šįą QR kodo ekrano kopiją, jis galės gauti jūsų dviejų veiksnių autentifikavimo (2FA) kodus, skirtus šiai paslaugai.</string>
+    <string name="tokens__gallery_advice_content_middle_bold">ištrintumėte QR kodo ekrano kopiją iš savo galerijos.</string>
+    <string name="tokens__gallery_advice_content_last">\nJei kas nors pasisavins šią QR kodo ekrano kopiją, jis galės gauti jūsų dviejų veiksnių autentifikavimo (2FA) kodus, skirtus šiai paslaugai.</string>
     <string name="tokens__request_icon_page_title">Užsisakykite piktogramą</string>
     <string name="tokens__request_icon_social_title">Praneškite mums „Discord“</string>
     <string name="tokens__request_icon_social_link">Prisijunkite prie mūsų „Discord“ serverio</string>
@@ -279,11 +279,11 @@
     <string name="voiceover__show_service_key">Rodyti slaptą raktą</string>
     <string name="voiceover__copy_service_key">Kopijuoti slaptąjį raktą</string>
     <!-- voiceover__seconds_left -->
-    <string name="voiceover__seconds_left_counter_title">Lentelė, rodanti, kiek sekundžių liko iki žetonų keitimo</string>
+    <string name="voiceover__seconds_left_counter_title">Lentelė, rodanti, kiek sekundžių liko iki raktų keitimo</string>
     <string name="voiceover__delete_button">Mygtukas „Ištrinti“</string>
     <string name="voiceover__service_deleted">Paslauga pašalinta</string>
     <!-- voiceover__hidden_secret_key_use_show button -->
-    <string name="voiceover__reveal_hidden_secret_key_button_title">Šiame laukelyje yra slaptas raktas. Norėdami jį pamatyti paspauskite mygtuką „Rodyti“. Veiks tik tuo atveju jei užrakinimo ekranui nustatėte PIN</string>
+    <string name="voiceover__reveal_hidden_secret_key_button_title">Šiame laukelyje yra slaptas raktas. Norėdami jį pamatyti, paspauskite mygtuką „Rodyti“. Veiks tik tuo atveju, jei užrakinimo ekranui nustatėte PIN</string>
     <string name="voiceover__service_name">Paslaugos pavadinimas: %s</string>
     <string name="voiceover__additional_info">Papildoma informacija: %s</string>
     <string name="voiceover__token_tap_to_copy">Raktas %s. Bakstelėkite, kad nukopijuotumėte</string>
@@ -293,7 +293,7 @@
     <string name="voiceover__selected">Pasirinkta</string>
     <string name="voiceover__not_selected">Nepasirinkta</string>
     <string name="voiceover__badge_color">Ženklo spalva: %s</string>
-    <string name="voiceover__dismissing">Atleidžiama</string>
+    <string name="voiceover__dismissing">Atmetama</string>
     <string name="voiceover__secret_hint">Tik skaičiai nuo 2 iki 9 ir raidės. Bent 4 simboliai</string>
     <string name="voiceover__add_service">Pridėti paslaugą</string>
     <string name="voiceover__add_group">Pridėti grupę</string>
@@ -394,11 +394,11 @@
     <string name="settings__pin_code">PIN kodas</string>
     <string name="settings__app_security">Programos saugumas</string>
     <string name="settings__app_blocking">Užrakinimo nustatymai</string>
-    <string name="settings__face_id">Veido atpažinimas</string>
+    <string name="settings__face_id">Face ID</string>
     <string name="settings__touch_id">Touch ID</string>
     <!-- settings__how_many_attempts_header -->
     <string name="settings__too_many_attempts_header">Neteisingų bandymų skaičius:</string>
-    <string name="settings__how_many_attempts_footer">Pasireinkite maksimalų neteisingų bandymų įvesti kodą po kurio programa bus užrakinta nurodytam laikui.</string>
+    <string name="settings__how_many_attempts_footer">Pasirinkite maksimalų neteisingų bandymų įvesti kodą skaičių, po kurio programa bus užrakinta nurodytam laikui.</string>
     <string name="settings__block_for">Užrakinimo laikas</string>
     <string name="settings__3_minutes">3 minutės</string>
     <string name="settings__5_minutes">5 minutės</string>
@@ -419,7 +419,7 @@
     <string name="browser__browser_extension">Naršyklės plėtinys</string>
     <string name="browser__info_title">„2FAS Auth“ naršyklės plėtinys</string>
     <string name="browser__info_description_first">Įdiekite „2FAS Auth“ naršyklės plėtinį į savo stacionarųjį kompiuterį.</string>
-    <string name="browser__info_description_second">Susiekite ją su savo „2FAS“ programėle.</string>
+    <string name="browser__info_description_second">Susiekite jį su savo „2FAS“ programėle.</string>
     <string name="browser__more_info">Daugiau informacijos:</string>
     <string name="browser__more_info_link_title">2fas.com/be</string>
     <string name="browser__pair_with_web_browser">Susieti su interneto naršykle</string>
@@ -454,7 +454,7 @@
     <string name="browser__pairing_date">Susiejimo data</string>
     <string name="browser__forget_this_browser">Pamiršk šią interneto naršyklę</string>
     <!-- browser__service_is_paired_list_description -->
-    <string name="browser__paired_domains_list_title">Suporuotų domenų sąrašas.</string>
+    <string name="browser__paired_domains_list_title">Susietų domenų sąrašas.</string>
     <string name="browser__deleting_extension_pairing_title">Pašalinti domeną?</string>
     <string name="browser__deleting_extension_pairing_content">Kai kitą kartą naudodami naršyklės plėtinį prisijungsite prie %s, jūsų bus paprašyta vėl susieti šį domeną.</string>
     <string name="browser__push_notifications_title">„Push“ pranešimai</string>
@@ -462,7 +462,7 @@
     <string name="browser__request_expired">Prašymo galiojimo laikas pasibaigęs</string>
     <string name="browser__2fa_token_request_title">2FA rakto užklausa</string>
     <!-- ADD A SPACE AT THE END! -->
-    <string name="browser__2fa_token_request_content">Ar norite pasidalinti dviejų veiksnių autentifikavimo (2FA) raktu, skirtu</string>
+    <string name="browser__2fa_token_request_content">Ar norite pasidalinti dviejų veiksnių autentifikavimo (2FA) raktu, skirtu\u0020</string>
     <string name="notifications__no_notifications">Pranešimų nėra</string>
     <string name="CFBundleSpokenName">2 F A S</string>
     <string name="commons__2fas_toolbar">2FAS</string>
@@ -470,55 +470,55 @@
     <string name="backup__google_drive_disabled_title">Naudotojas išjungė „Google Drive“</string>
     <string name="backup__update_required_to_import_title_2">Norėdami importuoti šio failo turinį, jums reikės naujos programėlės versijos. Naujausią versiją rasite „Google Store“</string>
     <string name="tokens__qr_code_leads_to_google_store">Šis QR kodas nukreips jus į „Google Store“</string>
-    <string name="introduction__page_4_content_android">Jūsų raktai saugomi neprisijungus prie interneto įrenginio atmintyje, todėl nepamirškite padaryti savo paslaugų atsarginę kopiją! Naudokite „Google Drive Sync“ ir PIN kodą, kad apsisaugotumėte nuo neteisėtos prieigos ir įrenginio sugadinimo.</string>
+    <string name="introduction__page_4_content_android">Jūsų raktai saugomi neprisijungus prie interneto įrenginio atmintyje, todėl nepamirškite padaryti savo paslaugų atsarginės kopijos! Naudokite „Google Drive Sync“ ir PIN kodą, kad apsisaugotumėte nuo neteisėtos prieigos ir įrenginio sugadinimo.</string>
     <string name="new_version__new_version_message_android">„Google Store“ parduotuvėje pasirodė nauja „2FAS“ versija. Atnaujinkite dabar!</string>
     <string name="security_error_no_match">PIN nesutampa! Bandykite dar kartą.</string>
     <string name="settings_developer_options">Kūrėjo parinktys</string>
     <string name="settings__external_import">Importuoti raktus</string>
-    <string name="settings__browser_extension_result_toolbar_title">Poravimo rezultatas</string>
+    <string name="settings__browser_extension_result_toolbar_title">Susiejimo rezultatas</string>
     <string name="tokens__caution">ATSARGIAI</string>
     <string name="tokens__qr_point_and_scan_again">Nukreipkite kamerą į tinkamą QR kodą ir skenuokite dar kartą.</string>
     <string name="tokens__service_unsaved_changes">Ar norite nepaisyti visų padarytų pakeitimų?</string>
     <string name="tokens__service_unsaved_changes_title">Neišsaugoti pakeitimai</string>
     <string name="tokens__service_key_invalid_format">Slapto rakto formatas netinkamas</string>
     <string name="intent_error_no_gallery_app">Sistemos klaida! Nėra sistemos galerijos programos.</string>
-    <string name="gdrive_permission_title">„Google drive“ Leidimas</string>
-    <string name="gdrive_permission_msg">Norint išsaugoti atsarginės kopijos duomenis mums reikia „Google drive“ leidimo.</string>
+    <string name="gdrive_permission_title">„Google Drive“ leidimas</string>
+    <string name="gdrive_permission_msg">Norint išsaugoti atsarginės kopijos duomenis, mums reikia „Google Drive“ leidimo.</string>
     <string name="gdrive_internet_title">Reikalingas interneto ryšys.</string>
-    <string name="gdrive_internet_msg">Norėdami sinchronizuoti su „google“ turite įjungti interneto ryšį.</string>
-    <string name="gdrive_wipe_internet_msg">Norėdami atšaukti „google drive“ prieigą turite įjungti interneto ryšį.</string>
-    <string name="backup_explanation_msg">Automatiškai saugoti ir sinchronizuoti atsarginės kopijos failą paslėptame „Google drive“ aplanke. Šis aplankas pasiekiamas tik per 2FAS programą.</string>
+    <string name="gdrive_internet_msg">Norėdami sinchronizuoti su „Google“, turite įjungti interneto ryšį.</string>
+    <string name="gdrive_wipe_internet_msg">Norėdami atšaukti „Google Drive“ prieigą, turite įjungti interneto ryšį.</string>
+    <string name="backup_explanation_msg">Automatiškai saugoti ir sinchronizuoti atsarginės kopijos failą paslėptame „Google Drive“ aplanke. Šis aplankas pasiekiamas tik per 2FAS programą.</string>
     <string name="backup_error_unknown">Atsarginės kopijos sinchronizavimo metu įvyko klaida. Po kelių minučių pabandykite iš naujo paleisti programą ir bandykite dar kartą.</string>
     <string name="backup_error_encrypt_unknown">Atsarginės kopijos šifravimo metu įvyko klaida. Nustatykite savo slaptažodį dar kartą.</string>
     <string name="backup_error_decrypt_unknown">Atsarginės kopijos iššifravimo metu įvyko klaida. Nustatykite savo slaptažodį dar kartą.</string>
-    <string name="backup__google_drive_problem_title">Kilo problema su „iCloud“. Patikrinkite sistemos nustatymus</string>
-    <string name="backup_error_auth">Su jūsų „Google drive“ paskyros leidimu kilo bėdų. Pabandykite išjungti ir vėl įjungti sinchronizavimą.</string>
+    <string name="backup__google_drive_problem_title">Kilo problema su „Google Drive“. Patikrinkite sistemos nustatymus</string>
+    <string name="backup_error_auth">Su jūsų „Google Drive“ paskyros leidimu kilo bėdų. Pabandykite išjungti ir vėl įjungti sinchronizavimą.</string>
     <string name="backup_error_no_password">Jūsų atsarginė kopija apsaugota slaptažodžiu. Įjunkite ir įveskite slaptažodį.</string>
     <string name="backup_error_wrong_password">Jūsų atsarginė kopija apsaugota slaptažodžiu, bet nurodytas slaptažodis netinkamas. Įjunkite ir įveskite slaptažodį.</string>
-    <string name="customization_service_assignment">Tarnybos paskyrimas</string>
+    <string name="customization_service_assignment">Paslaugos priskyrimas</string>
     <string name="customization_personalization">Personalizavimas</string>
     <string name="customization_change_brand">Keiskite išvaizdą</string>
     <string name="customization_advanced">Papildoma</string>
     <string name="customization_request_icon">Prašyti piktogramos</string>
-    <string name="customization_edit_label">Keiskite pavadinimą</string>
+    <string name="customization_edit_label">Redaguoti etiketę</string>
     <string name="groups_delete_msg">Ar tikrai norite pašalinti šią grupę?</string>
     <string name="export_backup_title">Jūsų atsarginės kopijos failas paruoštas eksportavimui</string>
-    <string name="export_backup_msg">Eksportuokite šį failą ir jūsų 2FAS raktai bus saugiai išsaugoti. Vėliau galėsite į šį ar kitą įrenginį naudodami 2FAS programą.</string>
+    <string name="export_backup_msg">Eksportuokite šį failą ir jūsų 2FAS raktai bus saugiai išsaugoti. Vėliau galėsite jį importuoti į šį ar kitą įrenginį naudodami 2FAS programą.</string>
     <string name="export_backup_pass">Eksportuoti failą be slaptažodžio\n(nerekomenduojama)</string>
-    <string name="import_backup_msg2">Failas bus sichronizuotas su programų tarnybų sąrašu.</string>
+    <string name="import_backup_msg2">Failas bus sinchronizuotas su programos paslaugų sąrašu.</string>
     <string name="backup_notice_later">Gal vėliau</string>
     <string name="backup_notice_cta">Įjungti</string>
-    <string name="widgets_empty_msg">Nepridėta tarnybų</string>
-    <string name="backup__section_description_google">REKOMENDUOJAMA: google drive sinchronizacija saugo jūsų raktus nuo atvejų jog pamesite arba sugadinsite įrenginį. Palikite įjungtą.</string>
-    <string name="backup_turn_off_title">Išjungti google drive sinchronizaciją?</string>
-    <string name="backup_turn_off_msg1">2FA raktai liks šiame įrenginyje ir jūsų „Google drive“, bet nebus sinchronizuojami. Taipogi jūs būsite atjungti nuo jūsų google paskyros.</string>
-    <string name="backup_turn_off_msg2">Nepamirškite, jei prarasi arba sugadinsite šį įrenginį arba pašalinsite programą nebegalėsite atstatyti raktų. Galite prarasti prieigą prie savo paskyrų apsaugotų 2FA.</string>
-    <string name="backup_settings_password_set_subtitle">Apsaugokite google drive atsarginę kopiją su pasirinktu slaptažodžiu.</string>
+    <string name="widgets_empty_msg">Nepridėta paslaugų</string>
+    <string name="backup__section_description_google">REKOMENDUOJAMA: „Google Drive“ sinchronizavimas užtikrina jūsų raktų saugumą „Google Drive“ paslaugoje, jei prarastumėte ar sugadintumėte savo įrenginį. Palikite įjungtą.</string>
+    <string name="backup_turn_off_title">Išjungti „Google Drive“ sinchronizaciją?</string>
+    <string name="backup_turn_off_msg1">2FA raktai liks šiame įrenginyje ir jūsų „Google Drive“, bet nebus sinchronizuojami. Taip pat būsite atjungti nuo savo „Google“ paskyros.</string>
+    <string name="backup_turn_off_msg2">Nepamirškite, jei prarasite arba sugadinsite šį įrenginį arba pašalinsite programą, nebegalėsite atstatyti raktų. Galite prarasti prieigą prie savo paskyrų, apsaugotų 2FA.</string>
+    <string name="backup_settings_password_set_subtitle">Apsaugokite „Google Drive“ atsarginę kopiją pasirinktu slaptažodžiu.</string>
     <string name="backup_settings_password_remove_title">Pašalinti slaptažodį</string>
-    <string name="backup_settings_password_remove_subtitle">Pašalinti Google drice atsarginės kopijos slaptažodį.</string>
+    <string name="backup_settings_password_remove_subtitle">Pašalinti „Google Drive“ atsarginės kopijos slaptažodį.</string>
     <string name="backup_settings_account_title">Google paskyra</string>
     <string name="backup_settings_sync_title">Paskutinė sinchronizacija</string>
-    <string name="browser_extension_result_success_description">2FAS siųs jums PUSH pranešimus kai tik prisijungsite prie tarnybos naudodami šią naršyklę. Jums nereikės kiekvieną kartą rašyti raktų.</string>
+    <string name="browser_extension_result_success_description">2FAS siųs jums PUSH pranešimus, kai tik prisijungsite prie paslaugos naudodami šią naršyklę. Jums nereikės kiekvieną kartą rašyti raktų.</string>
     <string name="browser_extension_browser_dialog">Naršyklės pavadinimas</string>
     <string name="biometric_dialog_auth_title">Autentifikuoti</string>
     <string name="biometric_dialog_auth_subtitle">Naudoti biometrinius duomenis</string>
@@ -528,13 +528,13 @@
     <string name="externalimport_google_authenticator">Google Authenticator</string>
     <string name="externalimport_aegis">Aegis</string>
     <string name="externalimport_raivo">Raivo OTP</string>
-    <string name="android__app_name">2FAS autentifikacija</string>
+    <string name="android__app_name">2FAS Auth</string>
     <string name="commons__yes">Taip</string>
     <string name="commons__no">Ne</string>
     <string name="commons__search">Ieškoti</string>
-    <string name="errors__no_app">Šios nuorodos nepalaiko jokio programa</string>
+    <string name="errors__no_app">Šios nuorodos nepalaiko jokia programa</string>
     <string name="permissions__camera_permission">Kameros leidimas</string>
-    <string name="permissions__camera_permission_description">Norint skenuoti QR kodus reikia leidimo naudoti kamerą. Jei norite naudoti šią funkciją eikite į „Programos informacija“ „Leidimai“ ir leiskite naudoti kamerą.</string>
+    <string name="permissions__camera_permission_description">Norint skenuoti QR kodus, reikia leidimo naudoti kamerą. Jei norite naudoti šią funkciją, eikite į „Programos informacija“ ir „Leidimai“ ir leiskite naudoti kamerą.</string>
     <string name="security__disable_pin">Išjungti PIN</string>
     <string name="security__enter_your_new_pin">Prašome įvesti savo naują %s PIN</string>
     <string name="security__pin_error_incorrect">PIN neteisingas! Bandykite dar kartą</string>
@@ -548,55 +548,55 @@
     <string name="settings__theme_option_dark">Tamsi</string>
     <string name="settings__theme_option_light">Šviesi</string>
     <string name="tokens__copied_clipboard">Raktas nukopijuotas į iškarpinę!</string>
-    <string name="tokens__next_copied_clipboard">Sekantis raktas nukopijuotas į iškarpinę!</string>
-    <string name="tokens__do_you_really_want_to_remove_all_devices">Ar tikrai norite visam laikui pašalinti šią 2FA tarnybą?</string>
+    <string name="tokens__next_copied_clipboard">Kitas raktas nukopijuotas į iškarpinę!</string>
+    <string name="tokens__do_you_really_want_to_remove_all_devices">Ar tikrai norite visam laikui pašalinti šią 2FA paslaugą?</string>
     <string name="tokens__fab_addmanually">Pridėti rankiniu būdu</string>
     <string name="tokens__qr_does_not_work">Šis QR kodas neveikia!</string>
     <!-- Could not read QR code from the image! -->
     <string name="tokens__qr_read_image_failed">Iš šio paveikslėlio perskaityti QR kodo nepavyko!</string>
-    <string name="tokens__qr_read_image_try_again">Pabadykite pasirinkti kitą paveikslėlį.</string>
+    <string name="tokens__qr_read_image_try_again">Pabandykite pasirinkti kitą paveikslėlį.</string>
     <string name="tokens__remove_it_forever">Pašalinti</string>
     <!-- Service could not be added, Service Key is invalid. Try again. -->
-    <string name="tokens__service_add_error">Tarnybos pridėti nepavyko, nes slaptas raktas netinkamas. Bandykite dar kartą.</string>
+    <string name="tokens__service_add_error">Paslaugos pridėti nepavyko, nes slaptas raktas netinkamas. Bandykite dar kartą.</string>
     <!-- A service with this Service Key already exists. Do you want to override it? -->
-    <string name="tokens__service_already_exists">Tarnyba su šiuo slaptu raktu jau egzistuoja. Ar norite perrašyti?</string>
+    <string name="tokens__service_already_exists">Paslauga su šiuo slaptu raktu jau egzistuoja. Ar norite perrašyti?</string>
     <string name="tokens__service_key_invalid_characters">Rakte yra netinkamų simbolių</string>
     <string name="tokens__show_service_key">Rodyti slaptą raktą</string>
     <!-- Your Service Key is protected. Please add PIN or Fingerprint lock in order to see it. -->
-    <string name="tokens__show_service_key_setup_lock">Jūsų slaptas raktas apsaugotas. Norėdami jį pamatyti pridėkite PIN arba biometrinį prisijungimą.</string>
-    <string name="tokens__tokens_list_is_empty">Tarnybų sąrašas tuščias</string>
-    <string name="tokens__use_plus_button_to_add_tokens">Norėdami pridėti naują tarnybą naudokite mygtuką „+“</string>
-    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Jūs negalėsite prisijungti prie savo %1$s paskyros be šio rakto kol bus įjungta 2 faktorių autentifikacija %2$s.\n\nNegalėsite atstatyti šio rakto iš 2FAS šiukšliadėžės.</string>
-    <string name="import_ga_success">Tarnybos sėkmingai importuotos!</string>
+    <string name="tokens__show_service_key_setup_lock">Jūsų slaptas raktas apsaugotas. Norėdami jį pamatyti, pridėkite PIN arba biometrinį prisijungimą.</string>
+    <string name="tokens__tokens_list_is_empty">Paslaugų sąrašas tuščias</string>
+    <string name="tokens__use_plus_button_to_add_tokens">Norėdami pridėti naują paslaugą, naudokite mygtuką „+“</string>
+    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Jūs negalėsite prisijungti prie savo %1$s paskyros be šio rakto, kol bus įjungta 2 faktorių autentifikacija %2$s.\n\nNegalėsite atstatyti šio rakto iš 2FAS šiukšliadėžės.</string>
+    <string name="import_ga_success">Paslaugos sėkmingai importuotos!</string>
     <!-- You need active Internet connection in order to sync your backup. Please turn on your network connection and try again. -->
-    <string name="backup_error_network">Norint sinchronizuoti atsarginę kopiją jums reikalingas interneto ryšys. Įjunkite interneto ryšį ir bandykite dar kartą.</string>
+    <string name="backup_error_network">Norint sinchronizuoti atsarginę kopiją, jums reikalingas interneto ryšys. Įjunkite interneto ryšį ir bandykite dar kartą.</string>
     <string name="update_app_title">Atnaujinti programą</string>
     <!-- Please update to the newest 2FAS version, to get all features and maintain high security level. -->
     <string name="update_app_msg">Norint užtikrinti saugumą ir visas galimybes, prašome atnaujinti į naujausią 2FAS versiją.</string>
     <string name="delete_service_title">Jūs šalinate</string>
     <!-- from your 2FAS service list.\n\nRemember, as long as you have second factor authentication turned on, you will not log in to %s account without this token. -->
-    <string name="delete_service_msg">iš jūsų 2FAS tarnybų sąrašo.\n\nPrisiminkite, kol turėsite įjungtą antro faktoriaus autentifikaciją, jūs jungsitės prie paskyros %s be šio rakto.</string>
+    <string name="delete_service_msg">iš jūsų 2FAS paslaugų sąrašo.\n\nPrisiminkite, kol turėsite įjungtą antro faktoriaus autentifikaciją, negalėsite prisijungti prie paskyros %s be šio rakto.</string>
     <string name="delete_service_cta">Pašalinti</string>
     <string name="export_backup_cta">Eksportuoti</string>
     <string name="export_backup_share_cta">Dalintis</string>
-    <string name="import_backup_title">Importuoti atsarginės kopijos failą iš</string>
+    <string name="import_backup_title">Importuoti atsarginę kopiją iš failo</string>
     <string name="import_backup_msg1">Jūs ruošiatės importuoti atsarginės kopijos failą su</string>
     <string name="import_backup_cta">Importuoti</string>
-    <string name="widgets_warning_msg">Raktai matomi valdiklyje nėra apsaugoti jūsų PIN kodu.</string>
+    <string name="widgets_warning_msg">Raktai, matomi valdiklyje, nėra apsaugoti jūsų PIN kodu.\n\nAr tikrai norite rodyti savo raktus valdiklyje?</string>
     <string name="widgets_warning_title">ĮSPĖJIMAS!</string>
     <string name="widgets_warning_cta">Taip, aš tikras</string>
     <string name="backup_notice_title">2FAS atsarginė kopija</string>
-    <string name="backup_notice_msg">Įjunkite 2FAS atsarginę kopiją. Jei prarasite arba sugadinsite įrenginį galėsite atstatyti visus savo raktus.</string>
-    <string name="brand_empty_msg">Dėja, nerasta</string>
+    <string name="backup_notice_msg">Įjunkite 2FAS atsarginę kopiją. Jei iš naujo nustatysite arba prarasite telefoną, galėsite atstatyti visus savo raktus.</string>
+    <string name="brand_empty_msg">Deja, prekės ženklas nerastas</string>
     <!-- Select which services will be visible on widget: -->
-    <string name="widgets_select_msg">Pasirinkite kurios tarnybos bus matomos valdiklyje:</string>
+    <string name="widgets_select_msg">Pasirinkite, kurios paslaugos bus matomos valdiklyje:</string>
     <string name="backup_turn_off_cta">Išjungti sinchronizavimą</string>
     <string name="backup_turn_off_cancel">Atsisakyti</string>
     <string name="backup_settings_password_set_title">Nustatyti slaptažodį</string>
-    <string name="backup_settings_delete_title">Pašalinti atsarginę kopiją iš „Google drive“</string>
+    <string name="backup_settings_delete_title">Pašalinti atsarginę kopiją iš „Google Drive“</string>
     <!-- If you delete this file from your Google Drive, synchronization on all synchronized devices will be disabled and tokens will remain only on this and other devices via local storage. -->
     <string name="backup_settings_delete_subtitle">Jei pašalinsite šį failą iš „Google Drive“, visuose įrenginiuose bus išjungta sinchronizacija, raktai bus prieinami tik šiame įrenginyje ir kituose įrenginiuose per vietinę saugyklą.</string>
-    <string name="browser__result_error_browser_paired">Jūsų 2FAS programa jau suporuota su šia naršykle.</string>
+    <string name="browser__result_error_browser_paired">Jūsų 2FAS programa jau susieta su šia naršykle.</string>
     <!-- Scan QR code again -->
     <string name="browser__result_error_cta">Skenuoti QR kodą dar kartą</string>
     <string name="browser__scan_error_dialog_title">Klaida</string>
@@ -607,8 +607,8 @@
     <string name="biometric_dialog_setup_title">Įgalinti autentifikaciją</string>
     <string name="biometric_dialog_setup_cancel">Atsisakyti</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
-    <string name="settings__option_fingerprint_description">Norėdami įjungti biometrinį užraktą turite nustatyti PIN kodą.</string>
-    <string name="settings__block_for_footer">Pasirinkite kuriam laikui programa bus užrakinta.</string>
+    <string name="settings__option_fingerprint_description">Norėdami įjungti biometrinį užraktą, turite nustatyti PIN kodą.</string>
+    <string name="settings__block_for_footer">Pasirinkite, kuriam laikui programa bus užrakinta.</string>
     <string name="error__out_of_disk_space">Atrodo, kad arba baigėsi vieta diske, arba toks įvykis praeityje sugadino duomenų bazę</string>
     <string name="error__cloud_backup_newer_version">Atsarginė kopija debesyje buvo perkelta į naują versiją. Atnaujinkite programėlę</string>
     <string name="error__cloud_backup_encrypted_not_supported">Atsarginė kopija debesyje yra šifruota. Atnaujinkite programėlę, kad galėtumėte naudotis šia funkcija</string>
@@ -618,7 +618,7 @@
     <string name="extension__dismiss">Atmesti</string>
     <string name="extension__request_sent">Užklausa išsiųsta</string>
     <string name="extension__send_question_title">Siųsti raktą?</string>
-    <string name="extension__send_question_content">%1$s paprašė 2FAS rakto skirto %2$s</string>
+    <string name="extension__send_question_content">%1$s paprašė 2FAS rakto, skirto %2$s</string>
     <string name="extension__error_while_sending">Klaida siunčiant raktą</string>
     <string name="extension__not_paired_title">Ši svetainė nėra susieta</string>
     <string name="extension__not_paired_content">Atidarykite programėlę ir pasirinkite paslaugą šiam domenui</string>
@@ -629,14 +629,14 @@
     <string name="extension__error_no_services">Kad naršyklės plėtinys veiktų, prašome pridėti paslaugas į „2FAS“ programėlę</string>
     <string name="extension__approve">Leisti</string>
     <string name="extension__deny">Drausti</string>
-    <string name="settings__turn_pin_code_to_enable_faceid">Įjunkite PIN kodą arba „Veido atpažinimą“ ir apsaugokite savo įrenginį nuo neteisėto priėjimo prie jūsų raktų.</string>
-    <string name="settings__turn_pin_code_to_enable_touchid">Įjunkite PIN kodą arba „Touch id“ ir apsaugokite savo įrenginį nuo neteisėto priėjimo prie jūsų raktų.</string>
+    <string name="settings__turn_pin_code_to_enable_faceid">Įjunkite PIN kodą ir „Face ID“ ir apsaugokite savo įrenginį nuo neteisėto priėjimo prie jūsų raktų.</string>
+    <string name="settings__turn_pin_code_to_enable_touchid">Įjunkite PIN kodą ir „Touch ID“ ir apsaugokite savo įrenginį nuo neteisėto priėjimo prie jūsų raktų.</string>
     <string name="settings__send_logs_error_not_exists">Pateiktas kodas yra neteisingas. Prašome jį dar kartą patikrinti.</string>
     <string name="settings__send_logs_error_expired">Pateikto kodo galiojimo laikas baigėsi. Norėdami gauti naują kodą, kreipkitės į pagalbos komandą</string>
     <string name="settings__send_logs_error_no_internet">Nėra interneto ryšio. Patikrinkite ryšį ir pabandykite dar kartą</string>
     <string name="settings__send_logs_error_server">Atrodo, kad mūsų serveryje kilo problema. Jei problema neišsispręs, prašome susisiekti su mūsų pagalbos komanda</string>
     <string name="settings__send_logs_error_title">Operacija nepavyko</string>
-    <string name="settings__send_logs_sent_title">Žurnalai išsiųsti\u0020</string>
+    <string name="settings__send_logs_sent_title">Žurnalai išsiųsti</string>
     <string name="settings__send_logs_sent_description">Ačiū, kad susisiekėte. Juos išnagrinėsime kuo greičiau.</string>
     <string name="commons__send">Siųsti</string>
     <string name="settings__send_logs_title">Siunčiami žurnalai</string>
@@ -652,36 +652,36 @@
         <item quantity="other">prieš kelias akimirkas</item>
     </plurals>
     <plurals name="past_duration_minutes">
-        <item quantity="one">%d minutė prieš</item>
-        <item quantity="few">%d minutės prieš</item>
-        <item quantity="other">%d minučių prieš</item>
+        <item quantity="one">prieš %d minutę</item>
+        <item quantity="few">prieš %d minutes</item>
+        <item quantity="other">prieš %d minučių</item>
     </plurals>
     <plurals name="past_duration_hours">
-        <item quantity="one">%d valandą prieš</item>
-        <item quantity="few">%d valandas prieš</item>
-        <item quantity="other">%d valandų prieš</item>
+        <item quantity="one">prieš %d valandą</item>
+        <item quantity="few">prieš %d valandas</item>
+        <item quantity="other">prieš %d valandų</item>
     </plurals>
     <plurals name="past_duration_days">
-        <item quantity="one">%d dieną prieš</item>
-        <item quantity="few">%d dienas prieš</item>
-        <item quantity="other">%d dienų prieš</item>
+        <item quantity="one">prieš %d dieną</item>
+        <item quantity="few">prieš %d dienas</item>
+        <item quantity="other">prieš %d dienų</item>
     </plurals>
     <plurals name="past_duration_weeks">
-        <item quantity="one">%d savaitę prieš</item>
-        <item quantity="few">%d savaites atgal</item>
-        <item quantity="other">%d savaičių atgal</item>
+        <item quantity="one">prieš %d savaitę</item>
+        <item quantity="few">prieš %d savaites</item>
+        <item quantity="other">prieš %d savaičių</item>
     </plurals>
     <plurals name="past_duration_months">
-        <item quantity="one">%d mėnesio senumo</item>
-        <item quantity="few">%d mėnesius prieš</item>
-        <item quantity="other">%d mėnesių prieš</item>
+        <item quantity="one">prieš %d mėnesį</item>
+        <item quantity="few">prieš %d mėnesius</item>
+        <item quantity="other">prieš %d mėnesių</item>
     </plurals>
     <string name="commons__unknown_error">Įvyko nežinoma klaida! Bandykite dar kartą!</string>
     <string name="backup__export_result_success">Failas sėkmingai išsaugotas!</string>
     <string name="backup__share_result_failure">Nepavyko pasidalinti failu!</string>
     <string name="backup__enter_password_dialog_title">Įveskite slaptažodį</string>
-    <string name="backup__remove_password_msg">Įveskite atsarginį slaptažodį, kad galėtumėte tęsti pašalinimą.</string>
-    <string name="backup__revoke_google_access_msg">Įveskite atsarginį slaptažodį, kad galėtumėte atšaukti prieigą prie „Google“.</string>
+    <string name="backup__remove_password_msg">Įveskite atsarginės kopijos slaptažodį, kad galėtumėte tęsti pašalinimą.</string>
+    <string name="backup__revoke_google_access_msg">Įveskite atsarginės kopijos slaptažodį, kad galėtumėte atšaukti prieigą prie „Google“.</string>
     <string name="backup__synchronization_settings">Sinchronizavimo nustatymai</string>
     <string name="backup__local_file_title">Vietinis failas</string>
     <string name="backup__drive_title">„Google Drive“ sinchronizavimas</string>
@@ -690,8 +690,8 @@
     <string name="backup__sync_status_waiting">Laukiama sinchronizacijos…</string>
     <string name="backup__sync_status_progress">Sinchronizuojama…</string>
     <string name="import_backup_msg1_encrypted">Jūs ketinate importuoti užšifruotą atsarginės kopijos failą.</string>
-    <string name="externalimport__choose_json_cta">Pasirinkite JSON failą</string>
-    <string name="externalimport__aegis_msg">Eksportuokite savo paskyras iš „Aegis“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite pašalinti failą po sėkmingo importavimo.</string>
+    <string name="externalimport__choose_json_cta">Pasirinkti JSON failą</string>
+    <string name="externalimport__aegis_msg">Eksportuokite savo paskyras iš „Aegis“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite pašalinti failo po sėkmingo importavimo.</string>
     <string name="externalimport__raivo_msg">Naudokite Raivo nustatymuose esančią parinktį „Eksportuoti OTP į ZIP archyvą“, išsaugokite ZIP failą, išpakuokite jį ir importuokite JSON failą naudodami mygtuką „Pasirinkti JSON failą“.</string>
     <string name="externalimport__no_tokens_msg">Tačiau nėra jokių paslaugų, kurias būtų galima importuoti.</string>
     <string name="commons__try_again">Pabandykite dar kartą</string>
@@ -702,9 +702,9 @@
     <string name="externalimport__ga_success_msg">Šis QR kodas leidžia importuoti raktus iš „Google Authenticator“.</string>
     <string name="externalimport__aegis_success_msg">Šis JSON failas leidžia importuoti raktus iš „Aegis“.</string>
     <string name="externalimport__raivo_success_msg">Šis JSON failas leidžia importuoti raktus iš „Raivo“.</string>
-    <string name="externalimport__read_error">Nepavyko nuskaityti jokių raktus. Pabandykite pasirinkti kitą failą.</string>
-    <string name="settings__gd_sync_info">„Google drive“ sinchronizacijos priminimas</string>
-    <string name="settings__gd_sync_disable_confirm">Ar esate tikri? be „Google drive“ sinchronizavimo negalėsite atstatyti raktų pametus arba sugadinus telefoną!</string>
+    <string name="externalimport__read_error">Nepavyko nuskaityti jokių raktų. Pabandykite pasirinkti kitą failą.</string>
+    <string name="settings__gd_sync_info">„Google Drive“ sinchronizacijos priminimas</string>
+    <string name="settings__gd_sync_disable_confirm">Ar esate tikri? Be „Google Drive“ sinchronizavimo negalėsite atstatyti raktų, jei prarasite telefoną arba nustatysite jį iš naujo!</string>
     <string name="extension__code_sent_msg">Kodas išsiųstas sėkmingai</string>
     <string name="extension__code_sent_error_msg">Siunčiant kodą įvyko klaida</string>
     <string name="tokens__add_service_title">Pridėti naują paslaugą</string>
@@ -717,16 +717,16 @@
     <string name="backup__import_error_file_size">Failas, kurį bandote importuoti, yra per didelis. Dydžio riba 10 MB.</string>
     <string name="backup__import_error_file_invalid">Failas, kurį bandote importuoti, yra netinkamas arba sugadintas. Prašome pasirinkti kitą failą.</string>
     <string name="appearance__toggle_active_search">Aktyvi paieška</string>
-    <string name="appearance__active_search_description">Aktyvi paieška paleidžiant sistemą.</string>
-    <string name="widgets__expires_in">Galioja iki:</string>
+    <string name="appearance__active_search_description">Aktyvi paieška paleidžiant programą.</string>
+    <string name="widgets__expires_in">Galiojimas baigiasi po:</string>
     <string name="widgets__settings">Valdiklio nustatymai</string>
     <string name="errors__input_integer_number">Įvestis turi būti sveikasis skaičius</string>
     <string name="errors__input_number">Įvestis turi būti skaičius</string>
     <string name="errors__input_empty">Įvestis negali būti tuščia</string>
     <string name="errors__input_too_long">Įvestis per ilga. Limitas: %d</string>
     <string name="commons__best_match">Geriausias atitikimas</string>
-    <string name="settings__enable_crashlytics">Siųsti anonimiškas pranešimus apie gedimus</string>
-    <string name="settings__enable_crashlytics_description">Siųskite anonimiškas pranešimus apie programos gedimus, kad padėtumėte „2FAS“ nustatyti ir išspręsti programos problemas (reikės iš naujo paleisti programą).</string>
+    <string name="settings__enable_crashlytics">Siųsti anoniminius pranešimus apie gedimus</string>
+    <string name="settings__enable_crashlytics_description">Siųskite anoniminius pranešimus apie programos gedimus, kad padėtumėte „2FAS“ nustatyti ir išspręsti programos problemas (reikės iš naujo paleisti programą).</string>
     <string name="tokens__manage_list">Tvarkyti sąrašą</string>
     <string name="settings__appearance">Išvaizda</string>
     <string name="settings__show_next_token_desc">Rodyti kitą raktą, kai dabartinio galiojimo laikas artėja prie pabaigos.</string>
@@ -736,7 +736,7 @@
     <string name="settings__list_style_option_default">Numatytasis</string>
     <string name="settings__list_style_option_compact">Kompaktiškas</string>
     <string name="externalimport_lastpass">LastPass</string>
-    <string name="externalimport__lastpass_msg">Eksportuokite savo paskyras iš „LastPass“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite ištrinti failą po sėkmingo importavimo.</string>
+    <string name="externalimport__lastpass_msg">Eksportuokite savo paskyras iš „LastPass“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite ištrinti failo po sėkmingo importavimo.</string>
     <string name="settings__about_crash_optout_title">Užstrigimų ataskaitos</string>
     <string name="externalimport__lastpass_title">2FA raktų importavimas iš „LastPass“ programėlės</string>
     <string name="externalimport__lastpass_success_msg">Šis JSON failas leidžia importuoti raktus iš „LastPass“.</string>
@@ -752,7 +752,7 @@
     <string name="tokens__add_enter_manual">Įveskite slaptąjį raktą rankiniu būdu</string>
     <string name="tokens__add_from_gallery">Įkelkite ekrano kopiją su QR kodu</string>
     <string name="tokens__add_success_title">Beveik baigta!</string>
-    <string name="tokens__add_success_description">Norėdami užbaigti paslaugos susiejimą, turite iš naujo įvesti šį raktą.</string>
+    <string name="tokens__add_success_description">Norėdami užbaigti paslaugos susiejimą, įveskite šį raktą paslaugos svetainėje.</string>
     <string name="tokens__add_manual_title">Susiekite šią paslaugą su 2FAS</string>
     <string name="tokens__add_manual_description">Įveskite paslaugos pavadinimą ir slaptąjį raktą</string>
     <string name="tokens__add_manual_service_name">Paslaugos pavadinimas</string>
@@ -779,13 +779,13 @@
     <string name="settings__hide_tokens_title">Slėpti raktus</string>
     <string name="settings__hide_tokens_description">Paspaudus bus parodyti visi raktai</string>
     <string name="browser__pair_manually_cta">Susieti rankiniu būdu</string>
-    <string name="browser__pair_manually_hint">Poravimo kodas</string>
+    <string name="browser__pair_manually_hint">Susiejimo kodas</string>
     <string name="externalimport__info_authenticatorpro_title">Importuoti raktus iš „Authenticator Pro“</string>
     <string name="externalimport__authenticatorpro_success_msg">Šis tekstinis failas leidžia importuoti raktus iš „Authenticator Pro“.</string>
     <string name="externalimport__authenticatorpro_title">2FA raktų importavimas iš programėlės „Authenticator Pro“</string>
-    <string name="externalimport__authenticatorpro_msg">Eksportuokite savo paskyras iš „Authenticator Pro“ į nešifruotą tekstinį failą ir įkelkite jį naudodami mygtuką „Pasirinkti tekstinį failą“. Nepamirškite pašalinti failą po sėkmingo importavimo.</string>
+    <string name="externalimport__authenticatorpro_msg">Eksportuokite savo paskyras iš „Authenticator Pro“ į nešifruotą tekstinį failą ir įkelkite jį naudodami mygtuką „Pasirinkti tekstinį failą“. Nepamirškite pašalinti failo po sėkmingo importavimo.</string>
     <string name="externalimport__authenticatorpro">„Stratum“ („Authenticator Pro“)</string>
-    <string name="externalimport__choose_txt_cta">Pasirinkite tekstinį failą</string>
+    <string name="externalimport__choose_txt_cta">Pasirinkti tekstinį failą</string>
     <string name="fingerprint__biometric_invalidated">Biometrinis prisijungimas išjungtas dėl sistemos pirštų atspaudų nustatymų pakeitimų</string>
     <string name="tokens__last_pass_import">2FA raktų importavimas iš „LastPass“ programėlės</string>
     <string name="tokens__last_pass_import_subtitle">Naudodami šį QR kodą galite importuoti „LastPass“ raktus</string>
@@ -793,16 +793,16 @@
     <string name="guides__select_title">Peržiūrėti paslaugas</string>
     <string name="guides__select_description">Pasirinkite paslaugą, kurią norite susieti su „2FAS“ programa</string>
     <string name="guides__select_provide_guide">Ar norite pateikti dviejų veiksnių autentifikavimo (2FA) vadovus, skirtus jūsų paslaugai?</string>
-    <string name="guides__select_provide_guide_cta">Pritaikyti dabar</string>
+    <string name="guides__select_provide_guide_cta">Pateikti paraišką dabar</string>
     <string name="color__pink">Rožinis</string>
     <string name="color__brown">Rudas</string>
     <string name="tokens__other_methods_header">Ar yra kitų metodų?</string>
     <string name="tokens__camera_is_unavailable_app_permission">Kamera neveikia. Patikrinkite programų prieigos teises sistemos nustatymuose</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
-    <string name="tokens__camera_is_unavailable_app_permission_underline">Sistemos nustatymai</string>
+    <string name="tokens__camera_is_unavailable_app_permission_underline">sistemos nustatymuose</string>
     <string name="commons__text_short_title">Pateiktas tekstas yra per trumpas (min. %d simbolių)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
-    <string name="tokens__add_manual_advanced_description_highlight">nerekomenduojama</string>
+    <string name="tokens__add_manual_advanced_description_highlight">Nerekomenduojama</string>
     <string name="guides__guide_init_title">„2FAS“ vadovas</string>
     <string name="guides__guide_title">2FAS skirta %s</string>
     <string name="guides__guide_universal_title">Universalus dviejų veiksnių autentifikavimo vadovas</string>
@@ -811,7 +811,7 @@
     <string name="externalimport__andotp_title">2FA raktų importavimas iš „andOTP“ programėlės</string>
     <string name="externalimport__andotp_success_msg">Šis JSON failas leidžia importuoti raktus iš „andOTP“.</string>
     <string name="externalimport__info_andotp_title">Importuoti raktus iš „andOTP“</string>
-    <string name="externalimport__andotp_msg">Eksportuokite savo paskyras iš „andOTP“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite pašalinti failą po sėkmingo importavimo.</string>
+    <string name="externalimport__andotp_msg">Eksportuokite savo paskyras iš „andOTP“ į nešifruotą JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Nepamirškite pašalinti failo po sėkmingo importavimo.</string>
     <string name="introduction__backup_description">Kitu žingsniu jūsų bus paprašyta pasirinkti „Google Drive“ paskyrą, kurioje 2FA raktai bus saugiai saugomi.</string>
     <string name="introduction__backup_take_risk_cta">Aš surizikuosiu, be atsarginės kopijos</string>
     <string name="introduction__backup_success">„Google Drive“ sinchronizavimas sėkmingai įjungtas!</string>
@@ -863,7 +863,7 @@
     <string name="widget__reveal_tokens_short_message">Neslėpti 60 sekundžių</string>
     <string name="settings__show_error_details">Rodyti klaidos informaciją</string>
     <string name="tokens__show_qr_code">Paslaugos QR kodas</string>
-    <string name="tokens__show_service_qr_setup_lock">Jūsų paslauga yra apsaugota. Norėdami pamatyti QR kodą, nustatykite PIN kodą arba piršto antspaudo užraktą.</string>
+    <string name="tokens__show_service_qr_setup_lock">Jūsų paslauga yra apsaugota. Norėdami pamatyti QR kodą, nustatykite PIN kodą arba piršto atspaudo užraktą.</string>
     <string name="tokens__copy_uri">Kopijuoti URI</string>
     <string name="backup__cloud_encrypted_user">„iCloud“ yra užšifruota naudojant pasirinktą slaptažodį. Įveskite slaptažodį ir įjunkite sinchronizavimą.</string>
     <string name="backup__cloud_encrypted_system">„iCloud“ yra šifruojamas naudojant sistemos raktą. Įsitikinkite, kad įjungėte „iCloud“ raktų grandinę.</string>
@@ -879,7 +879,7 @@
     <string name="backup__cloud_error_title">Klaida kuriant atsarginę kopiją debesyje</string>
     <string name="backup__cloud_error_missing_system_key_content">Negalima iššifruoti „iCloud“ atsarginės kopijos, nes nerastas sistemos raktas. Įsitikinkite, kad „iCloud“ raktų grandinės sinchronizavimas yra įjungtas ir veikia tinkamai. Jei turite sistemos rakto, kuris buvo naudojamas kuriant atsarginę kopiją, kopiją, galite ją importuoti rankiniu būdu skyriuje „Išplėstiniai nustatymai“. Taip pat galite ištrinti atsarginę kopiją ir pradėti iš naujo.</string>
     <string name="backup__cloud_error_mismatch_key_content">Negalima iššifruoti atsarginės kopijos debesyje, nes ji užšifruota naudojant sistemos raktą, o jūs naudojate pasirinktą slaptažodį. Ar norite pakeisti?</string>
-    <string name="backup__cloud_error_new_version_content">Negalima sinchronizuoti su „Cloud backup“, nes programa buvo perkelta į naujesnę versiją. Atnaujinkite programą, kad galėtumėte toliau naudotis „Cloud backup“.</string>
+    <string name="backup__cloud_error_new_version_content">Negalima sinchronizuoti su atsargine kopija debesyje, nes ji buvo perkelta į naujesnę programos versiją. Atnaujinkite programą, kad galėtumėte toliau naudotis atsargine kopija debesyje.</string>
     <string name="backup__enter_cloud_backup_password_title">Įveskite debesų atsarginės kopijos slaptažodį</string>
     <string name="backup__enter_password_description">„iCloud“ atsarginė kopija yra užšifruota jūsų slaptažodžiu. Įveskite jį, kad įjungtumėte sinchronizavimą.</string>
     <string name="backup__enter_password_failure">Nepavyko! %s</string>
@@ -898,15 +898,15 @@
     <string name="backup__manage_paired_watches_title">Tvarkykite susietus „Apple Watch“</string>
     <string name="backup__manage_paired_watches_footer">Pridėkite, pašalinkite arba pervadinkite sinchronizuotus „Apple Watch“ laikrodžius.</string>
     <string name="backup__manage_paired_watches_rename_title">Pervadinti laikrodį</string>
-    <string name="backup__manage_paired_watches_rename_description">Įveskite naujo įrenginio pavadinimą</string>
+    <string name="backup__manage_paired_watches_rename_description">Įveskite naują įrenginio pavadinimą</string>
     <string name="backup__manage_paired_watches_rename_action">Pervadinti</string>
     <string name="backup__manage_paired_watches_title_short">„Apple Watch“ laikrodžiai</string>
     <string name="backup__manage_paired_watches_empty_list">Sąrašas tuščias. Pridėkite laikrodį naudodami mygtuką „+“</string>
     <string name="backup__manage_paired_watches_syncing">Atliekamas debesų atsarginės kopijos sinchronizavimas...</string>
     <string name="backup__watch_pair_title">Susiekite savo „Apple Watch“</string>
-    <string name="backup__watch_pair_description">Savo „iPhone“ ar „iPad“ įrenginyje atidarykite „2FAS Auth“ programą, pereikite į „2FAS Backup“ nustatymus ir pasirinkite „Manage Paired Apple Watches“ (Valdyti susietus „Apple Watch“ laikrodžius). Ši parinktis bus matoma, jei atsarginė kopija yra sinchronizuota. Ten nuskaitykite QR kodą.</string>
+    <string name="backup__watch_pair_description">Savo „iPhone“ ar „iPad“ įrenginyje atidarykite „2FAS Auth“ programą, pereikite į „2FAS Backup“ nustatymus ir pasirinkite „Tvarkyti susietus „Apple Watch“ laikrodžius“. Ši parinktis bus matoma, jei atsarginė kopija yra sinchronizuota. Ten nuskaitykite QR kodą.</string>
     <string name="backup__watch_pair_qr_error">Klaida kuriant QR kodą</string>
-    <string name="backup__cloud_switch_system_key">Perjungti į sistemos klavišą</string>
+    <string name="backup__cloud_switch_system_key">Perjungti į sistemos raktą</string>
     <string name="backup__cloud_turn_backup_off">Išjungti atsarginę kopiją debesyje</string>
     <string name="commons__apply">Pritaikyti</string>
     <string name="backup__state">Būsena:</string>
@@ -918,8 +918,8 @@
     <string name="tokens__copy_secret">Kopijuoti slaptąjį raktą</string>
     <string name="tokens__copy_link">Kopijuoti OTP autentifikavimo nuorodą</string>
     <string name="notifications__link_copied">Nuoroda nukopijuota</string>
-    <string name="tokens__qr_code_show">Rodyti paslaugą QR kodą</string>
-    <string name="tokens__qr_code_share">Pasidalinti paslauga QR kodu</string>
+    <string name="tokens__qr_code_show">Rodyti paslaugos QR kodą</string>
+    <string name="tokens__qr_code_share">Pasidalinti paslaugos QR kodu</string>
     <string name="settings_open_twofass_appstore">Įdiekite „2FAS Pass“</string>
     <string name="settings_open_twofass">Atidaryti „2FAS Pass“</string>
     <string name="settings_manage_passwords_title">Slaptažodžių tvarkymas</string>
@@ -936,7 +936,7 @@
     <string name="settings__import_otpauth_title">OTPAuth nuorodos</string>
     <string name="settings__import_from_file">Importuoti iš failo</string>
     <string name="settings__import_from_text_file">Importuoti raktus iš teksto failo</string>
-    <string name="settings__import_from_text_file_description">Tekstiniame faile turėtų būti pateiktas nuorodų sąrašas, prasidedantis žodžiais „otpauth://“.</string>
+    <string name="settings__import_from_text_file_description">Tekstiniame faile turėtų būti pateiktas nuorodų, prasidedančių „otpauth://“, sąrašas.</string>
     <string name="settings__import_contents_file">Raktų importavimas iš tekstinio failo</string>
     <string name="widget__open_app">Prisijungti prie 2FAS</string>
     <string name="widget__open_app_description">Greita prieiga prie „2FAS Auth“</string>
@@ -951,11 +951,11 @@
     <string name="transfer__export_otp_qr">Eksportuoti raktus kaip QR kodus</string>
     <string name="exportwarning__title_file">Eksportuoti raktus į failą</string>
     <string name="exportwarning__cta_file">Eksportuoti į failą</string>
-    <string name="exportwarning__description_file">Jūs ketinate eksportuoti visus savo 2FA raktus, įskaitant jų slaptuosius raktus, į nešifruotą failą. Betkas, turintis prieigą prie šio failo, gali juo pasinaudoti, kad perimtų jūsų paskyrų kontrolę. Prašome saugoti jį saugioje vietoje.</string>
+    <string name="exportwarning__description_file">Jūs ketinate eksportuoti visus savo 2FA raktus, įskaitant jų slaptuosius raktus, į nešifruotą failą. Bet kas, turintis prieigą prie šio failo, gali juo pasinaudoti, kad perimtų jūsų paskyrų kontrolę. Prašome saugoti jį saugioje vietoje.</string>
     <string name="exportwarning__toggle">Suprantu šią riziką</string>
     <string name="transfer__import_otpauth_file">Bendrasis „OTPAuth“ failas</string>
     <string name="exportwarning__description_qr">Jūs ketinate eksportuoti visus savo 2FA raktus į nešifruotą ZIP failą, kuriame bus QR kodai. Šie QR kodai gali būti panaudoti siekiant perimti jūsų paskyrų kontrolę. Prašome juos saugoti.</string>
-    <string name="exportwarning__title_qr">Eksportuoti žetonus kaip QR kodus</string>
+    <string name="exportwarning__title_qr">Eksportuoti raktus kaip QR kodus</string>
     <string name="exportwarning__cta_qr">Eksportuoti kaip QR kodus</string>
     <string name="commons__icloud_backup_password">„iCloud“ atsarginės kopijos slaptažodis</string>
     <string name="backup__manage_title">Atsarginių kopijų tvarkymas</string>
@@ -965,7 +965,7 @@
     <string name="backup__encryption_title">Šifravimas</string>
     <string name="backup__removing_password">Slaptažodžio pašalinimas</string>
     <string name="backup__veryfing_password">Slaptažodžio patvirtinimas</string>
-    <string name="backup__verify_password_description">Icloud atsarginė kopija užšifruota su jūsų slaptažodžiu. Pritaikykite pakeitimus.</string>
+    <string name="backup__verify_password_description">„iCloud“ atsarginė kopija užšifruota jūsų slaptažodžiu. Įveskite jį, kad pritaikytumėte pakeitimus.</string>
     <string name="backup__password_set">Slaptažodis sėkmingai nustatytas</string>
     <string name="backup__setting_password">Slaptažodžio nustatymas</string>
     <string name="backup__changing_password">Slaptažodžio keitimas</string>
@@ -974,7 +974,7 @@
     <string name="backup__password_set_description">Įveskite slaptažodį, kad papildomai apsaugotumėte atsarginės kopijos turinį. Jei pamiršite šį slaptažodį, turėsite pašalinti atsarginę kopiją ir pradėti iš naujo.</string>
     <string name="backup__password_rules_description">Leidžiama naudoti tik raides, skaitmenis, tarpus ir specialiuosius simbolius (!@#$%^&amp;*()-_).</string>
     <string name="pass_promo_banner_title">Mes sukūrėme jums kažką naujo!</string>
-    <string name="pass_promo_banner_msg">Saugi, prioritetą teikianti duomenų saugojimui tik įrenginyje\u0020\u0020**slaptažodžių tvarkyklė – „2FAS Pass“**, sukurta veikti kartu su „2FAS Auth“, paliekant jūsų autentiškumo patvirtinimo programėlę tokią, kokia ji yra.</string>
+    <string name="pass_promo_banner_msg">Saugi, prioritetą teikianti duomenų saugojimui tik įrenginyje **slaptažodžių tvarkyklė – „2FAS Pass“**, sukurta veikti kartu su „2FAS Auth“, paliekant jūsų autentiškumo patvirtinimo programėlę tokią, kokia ji yra.</string>
     <string name="pass_promo_banner_positive_cta">Eiti į parduotuvę</string>
     <string name="pass_promo_banner_negative_cta">Daugiau nerodyti</string>
     <string name="appearance_dynamic_colors">Dinaminės spalvos</string>
@@ -986,24 +986,24 @@
     <string name="watch__intro_step1">Laikykitės šių nurodymų, kad susietumėte savo laikrodžio programėlę.</string>
     <string name="watch__intro_step2">Savo „iPhone“ telefone atidarykite programėlę „2FAS Auth“ ir pereikite į „2FAS Backup“ nustatymus.</string>
     <string name="watch__intro_step3">Įsitikinkite, kad „iCloud“ atsarginė kopija yra sinchronizuota, o „iCloud“ raktų grandinė yra įjungta „iOS“ sistemos nustatymuose.</string>
-    <string name="watch__intro_step4">Pasirinkite „Tvarkyti suporuotus apple laikrodžius“.</string>
-    <string name="watch__intro_step5">Paspauskite „+“ ir nuskenuokite QR kodą iš sekančio puslapio.</string>
-    <string name="watch__intro_step6">Galite užverti šį langą. Sinchronizacija užims laiko.</string>
-    <string name="tokens__empty_screen_in_trash">Šiukšliadėžėje turite\u0020\u0020**%d** tarnybas.</string>
+    <string name="watch__intro_step4">Pasirinkite „Tvarkyti susietus „Apple Watch“ laikrodžius“.</string>
+    <string name="watch__intro_step5">Paspauskite „+“ ir nuskenuokite QR kodą iš kito puslapio.</string>
+    <string name="watch__intro_step6">Galite užverti šį langą. Sinchronizacija gali užtrukti.</string>
+    <string name="tokens__empty_screen_in_trash">Šiukšliadėžėje turite paslaugų: **%d**.</string>
     <string name="commons__go_to_trash">Eiti į šiukšliadėžę</string>
     <string name="backup__moved_to_trash_title">iCloud sinchronizavimo rezultatas</string>
-    <string name="backup__moved_to_trash_message">Paskutinė iCloud sinchronizacija perkėlė visus jūsų raktus į šiukšliadėžę. Betkada galite atstatyti.</string>
+    <string name="backup__moved_to_trash_message">Paskutinė iCloud sinchronizacija perkėlė visus jūsų paslaugas į šiukšliadėžę. Bet kada galite jas atstatyti.</string>
     <string name="commons__understood">Supratau</string>
-    <string name="introduction__backup_icloud_description_note">Tai įjungta pagal nutylėjimą, betkada galite išjungti atsarginės kopijos nustatymuose.</string>
-    <string name="introduction__call_1">Sveiki atvykę į\u0020</string>
-    <string name="introduction__call_2">2FAS autentifikacija</string>
+    <string name="introduction__backup_icloud_description_note">Tai įjungta pagal nutylėjimą, bet kada galite išjungti atsarginės kopijos nustatymuose.</string>
+    <string name="introduction__call_1">Sveiki atvykę į</string>
+    <string name="introduction__call_2">2FAS Auth</string>
     <string name="restore__reset__title">Atstatoma programa</string>
     <string name="login__hello_header">Sveiki sugrįžę!</string>
     <string name="login__hello_header_1">Sveiki!</string>
     <string name="login__hello_header_2">Sveiki sugrįžę!</string>
     <string name="login__hello_header_3">Malonu jus vėl matyti!</string>
-    <string name="login__hello_header_4">Labas!ąĄĄĄĄĄĄ!!!!!</string>
-    <string name="tokens__empty_list_title">Pridėti pirmą tarnybą</string>
+    <string name="login__hello_header_4">Labas!</string>
+    <string name="tokens__empty_list_title">Pridėti pirmą paslaugą</string>
     <string name="guides__request_service">Užklausa</string>
     <string name="guides__step_number">Žingsnis %d</string>
     <string name="about__generate_logs">Kurti žurnalus</string>
@@ -1012,48 +1012,48 @@
     <string name="about__generate_logs_alert_action">Kurti</string>
     <string name="introduction__backup_header">Atsarginė kopija</string>
     <string name="home__app_review_title">Patinka 2FAS programa?</string>
-    <string name="home__app_review_msg">Jei programa buvo jum naudinga, paaukokite minutę ir įvertinkite ją. Mums tai labai padės!</string>
+    <string name="home__app_review_msg">Jei programa buvo jums naudinga, paaukokite minutę ir įvertinkite ją. Mums tai labai padės!</string>
     <string name="home__app_review_rate">Įvertinkite</string>
-    <string name="home__app_review_dismiss">Nedabar</string>
+    <string name="home__app_review_dismiss">Ne dabar</string>
     <string name="settings__backup_and_transfer">Išsaugoti atsarginę kopiją ir perkelti</string>
-    <string name="settings__browser_extension_header">Naršyklės papildinys</string>
+    <string name="settings__browser_extension_header">Naršyklės plėtinys</string>
     <string name="settings__more">Daugiau</string>
     <string name="settings__removed_items">Pašalinti raktai</string>
-    <string name="settings__connected_extensions">Prijungti papildiniai</string>
+    <string name="settings__connected_extensions">Prijungti plėtiniai</string>
     <string name="settings__security_description">Valdykite savo programos saugumo ir privatumo nustatymus.</string>
     <string name="settings__appearance_description">Derinkite programos išvaizdą ir galimybes.</string>
-    <string name="settings__removed_items_description">Atstatykite arba ištrinkite pašalintus raktus.</string>
+    <string name="settings__removed_items_description">Atstatykite arba visam laikui ištrinkite pašalintus raktus.</string>
     <string name="settings__backup_description">Išsaugokite atsarginę kopiją ir sinchronizuokite raktus tarp įrenginių.</string>
     <string name="settings__import_tokens_description">Įkelkite raktus iš kitų programų.</string>
-    <string name="settings__connected_extensions_description">Tvakykite prijungtus naršyklės papildinius.</string>
+    <string name="settings__connected_extensions_description">Tvarkykite prijungtus naršyklės plėtinius.</string>
     <string name="settings__about_description">Programos informacija, versija ir licencijos.</string>
     <string name="settings__support_description">2FAS palaikymas</string>
     <string name="settings__donate_description">Paremkite 2FAS kūrimą.</string>
     <string name="shortcuts__backup_title">NEIŠTRINKITE nepadarę pilnos atsarginės kopijos</string>
     <string name="shortcuts__support_title">Palaikymas</string>
-    <string name="shortcuts__pair_title">Suporuoti tarnybą</string>
-    <string name="shortcuts__search_title">Ieškoti tarnybų</string>
-    <string name="tokens__empty_screen_trashed_title">Ieškote savo tarnybų?</string>
+    <string name="shortcuts__pair_title">Susieti paslaugą</string>
+    <string name="shortcuts__search_title">Ieškoti paslaugų</string>
+    <string name="tokens__empty_screen_trashed_title">Ieškote savo paslaugų?</string>
     <string name="settings__trash_selected">%d pasirinkta</string>
-    <string name="tokens__delete_service_msg">Ar tikrai norite pašalinti šią tarnybą?</string>
-    <string name="tokens__delete_selected_msg">Ar tikrai norite pašalinti %d pasirinktas tarnybas?</string>
+    <string name="tokens__delete_service_msg">Ar tikrai norite pašalinti šią paslaugą?</string>
+    <string name="tokens__delete_selected_msg">Ar tikrai norite pašalinti %d pasirinktas paslaugas?</string>
     <string name="settings__list_style_option_large">Didelis</string>
     <string name="commons__select">Pasirinkti</string>
     <string name="commons__clear">Išvalyti</string>
-    <string name="tokens__service_autodetected_title">Prieinami tarnybos tipai: %s</string>
-    <string name="externalimport_proton">Proto autentifikacijos programa</string>
-    <string name="externalimport__info_proton_title">Įkelti raktus iš Proton autentifikacijos programos</string>
-    <string name="externalimport__proton_msg">Eksportuokite savo paskyras iš Proton autentifikacijos programos į JSON failą, tada įkelkite failą paspaudę mygtuką „Pasirinkit JSON failą“. Po sėkmingo įkėlimo pašalinkite failą.</string>
-    <string name="externalimport__proton_success_msg">Ši JSON failas leidžia jums importuoti raktus ir Proton autentifikacijos programos.</string>
-    <string name="externalimport__proton_title">Importuoti 2FA raktus iš Proton autentifikacijos programos</string>
+    <string name="tokens__service_autodetected_title">Galimas paslaugos tipas: %s</string>
+    <string name="externalimport_proton">Proton Authenticator</string>
+    <string name="externalimport__info_proton_title">Importuoti raktus iš „Proton Authenticator“</string>
+    <string name="externalimport__proton_msg">Eksportuokite savo paskyras iš „Proton Authenticator“ į JSON failą ir įkelkite jį naudodami mygtuką „Pasirinkti JSON failą“. Po sėkmingo įkėlimo nepamirškite pašalinti failo.</string>
+    <string name="externalimport__proton_success_msg">Šis JSON failas leidžia importuoti raktus iš „Proton Authenticator“.</string>
+    <string name="externalimport__proton_title">2FA raktų importavimas iš „Proton Authenticator“ programėlės</string>
     <string name="tokens__group_use_default_name">Naudoti numatytąjį</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
     <string name="externalimport__bitwarden_msg">Eksportuokite savo paskyras iš „Bitwarden“ programos į nešifruotą JSON arba CSV failą ir įkelkite naudodami mygtuką „Pasirinkti failą“. Po sėkmingo įkėlimo nepamirškite pašalinti failo.</string>
     <string name="externalimport__bitwarden_success_msg">Šis failas leidžia importuoti raktus iš „Bitwarden“</string>
-    <string name="externalimport__bitwarden_title">Imporuojami 2FA raktai iš „Bitwarden“ programos</string>
+    <string name="externalimport__bitwarden_title">Importuojami 2FA raktai iš „Bitwarden“ programos</string>
     <string name="externalimport__choose_json_csv_cta">Pasirinkite JSON arba CSV failą</string>
     <string name="externalimport__info_bitwarden_title">Importuoti raktus iš „Bitwarden“</string>
-    <string name="browser__request_source_description_ios">prašoma 2fa raktas skirtas %s, Pasirinkite paslaugą ir išsaugokite šį domeną.</string>
+    <string name="browser__request_source_description_ios">paprašė 2FA rakto, skirto %s. Pasirinkite paslaugą, kurią norite autorizuoti, ir išsaugokite ją su šiuo domenu.</string>
     <string name="externalimport_ente">Ente Auth</string>
     <string name="externalimport_onepassword">1Password</string>
     <string name="externalimport__ente_msg">Eksportuokite savo paskyras iš „Ente Auth“ į tekstinį failą ir įkelkite tą failą naudodami „Pasirinkti tekstinį failą“ mygtuką. Po sėkmingo importavimo nepamirškite pašalinti to failo.</string>
@@ -1061,9 +1061,9 @@
     <string name="externalimport__ente_title">Importuojami raktai iš „Ente Auth“</string>
     <string name="externalimport__onepassword_msg">Eksportuokite savo paskyras iš „1Password“ į CSV failą ir įkelkite tą failą naudodami „Pasirinkti CSV failą“ mygtuką. Po sėkmingo importavimo nepamirškite pašalinti to failo.</string>
     <string name="externalimport__onepassword_success_msg">Šis CSV failas leis importuoti raktus iš „1Password“.</string>
-    <string name="externalimport__onepassword_title">Importuojami raktai iš prgramos „1Password“</string>
-    <string name="externalimport__choose_csv_cta">Pasirinkite CSV failą</string>
-    <string name="externalimport__info_ente_title">Importuoti raktus iš „Enter Auth“</string>
+    <string name="externalimport__onepassword_title">Importuojami raktai iš programos „1Password“</string>
+    <string name="externalimport__choose_csv_cta">Pasirinkti CSV failą</string>
+    <string name="externalimport__info_ente_title">Importuoti raktus iš „Ente Auth“</string>
     <string name="externalimport__info_onepassword_title">Importuoti raktus iš „1Password“</string>
     <string name="tokens__google_import_already_scanned_message">Jūs jau nuskaitėte šį QR kodą.</string>
     <string name="tokens__google_import_already_scanned_title">Jau nuskaityta</string>
@@ -1089,4 +1089,93 @@
     <string name="externalimport__ga_batch_already_scanned">Šis QR kodas jau nuskaitytas</string>
     <string name="externalimport__ga_batch_different_export">Šis QR kodas priklauso kitam eksportui</string>
     <string name="tokens__copy_token_long">Kopijuoti raktą</string>
+    <string name="tokens__add_manual_other_settings">Kiti pasirenkami nustatymai</string>
+    <string name="tokens__add_manual_service_name_placeholder">Pavadinimas</string>
+    <string name="tokens__add_manual_service_key_placeholder">Raktas</string>
+    <string name="tokens__edit_icon">Redaguoti piktogramą</string>
+    <string name="tokens__icon_editor_icon">Piktograma</string>
+    <string name="tokens__icon_editor_search">Ieškoti paslaugų</string>
+    <string name="tokens__icon_editor_label_placeholder">1 arba 2 simboliai</string>
+    <string name="tokens__change_icon">Pakeisti piktogramą</string>
+    <string name="tokens__service_name_too_short">Pateiktas pavadinimas yra per trumpas (min. %d simbolių)</string>
+    <string name="tokens__service_name_too_long">Pateiktas pavadinimas yra per ilgas (maks. %d simbolių)</string>
+    <string name="extension__local_data_unavailable">Jūsų paslaugos šiuo metu nepasiekiamos. Atidarykite „2FAS Auth“ ir bandykite dar kartą.</string>
+    <string name="storage__key_lost_auto_reset">Jei raktas vis tiek nebus rastas, vietiniai duomenys bus automatiškai nustatyti iš naujo. Iki to likę programėlės paleidimai: %d</string>
+    <string name="storage__key_lost_msg">„2FAS Auth“ neranda rakto, kuris apsaugo šiame įrenginyje saugomus duomenis. Raktas niekada nepalieka įrenginio, kuriame buvo sukurtas, todėl taip dažniausiai nutinka atkūrus atsarginę kopiją arba perėjus prie naujo įrenginio.\n\nJei tai tas pats įrenginys ir niekas nebuvo atkurta, visiškai uždarykite „2FAS“ ir vėl ją atidarykite arba iš naujo paleiskite įrenginį – kol kas niekas nepašalinama.\n\nJei žinote, kad raktas prarastas, iš naujo nustatykite vietinius duomenis. Su „iCloud“ sinchronizuotos paslaugos bus atsisiųstos dar kartą; kitas paslaugas reikės importuoti iš atsarginės kopijos failo.</string>
+    <string name="storage__key_lost_title">Jūsų duomenų nepavyksta atrakinti</string>
+    <string name="storage__local_data_unavailable_msg">Šiuo metu „2FAS Auth“ negali pasiekti rakto, kuris apsaugo jūsų duomenis, todėl jūsų paslaugų negalima parodyti. Jūsų duomenys saugūs ir niekas nebuvo pakeista.\n\nPo akimirkos bandykite dar kartą. Jei tai nepadeda, visiškai uždarykite „2FAS“ ir vėl ją atidarykite arba iš naujo paleiskite įrenginį.\n\nJei ir tai nepadeda, galite iš naujo nustatyti vietinius duomenis. Taip bus pašalintos šiame įrenginyje saugomos paslaugos – su „iCloud“ sinchronizuotos paslaugos bus atsisiųstos dar kartą.</string>
+    <string name="storage__local_data_unavailable_title">Jūsų duomenys laikinai nepasiekiami</string>
+    <string name="storage__migration_failed_msg">„2FAS Auth“ nepavyko atnaujinti šiame įrenginyje saugomų duomenų į naują formatą. Jūsų duomenys nebuvo pakeisti.\n\nBandykite dar kartą. Jei klaida kartojasi, atlaisvinkite šiek tiek vietos atmintyje ir iš naujo paleiskite įrenginį.\n\nKraštutiniu atveju galite iš naujo nustatyti vietinius duomenis. Taip bus pašalintos šiame įrenginyje saugomos paslaugos. Su „iCloud“ sinchronizuotos paslaugos bus atsisiųstos dar kartą.</string>
+    <string name="storage__migration_failed_title">Nepavyko atnaujinti jūsų duomenų</string>
+    <string name="storage__reset_confirm_action">Nustatyti iš naujo</string>
+    <string name="storage__reset_confirm_msg">Visos šiame įrenginyje saugomos paslaugos bus pašalintos. Šio veiksmo anuliuoti negalima. Su „iCloud“ sinchronizuotos paslaugos bus atsisiųstos dar kartą.</string>
+    <string name="storage__reset_confirm_title">Nustatyti vietinius duomenis iš naujo?</string>
+    <string name="storage__reset_local_data">Nustatyti vietinius duomenis iš naujo</string>
+    <string name="storage__still_unavailable">Vis dar nepasiekiama. Po akimirkos bandykite dar kartą.</string>
+    <string name="storage__try_again">Bandyti dar kartą</string>
+    <string name="widget__local_data_unavailable">Atidarykite „2FAS Auth“, kad įkeltumėte savo paslaugas</string>
+    <string name="backup__cant_create_keys_msg">Nepavyko sukurti šifravimo raktų. Iš naujo paleiskite įrenginį. Jei tai nepadeda, įsitikinkite, kad įrenginyje yra laisvos vietos ir įjungta „iCloud“ raktų grandinė.</string>
+    <string name="backup__error_cant_create_keys">Nepavyko sukurti šifravimo raktų</string>
+    <string name="backup__error_missing_all_keys">Trūksta „iCloud“ atsarginės kopijos šifravimo raktų</string>
+    <string name="backup__error_missing_system_key">Trūksta „iCloud“ atsarginės kopijos sistemos rakto</string>
+    <string name="backup__error_missing_user_key">Šiame įrenginyje reikia atsarginės kopijos slaptažodžio</string>
+    <string name="backup__error_unreadable_records">Kai kurių „iCloud“ atsarginės kopijos duomenų nepavyksta nuskaityti</string>
+    <string name="backup__unreadable_records_msg">Kai kurių jūsų „iCloud“ atsarginės kopijos duomenų šiame įrenginyje nepavyksta nuskaityti, todėl atsarginė kopija buvo išjungta. Niekas nebuvo pakeista. Jei keičiate atsarginės kopijos slaptažodį kitame įrenginyje, palaukite, kol tai bus baigta, tada vėl įjunkite atsarginę kopiją. Jei tai kartosis, išvalykite „iCloud“ atsarginę kopiją ir pradėkite iš naujo naudodami šiame įrenginyje esančius duomenis.</string>
+    <string name="backup__missing_key_clear_action">Išvalyti atsarginę kopiją</string>
+    <string name="backup__missing_key_clear_confirm_msg">Visas jūsų „iCloud“ atsarginės kopijos turinys bus ištrintas ir pakeistas šiame įrenginyje esančiais duomenimis. Šio veiksmo anuliuoti negalima.</string>
+    <string name="backup__missing_key_clear_confirm_title">Išvalyti „iCloud“ atsarginę kopiją?</string>
+    <string name="backup__missing_key_clear_failed">Nepavyko išvalyti „iCloud“ atsarginės kopijos. Patikrinkite interneto ryšį ir bandykite dar kartą. Niekas nebuvo pakeista.</string>
+    <string name="backup__missing_key_clear_msg">Išvalykite „iCloud“ atsarginę kopiją ir pradėkite iš naujo naudodami šiame įrenginyje esančius duomenis.</string>
+    <string name="backup__missing_key_clear_title">Neturiu raktų</string>
+    <string name="backup__missing_key_import_msg">Jei šifravimo raktus eksportavote į failą, importuokite tą failą, kad atkurtumėte prieigą.</string>
+    <string name="backup__missing_key_import_title">Importuoti trūkstamus raktus</string>
+    <string name="backup__missing_key_keychain_msg">Atidarykite programą „Nustatymai“, bakstelėkite savo vardą, tada „iCloud“ ir įsitikinkite, kad įjungta „Slaptažodžiai ir raktinė“. Tuomet trūkstami raktai gali vėl būti sinchronizuoti automatiškai.</string>
+    <string name="backup__missing_key_keychain_title">Įsitikinkite, kad įjungta „iCloud“ raktų grandinė</string>
+    <string name="backup__missing_key_password_action">Įvesti slaptažodį</string>
+    <string name="backup__missing_key_password_msg">Jūsų „iCloud“ atsarginė kopija apsaugota slaptažodžiu. Įveskite jį, kad galėtumėte pasiekti atsarginę kopiją šiame įrenginyje.</string>
+    <string name="backup__missing_key_password_title">Įveskite atsarginės kopijos slaptažodį</string>
+    <string name="backup__missing_key_password_wrong">Šis slaptažodis neatitinka jūsų „iCloud“ atsarginės kopijos. Bandykite dar kartą.</string>
+    <string name="backup__missing_key_title_all">Trūksta jūsų „iCloud“ atsarginės kopijos šifravimo raktų</string>
+    <string name="backup__missing_key_title_system">Trūksta jūsų „iCloud“ atsarginės kopijos sistemos rakto</string>
+    <string name="backup__missing_key_title_user">Reikia jūsų atsarginės kopijos slaptažodžio</string>
+    <string name="backup__keys_import_wrong_keys">Šiais raktais negalima iššifruoti jūsų „iCloud“ atsarginės kopijos – ji buvo užšifruota kitais raktais arba slaptažodžiu. Niekas nebuvo pakeista.</string>
+    <string name="backup__missing_key_create_action">Sukurti naują raktą</string>
+    <string name="backup__missing_key_create_confirm_msg">Jei kitame įrenginyje vis dar yra dabartinis sistemos raktas, jis bus pakeistas ir ten, o tas įrenginys vėl paprašys atsarginės kopijos slaptažodžio. Anksčiau į failą eksportuoti raktai nebeveiks.</string>
+    <string name="backup__missing_key_create_confirm_title">Sukurti naują sistemos raktą?</string>
+    <string name="backup__missing_key_create_msg">Naudokite tai tik tuo atveju, jei nė viename kitame jūsų įrenginyje nėra sistemos rakto. Jie vėl paprašys atsarginės kopijos slaptažodžio.</string>
+    <string name="backup__missing_key_create_title">Sukurti naują sistemos raktą</string>
+    <string name="backup__missing_key_local_system_msg">Jūsų „iCloud“ atsarginė kopija apsaugota jūsų slaptažodžiu. Be sistemos rakto šis įrenginys negali eksportuoti šifravimo raktų ar susisieti su „Apple Watch“.</string>
+    <string name="backup__missing_key_title_local_system">Šiame įrenginyje trūksta „iCloud“ atsarginės kopijos sistemos rakto</string>
+    <string name="backup__encryption">Šifravimas:</string>
+    <string name="backup__encryption_password">Pasirinktinis slaptažodis</string>
+    <string name="backup__encryption_system_key">Sistemos raktas</string>
+    <string name="backup__keys_import_unverified_title">Šių raktų negalima patikrinti</string>
+    <string name="backup__keys_import_unverified_warning">Jūsų „iCloud“ atsarginė kopija apsaugota slaptažodžiu, todėl failo raktų negalima su ja patikrinti. Jie pakeis šifravimo raktus visuose jūsų įrenginiuose. Jei tai nėra šios atsarginės kopijos raktai, kiti jūsų įrenginiai vėl paprašys atsarginės kopijos slaptažodžio, o susietus „Apple Watch“ reikės susieti iš naujo. Importuokite tik iš šios atsarginės kopijos eksportuotą failą.</string>
+    <string name="backup__icloud_sync_status">„iCloud“ sinchronizavimo būsena</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>
