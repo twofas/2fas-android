@@ -17,7 +17,6 @@ import com.twofasapp.data.session.domain.ServicesStyle
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.ByteArrayInputStream
-import java.io.File
 import java.security.KeyStore
 import java.security.PrivateKey
 import javax.crypto.Cipher
@@ -28,22 +27,41 @@ class MigrateDataStore(
     private val dataStoreOwner: DataStoreOwner,
 ) {
     suspend fun invoke() {
-        if (isMigrated()) return
+        val migrated = isMigrated()
 
+        if (migrated && isDatabaseMasterKeyMissing().not()) return
+
+        val encryptedResult = migrateEncrypted()
         migratePlain()
         migrateSecureStorage()
-        migrateEncrypted()
+
+        if (isDatabaseMasterKeyMissing()) {
+            val reason = when (encryptedResult) {
+                EncryptedMigrationResult.NoLegacyPrefsFile ->
+                    "Legacy encrypted preferences are missing or empty."
+
+                EncryptedMigrationResult.MissingDatabaseMasterKey ->
+                    "Legacy encrypted preferences exist, but databaseMasterKey entry is missing."
+
+                EncryptedMigrationResult.MigratedDatabaseMasterKey ->
+                    "databaseMasterKey was migrated, but is still absent from DataStore."
+            }
+
+            error(
+                "Database exists after migration without databaseMasterKey " +
+                    "(previouslyMigrated=$migrated, dbSizeBytes=${context.getDatabasePath(DatabaseName).length()}): $reason",
+            )
+        }
 
         setMigrated()
     }
 
     private suspend fun migratePlain() {
         val fileName = "${context.packageName}_preferences"
-
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
-
         val sharedPreferences = context.getSharedPreferences(fileName, Context.MODE_PRIVATE)
         val entries = sharedPreferences.all
+
+        if (entries.isEmpty()) return
 
         dataStoreOwner.dataStore.edit { preferences ->
             entries.forEach { (key, value) ->
@@ -112,10 +130,12 @@ class MigrateDataStore(
         (entries["remoteBackupStatus"] as? String)?.let { writeEncrypted("remoteBackupStatus", it) }
     }
 
-    private suspend fun migrateEncrypted() {
+    private suspend fun migrateEncrypted(): EncryptedMigrationResult {
         val fileName = "${context.packageName}_preferences_encrypted"
 
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
+        if (context.getSharedPreferences(fileName, Context.MODE_PRIVATE).all.isEmpty()) {
+            return EncryptedMigrationResult.NoLegacyPrefsFile
+        }
 
         val masterKey = MasterKey.Builder(context)
             .setUserAuthenticationRequired(false)
@@ -132,20 +152,33 @@ class MigrateDataStore(
         )
 
         val encryptedKeys = listOf(
+            "databaseMasterKey",
             "recentlyDeleted",
             "pinOptions",
             "invalidPinStatus",
             "remoteBackupKey",
-            "databaseMasterKey",
         )
 
-        encryptedKeys.forEach { key -> migrateEncryptedKey(sharedPreferences, key) }
+        var masterKeyMigrated = false
+        encryptedKeys.forEach { key ->
+            val migrated = migrateEncryptedKey(sharedPreferences, key)
+            if (key == "databaseMasterKey") {
+                masterKeyMigrated = migrated
+            }
+        }
+
+        return if (masterKeyMigrated) {
+            EncryptedMigrationResult.MigratedDatabaseMasterKey
+        } else {
+            EncryptedMigrationResult.MissingDatabaseMasterKey
+        }
     }
 
-    private suspend fun migrateEncryptedKey(source: SharedPreferences, key: String) {
-        val value = source.getString(key, null) ?: return
+    private suspend fun migrateEncryptedKey(source: SharedPreferences, key: String): Boolean {
+        val value = source.getString(key, null) ?: return false
 
         writeEncrypted(key, value)
+        return true
     }
 
     private suspend fun migrateSecureStorage() {
@@ -154,8 +187,6 @@ class MigrateDataStore(
         // encoded, in a plain SharedPreferences file named "SecurePreferences" under its literal key.
         val fileName = "SecurePreferences"
         val key = "pinSecured"
-
-        if (File(context.dataDir, "shared_prefs/$fileName.xml").exists().not()) return
 
         val sharedPreferences = context.getSharedPreferences(fileName, Context.MODE_PRIVATE)
         val storedValue = sharedPreferences.getString(key, null)
@@ -190,6 +221,18 @@ class MigrateDataStore(
         return String(decryptedBytes, Charsets.UTF_8)
     }
 
+    private suspend fun isDatabaseMasterKeyMissing(): Boolean {
+        return databaseExists() && hasDatabaseMasterKey().not()
+    }
+
+    private fun databaseExists(): Boolean {
+        return context.getDatabasePath(DatabaseName).exists()
+    }
+
+    private suspend fun hasDatabaseMasterKey(): Boolean {
+        return dataStoreOwner.dataStore.data.map { it[DatabaseMasterKey] != null }.first()
+    }
+
     private suspend fun isMigrated(): Boolean {
         return dataStoreOwner.dataStore.data.map { it[MigratedFlag] ?: false }.first()
     }
@@ -198,7 +241,15 @@ class MigrateDataStore(
         dataStoreOwner.dataStore.edit { it[MigratedFlag] = true }
     }
 
+    private enum class EncryptedMigrationResult {
+        NoLegacyPrefsFile,
+        MissingDatabaseMasterKey,
+        MigratedDatabaseMasterKey,
+    }
+
     companion object {
+        private const val DatabaseName = "database-2fas"
         private val MigratedFlag = booleanPreferencesKey("migratedToDataStore")
+        private val DatabaseMasterKey = stringPreferencesKey("databaseMasterKey")
     }
 }

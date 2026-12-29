@@ -123,10 +123,8 @@ class App : Application() {
                 migrateDataStore.invoke()
                 null
             } catch (e: Exception) {
+                Flog.tag("Launch").e("DataStore migration failed", e)
                 FirebaseCrashlytics.getInstance().recordException(e)
-                Flog.persist(tag = "Launch", message = "DataStore migration failed")
-                Flog.persist(tag = "Launch", throwable = e)
-                runBlocking { withTimeoutOrNull(2_000.milliseconds) { logsRepository.flush() } }
                 e
             }
         }

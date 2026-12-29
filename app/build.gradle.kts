@@ -117,4 +117,9 @@ dependencies {
     releaseImplementation(libs.plutoNoOp)
     releaseImplementation(libs.plutoDataStoreNoOp)
     releaseImplementation(libs.plutoLoggerNoOp)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotest)
+    testImplementation(libs.kotlinCoroutinesTest)
+    testImplementation(libs.mockk)
 }
