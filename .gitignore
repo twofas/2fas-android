@@ -54,7 +54,3 @@ app/src/internal/google-services.json
 scripts/
 
 gradle/gradle-daemon-jvm.properties
-
-# AI agent configs
-/AGENTS.md
-/.agents/
