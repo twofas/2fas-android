@@ -6,6 +6,8 @@
 
 package com.twofasapp.android.di
 
+import com.twofasapp.android.export.ExportFileStorage
+import com.twofasapp.android.export.ExportFileStorageImpl
 import com.twofasapp.android.qr.QrFilenameFormatter
 import com.twofasapp.android.qr.QrFilenameFormatterImpl
 import com.twofasapp.android.qr.QrGenerator
@@ -13,6 +15,7 @@ import com.twofasapp.android.qr.QrGeneratorImpl
 import com.twofasapp.android.qr.ServiceUriFormatter
 import com.twofasapp.android.qr.ServiceUriFormatterImpl
 import com.twofasapp.common.di.KoinModule
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
@@ -22,5 +25,12 @@ class AndroidModule : KoinModule {
         singleOf(::QrGeneratorImpl) { bind<QrGenerator>() }
         singleOf(::QrFilenameFormatterImpl) { bind<QrFilenameFormatter>() }
         singleOf(::ServiceUriFormatterImpl) { bind<ServiceUriFormatter>() }
+        single<ExportFileStorage> {
+            ExportFileStorageImpl(
+                context = androidContext(),
+                appBuild = get(),
+                dispatchers = get(),
+            )
+        }
     }
 }

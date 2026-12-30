@@ -6,8 +6,6 @@
 
 package com.twofasapp.feature.externalimport.ui.exportqr
 
-import android.net.Uri
-
 internal data class ExportQrCodesUiState(
     val riskAccepted: Boolean = false,
     val hasLock: Boolean = false,
@@ -17,7 +15,7 @@ internal data class ExportQrCodesUiState(
 )
 
 internal sealed interface ExportQrCodesUiEvent {
-    data class ShowSharePicker(val uri: Uri, val filename: String) : ExportQrCodesUiEvent
+    data class ShowSharePicker(val uri: String, val filename: String) : ExportQrCodesUiEvent
     data class LaunchSavePicker(val filename: String) : ExportQrCodesUiEvent
     data object SaveSuccess : ExportQrCodesUiEvent
     data object ExportError : ExportQrCodesUiEvent

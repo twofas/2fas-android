@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.twofasapp.android.ktx.shareFile
 import com.twofasapp.core.design.MdtIcons
@@ -84,7 +85,7 @@ internal fun ExportQrCodesScreen(
 
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) {
-            viewModel.saveZipToUri(uri)
+            viewModel.saveZipToUri(uri.toString())
         } else {
             viewModel.onSavePickerDismissed()
         }
@@ -95,7 +96,7 @@ internal fun ExportQrCodesScreen(
             viewModel.consumeEvent(event)
             when (event) {
                 is ExportQrCodesUiEvent.ShowSharePicker -> context.shareFile(
-                    uri = event.uri,
+                    uri = event.uri.toUri(),
                     mimeType = "application/zip",
                     chooserTitle = strings.exportTokensTitle,
                     subject = event.filename,

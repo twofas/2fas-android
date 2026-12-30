@@ -12,6 +12,7 @@ android {
 dependencies {
     implementation(project(":core:common"))
 
+    implementation(libs.core)
     implementation(platform(libs.composeBom))
     implementation(libs.bundles.compose)
     implementation(libs.bundles.viewModel)

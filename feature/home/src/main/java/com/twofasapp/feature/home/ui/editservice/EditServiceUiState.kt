@@ -6,7 +6,6 @@
 
 package com.twofasapp.feature.home.ui.editservice
 
-import android.net.Uri
 import androidx.compose.ui.graphics.ImageBitmap
 import com.twofasapp.common.domain.Service
 import com.twofasapp.data.services.domain.Group
@@ -28,7 +27,7 @@ internal data class EditServiceUiState(
 )
 
 internal sealed interface EditServiceUiEvent {
-    data class ShareQrCode(val uri: Uri, val filename: String) : EditServiceUiEvent
+    data class ShareQrCode(val uri: String, val filename: String) : EditServiceUiEvent
     data class LaunchSaveQrPicker(val filename: String) : EditServiceUiEvent
     data class CopyUri(val uri: String) : EditServiceUiEvent
     data object SaveQrSuccess : EditServiceUiEvent

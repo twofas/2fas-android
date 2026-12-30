@@ -17,7 +17,6 @@ import com.twofasapp.feature.home.ui.services.add.success.AddServiceSuccessViewM
 import com.twofasapp.feature.home.ui.services.component.AppReviewViewModel
 import com.twofasapp.feature.home.ui.services.focus.FocusServiceViewModel
 import com.twofasapp.feature.home.ui.settings.SettingsViewModel
-import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -48,8 +47,6 @@ class HomeModule : KoinModule {
         viewModel { (serviceId: Long) ->
             EditServiceViewModel(
                 serviceId = serviceId,
-                context = androidApplication(),
-                appBuild = get(),
                 dispatchers = get(),
                 groupsRepository = get(),
                 servicesRepository = get(),
@@ -57,6 +54,7 @@ class HomeModule : KoinModule {
                 qrGenerator = get(),
                 qrFilenameFormatter = get(),
                 serviceUriFormatter = get(),
+                exportFileStorage = get(),
             )
         }
         viewModelOf(::ChangeBrandViewModel)

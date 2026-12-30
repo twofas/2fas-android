@@ -51,6 +51,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.twofasapp.android.ktx.shareFile
 import com.twofasapp.common.domain.Service
 import com.twofasapp.core.design.MdtIcons
@@ -102,7 +103,7 @@ internal fun EditServiceScreen(
     var showUnsavedChangesDialog by remember { mutableStateOf(false) }
 
     val saveQrLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
-        uri?.let { viewModel.saveServiceQrCode(it) }
+        uri?.let { viewModel.saveServiceQrCode(it.toString()) }
     }
 
     uiState.events.firstOrNull()?.let { event ->
@@ -110,7 +111,7 @@ internal fun EditServiceScreen(
             viewModel.consumeEvent(event)
             when (event) {
                 is EditServiceUiEvent.ShareQrCode -> context.shareFile(
-                    uri = event.uri,
+                    uri = event.uri.toUri(),
                     mimeType = "image/png",
                     chooserTitle = strings.qrCodeShare,
                     subject = event.filename,

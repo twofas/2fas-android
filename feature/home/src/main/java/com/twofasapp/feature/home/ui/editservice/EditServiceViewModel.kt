@@ -6,16 +6,13 @@
 
 package com.twofasapp.feature.home.ui.editservice
 
-import android.app.Application
-import android.net.Uri
-import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
+import com.twofasapp.android.export.ExportFileStorage
 import com.twofasapp.android.qr.QrFilenameFormatter
 import com.twofasapp.android.qr.QrGenerator
 import com.twofasapp.android.qr.ServiceUriFormatter
 import com.twofasapp.common.coroutines.Dispatchers
 import com.twofasapp.common.domain.Service
-import com.twofasapp.common.environment.AppBuild
 import com.twofasapp.common.ktx.launchScoped
 import com.twofasapp.common.ktx.runSafely
 import com.twofasapp.common.logger.Flog
@@ -28,13 +25,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.io.FileOutputStream
 
 internal class EditServiceViewModel(
     private val serviceId: Long,
-    private val context: Application,
-    private val appBuild: AppBuild,
     private val dispatchers: Dispatchers,
     private val groupsRepository: GroupsRepository,
     private val servicesRepository: ServicesRepository,
@@ -42,6 +35,7 @@ internal class EditServiceViewModel(
     private val qrGenerator: QrGenerator,
     private val qrFilenameFormatter: QrFilenameFormatter,
     private val serviceUriFormatter: ServiceUriFormatter,
+    private val exportFileStorage: ExportFileStorage,
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(EditServiceUiState())
@@ -217,18 +211,12 @@ internal class EditServiceViewModel(
         val service = uiState.value.service
         launchScoped {
             runSafely {
-                withContext(dispatchers.io) {
-                    val bytes = qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
-                    val filename = qrFilenameFormatter.formatSinglePngFilename(service.name, service.info)
-                    val exportDir = File(context.cacheDir, "export")
-                    exportDir.deleteRecursively()
-                    exportDir.mkdirs()
-
-                    val file = File(exportDir, filename)
-                    file.writeBytes(bytes)
-                    val uri = FileProvider.getUriForFile(context, appBuild.id, file)
-                    uri to filename
+                val filename = qrFilenameFormatter.formatSinglePngFilename(service.name, service.info)
+                val bytes = withContext(dispatchers.io) {
+                    qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
                 }
+                val uri = exportFileStorage.saveToShareCache(filename, bytes)
+                uri to filename
             }
                 .onSuccess { (uri, filename) ->
                     Flog.persist(tag = "Services", message = "Export QR share: id=${service.id}")
@@ -241,21 +229,14 @@ internal class EditServiceViewModel(
         }
     }
 
-    fun saveServiceQrCode(destinationUri: Uri) {
+    fun saveServiceQrCode(destinationUri: String) {
         val service = uiState.value.service
         launchScoped {
             runSafely {
-                withContext(dispatchers.io) {
-                    val bytes = qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
-                    val outputStream = runCatching { context.contentResolver.openOutputStream(destinationUri, "wt") }.getOrNull()
-                        ?: context.contentResolver.openOutputStream(destinationUri, "w")
-
-                    requireNotNull(outputStream) { "Unable to open output stream" }
-                    outputStream.use { stream ->
-                        stream.write(bytes)
-                        (stream as? FileOutputStream)?.channel?.truncate(bytes.size.toLong())
-                    }
+                val bytes = withContext(dispatchers.io) {
+                    qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
                 }
+                exportFileStorage.writeToDestination(destinationUri, bytes)
             }
                 .onSuccess {
                     Flog.persist(tag = "Services", message = "Export QR save: id=${service.id}")
