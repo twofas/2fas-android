@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.externalimport.ui.selector
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -6,10 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.twofasapp.android.navigation.Navigator
 import com.twofasapp.android.navigation.Screen
 import com.twofasapp.core.design.MdtIcons
@@ -21,23 +29,31 @@ import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
 import com.twofasapp.feature.externalimport.domain.ImportType
 import com.twofasapp.locale.MdtLocale
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
 internal fun ExternalImportSelectorScreen(
+    viewModel: ExternalImportSelectorViewModel = koinViewModel(),
     navigator: Navigator = koinInject(),
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     Content(
+        uiState = uiState,
         onImportTypeSelected = { navigator.open(Screen.ExternalImport(importType = it.name)) },
+        onExportQrCodesClick = { navigator.open(Screen.ExportQrCodes) },
     )
 }
 
 @Composable
 private fun Content(
+    uiState: ExternalImportSelectorUiState = ExternalImportSelectorUiState(hasServices = true),
     onImportTypeSelected: (ImportType) -> Unit = {},
+    onExportQrCodesClick: () -> Unit = {},
 ) {
     Scaffold(
-        topBar = { TopAppBar(MdtLocale.strings.externalImportTitle) },
+        topBar = { TopAppBar(MdtLocale.strings.settingsTransfer) },
     ) { padding ->
         LazyColumn(
             modifier = Modifier
@@ -54,7 +70,7 @@ private fun Content(
 
             item {
                 OptionHeader(
-                    text = MdtLocale.strings.externalImportHeader,
+                    text = MdtLocale.strings.transferImportSectionTitle,
                     contentPadding = OptionHeaderContentPaddingFirst,
                 )
             }
@@ -144,6 +160,22 @@ private fun Content(
                     title = MdtLocale.strings.externalImportOtpAuthFile,
                     icon = MdtIcons.Document,
                     onClick = { onImportTypeSelected(ImportType.OtpAuthFile) },
+                )
+            }
+
+            item {
+                OptionHeader(
+                    text = MdtLocale.strings.transferExportSectionTitle,
+                )
+            }
+
+            item {
+                OptionEntry(
+                    title = MdtLocale.strings.transferExportOtpQr,
+                    subtitle = MdtLocale.strings.transferExportOptionsFooter,
+                    icon = MdtIcons.Qr,
+                    enabled = uiState.hasServices,
+                    onClick = onExportQrCodesClick,
                 )
             }
         }

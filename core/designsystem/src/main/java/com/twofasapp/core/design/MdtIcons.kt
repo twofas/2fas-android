@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.core.design
 
 import androidx.compose.runtime.Composable
@@ -16,6 +22,7 @@ object MdtIcons {
     val AddGroup @Composable get() = painterResource(R.drawable.ic_add_group)
     val ArrowBack @Composable get() = painterResource(R.drawable.ic_arrow_back)
     val ArrowDownward @Composable get() = painterResource(R.drawable.ic_arrow_downward)
+    val ArrowForward @Composable get() = painterResource(R.drawable.ic_arrow_forward)
     val ArrowUpward @Composable get() = painterResource(R.drawable.ic_arrow_upward)
     val Backspace @Composable get() = painterResource(R.drawable.ic_backspace)
     val Check @Composable get() = painterResource(R.drawable.ic_check)

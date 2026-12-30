@@ -9,7 +9,6 @@
 package com.twofasapp.feature.about.ui.logs
 
 import android.content.Context
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.twofasapp.android.ktx.shareFile
 import com.twofasapp.core.design.MdtIcons
 import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
@@ -194,13 +194,10 @@ private fun Context.showShareFilePicker(
 
     val uri = FileProvider.getUriForFile(this, packageName, file)
 
-    val shareIntent = Intent().apply {
-        type = "text/plain"
-        action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_STREAM, uri)
-        putExtra(Intent.EXTRA_SUBJECT, filename)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-
-    startActivity(Intent.createChooser(shareIntent, title))
+    shareFile(
+        uri = uri,
+        mimeType = "text/plain",
+        chooserTitle = title,
+        subject = filename,
+    )
 }

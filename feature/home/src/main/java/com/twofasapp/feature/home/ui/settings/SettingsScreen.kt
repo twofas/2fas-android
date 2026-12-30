@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.home.ui.settings
 
 import androidx.compose.foundation.Image
@@ -152,10 +158,9 @@ private fun Content(
                 )
             }
 
-            listItem(SettingsListItem.Entry(strings.settingsExternalImport)) {
+            listItem(SettingsListItem.Entry(strings.settingsTransfer)) {
                 OptionEntry(
-                    title = strings.settingsExternalImport,
-                    subtitle = strings.settingsImportTokensDesc,
+                    title = strings.settingsTransfer,
                     icon = MdtIcons.Download,
                     onClick = { navigator.open(Screen.ExternalImportSelector) },
                 )

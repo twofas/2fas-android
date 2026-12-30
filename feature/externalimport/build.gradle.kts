@@ -33,6 +33,7 @@ dependencies {
     implementation(project(":core:designsystem"))
 
     implementation(project(":data:services"))
+    implementation(project(":data:session"))
 
     implementation(project(":feature:qrscan"))
     implementation(project(":feature:permissions"))

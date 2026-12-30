@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.home.di
 
 import com.twofasapp.common.di.KoinModule
@@ -41,9 +47,14 @@ class HomeModule : KoinModule {
         viewModel { (serviceId: Long) ->
             EditServiceViewModel(
                 serviceId = serviceId,
+                dispatchers = get(),
                 groupsRepository = get(),
                 servicesRepository = get(),
                 securityRepository = get(),
+                qrGenerator = get(),
+                qrFilenameFormatter = get(),
+                serviceUriFormatter = get(),
+                exportFileStorage = get(),
             )
         }
         viewModelOf(::ChangeBrandViewModel)

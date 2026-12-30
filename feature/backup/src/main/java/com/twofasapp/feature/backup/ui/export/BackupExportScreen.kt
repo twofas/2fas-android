@@ -1,7 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.export
 
 import android.content.Context
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -31,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.twofasapp.android.ktx.shareFile
 import com.twofasapp.android.navigation.Navigator
 import com.twofasapp.core.design.MdtIcons
 import com.twofasapp.core.design.MdtTheme
@@ -234,19 +240,11 @@ private fun Context.showSharePicker(
 
     val uri = FileProvider.getUriForFile(this, appId, file)
 
-    val shareIntent = Intent().apply {
-        type = "*/*"
-        action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_STREAM, uri)
-        putExtra(Intent.EXTRA_SUBJECT, filename)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-
-    startActivity(
-        Intent.createChooser(
-            shareIntent,
-            "2FAS Backup File",
-        ),
+    shareFile(
+        uri = uri,
+        mimeType = "*/*",
+        chooserTitle = "2FAS Backup File",
+        subject = filename,
     )
 }
 

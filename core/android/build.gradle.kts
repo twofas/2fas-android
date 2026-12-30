@@ -12,10 +12,12 @@ android {
 dependencies {
     implementation(project(":core:common"))
 
+    implementation(libs.core)
     implementation(platform(libs.composeBom))
     implementation(libs.bundles.compose)
     implementation(libs.bundles.viewModel)
     implementation(libs.kotlinCoroutines)
     implementation(libs.navigation3Runtime)
     implementation(libs.kotlinSerialization)
+    implementation(libs.zxing)
 }

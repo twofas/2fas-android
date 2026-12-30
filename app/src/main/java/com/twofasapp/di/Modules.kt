@@ -1,5 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.di
 
+import com.twofasapp.android.di.AndroidModule
 import com.twofasapp.cipher.di.CipherModule
 import com.twofasapp.common.di.CommonModule
 import com.twofasapp.data.browserext.di.DataBrowserExtModule
@@ -29,6 +36,7 @@ object Modules {
         StartModule(),
         AppModule(),
         CommonModule(),
+        AndroidModule(),
         NetworkModule(),
         CipherModule(),
         CloudModule(),
