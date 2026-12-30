@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.qrscan
 
 import android.annotation.SuppressLint
@@ -67,6 +73,7 @@ fun QrScan(
             modifier = modifier.clipToBounds(),
             factory = { context ->
                 val previewView = PreviewView(context).apply {
+                    this.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
                     this.scaleType = scaleType
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -118,6 +125,8 @@ fun QrScan(
                 previewView
             },
         )
+    } else {
+        Box(modifier = modifier.background(Color.Black))
     }
 }
 
