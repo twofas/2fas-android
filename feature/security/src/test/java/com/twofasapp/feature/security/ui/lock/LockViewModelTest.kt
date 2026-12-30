@@ -13,6 +13,7 @@ import com.twofasapp.data.session.domain.PinDigits
 import com.twofasapp.data.session.domain.PinOptions
 import com.twofasapp.data.session.domain.PinTimeout
 import com.twofasapp.data.session.domain.PinTrials
+import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.feature.security.testutil.MainDispatcherRule
 import com.twofasapp.locale.R
 import io.kotest.matchers.shouldBe
@@ -37,6 +38,8 @@ class LockViewModelTest {
     )
     private val invalidPinStatusFlow = MutableStateFlow(InvalidPinStatus.Default)
 
+    private val biometricKeyProvider: BiometricKeyProvider = mockk(relaxed = true)
+
     private val securityRepository: SecurityRepository = mockk(relaxed = true) {
         every { observeLockMethod() } returns lockMethodFlow
         every { observePinOptions() } returns pinOptionsFlow
@@ -48,7 +51,7 @@ class LockViewModelTest {
     fun `incorrect pin records attempt and shows error message`() = runTest {
         val attemptStatus = InvalidPinStatus(attempts = 1, lastAttemptSinceBootMs = 1_000L, shouldBlock = false)
         coEvery { securityRepository.recordInvalidPinAttempt() } returns attemptStatus
-        val viewModel = LockViewModel(securityRepository)
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
 
         viewModel.pinEntered("0000")
         advanceUntilIdle()
@@ -72,7 +75,7 @@ class LockViewModelTest {
             invalidPinStatusFlow.value = lockedStatus
             lockedStatus
         }
-        val viewModel = LockViewModel(securityRepository)
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
 
         viewModel.pinEntered("0000")
         advanceUntilIdle()
@@ -96,7 +99,7 @@ class LockViewModelTest {
             timeLeftMs = 1_000L,
             timeLeftMin = 1,
         )
-        val viewModel = LockViewModel(securityRepository)
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
 
         viewModel.uiState.value.invalidPinStatus.shouldBlock shouldBe true
 
@@ -120,7 +123,7 @@ class LockViewModelTest {
 
     @Test
     fun `correct pin resets invalid pin status and finishes`() = runTest {
-        val viewModel = LockViewModel(securityRepository)
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
 
         viewModel.pinEntered("1234")
         advanceUntilIdle()
@@ -138,7 +141,7 @@ class LockViewModelTest {
             timeLeftMs = 60_000L,
             timeLeftMin = 1,
         )
-        val viewModel = LockViewModel(securityRepository)
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
         val expiredStatus = InvalidPinStatus(
             attempts = 3,
             lastAttemptSinceBootMs = 1_000L,
@@ -152,5 +155,18 @@ class LockViewModelTest {
 
         viewModel.uiState.value.invalidPinStatus shouldBe expiredStatus
         viewModel.uiState.value.errorMessage shouldBe null
+    }
+
+    @Test
+    fun `disableBiometric deletes key switches to pin and shows invalidated message`() = runTest {
+        lockMethodFlow.value = LockMethod.Biometrics
+        val viewModel = LockViewModel(securityRepository, biometricKeyProvider)
+
+        viewModel.disableBiometric()
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { biometricKeyProvider.deleteSecretKey() }
+        coVerify(exactly = 1) { securityRepository.editLockMethod(LockMethod.Pin) }
+        viewModel.uiState.value.errorMessage shouldBe R.string.fingerprint__biometric_invalidated
     }
 }

@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: lt-LT, Lithuanian (Lithuania)
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:40 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:01 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">Įveskite naują PIN kodą</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Įveskite savo PIN kodą</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">Per daug bandymų. Prašome bandyti dar kartą %s</string>
-    <string name="security__too_many_attempts_try_again_after">Per daug bandymų. Prašome pabandyti dar kartą po %s minučių.</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">Per daug bandymų. Prašome pabandyti vėliau.</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">Per daug bandymų. Prašome pabandyti po vienos minutės</string>
+    <string name="security__too_many_attempts_try_again_after">Pabandykite dar kartą po: %s</string>
     <string name="settings__backup_and_synchronization">Atsarginė kopija ir sinchronizavimas</string>
     <string name="settings__choose_topic">Pasirinkite temą</string>
     <string name="settings__configure_mail_service_try_again">Nustatykite pašto tarnybą ir bandykite dar kartą</string>
@@ -1152,30 +1146,34 @@
     <string name="backup__keys_import_unverified_title">Šių raktų negalima patikrinti</string>
     <string name="backup__keys_import_unverified_warning">Jūsų „iCloud“ atsarginė kopija apsaugota slaptažodžiu, todėl failo raktų negalima su ja patikrinti. Jie pakeis šifravimo raktus visuose jūsų įrenginiuose. Jei tai nėra šios atsarginės kopijos raktai, kiti jūsų įrenginiai vėl paprašys atsarginės kopijos slaptažodžio, o susietus „Apple Watch“ reikės susieti iš naujo. Importuokite tik iš šios atsarginės kopijos eksportuotą failą.</string>
     <string name="backup__icloud_sync_status">„iCloud“ sinchronizavimo būsena</string>
-    <string name="backup__cloud_error_resolve_action">Resolve</string>
-    <string name="commons__check">Check</string>
-    <string name="autofill__add_address">Add website</string>
-    <string name="autofill__address_duplicate">This website is already linked.</string>
-    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="backup__cloud_error_resolve_action">Išspręsti</string>
+    <string name="commons__check">Patikrinti</string>
+    <string name="autofill__add_address">Pridėti svetainę</string>
+    <string name="autofill__address_duplicate">Ši svetainė jau susieta.</string>
+    <string name="autofill__address_invalid">Įveskite galiojantį svetainės adresą.</string>
     <string name="autofill__address_placeholder">example.com</string>
-    <string name="autofill__biometry_reason">Unlock to fill the code</string>
-    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
-    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
-    <string name="autofill__empty_title">No services</string>
-    <string name="autofill__enable">Fill codes from 2FAS</string>
-    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
-    <string name="autofill__link_permanently">Always use for %s</string>
-    <string name="autofill__linked_addresses">Linked websites</string>
-    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
-    <string name="autofill__managed_by_organization">Managed by your organization</string>
-    <string name="autofill__remove_address_title">Remove this website?</string>
-    <string name="autofill__select_service">Select service</string>
-    <string name="autofill__skip_pin">Fill linked services without PIN</string>
-    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
-    <string name="autofill__status_off">Off</string>
-    <string name="autofill__status_on">On</string>
-    <string name="autofill__suggested">Suggested</string>
-    <string name="autofill__title">AutoFill codes</string>
-    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
-    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
+    <string name="autofill__biometry_reason">Atrakinkite, kad užpildytumėte raktą</string>
+    <string name="autofill__blocked_description">Raktų pildymą užblokavo jūsų organizacija.</string>
+    <string name="autofill__empty_description">Pridėkite paslaugą programėlėje „2FAS Auth“, kad čia galėtumėte užpildyti jos raktus.</string>
+    <string name="autofill__empty_title">Nėra paslaugų</string>
+    <string name="autofill__enable">Pildyti raktus iš „2FAS Auth“</string>
+    <string name="autofill__enable_footer">Leidžia pildyti 2FA raktus tiesiogiai naršyklėje „Safari“ ir kitose programėlėse. Tai galite įjungti arba išjungti sistemos nustatymuose.</string>
+    <string name="autofill__link_permanently">Visada naudoti su %s</string>
+    <string name="autofill__linked_addresses">Susietos svetainės</string>
+    <string name="autofill__linked_addresses_footer">Šios paslaugos raktai siūlomi šiose svetainėse.</string>
+    <string name="autofill__managed_by_organization">Tvarko jūsų organizacija</string>
+    <string name="autofill__remove_address_title">Pašalinti šią svetainę?</string>
+    <string name="autofill__select_service">Pasirinkite paslaugą</string>
+    <string name="autofill__skip_pin">Pildyti susietas paslaugas be PIN kodo</string>
+    <string name="autofill__skip_pin_footer">Su svetaine susietų paslaugų raktai užpildomi iš klaviatūros pasiūlymų, neprašant PIN kodo ar biometrinių duomenų.</string>
+    <string name="autofill__status_off">Išjungta</string>
+    <string name="autofill__status_on">Įjungta</string>
+    <string name="autofill__suggested">Rekomenduojama</string>
+    <string name="autofill__title">Automatinis raktų pildymas</string>
+    <string name="autofill__unavailable_description">Atidarykite „2FAS Auth“, kad užbaigtumėte atnaujinimą, tada bandykite dar kartą.</string>
+    <string name="autofill__unavailable_title">Reikia atidaryti „2FAS Auth“</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>

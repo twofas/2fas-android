@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: sk-SK, Slovak (Slovakia)
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:40 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:01 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">Zadajte, prosím, nový PIN</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Zadajte, prosím, svoj PIN</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">Príliš veľa pokusov. Skúste to prosím znova %s</string>
-    <string name="security__too_many_attempts_try_again_after">Príliš veľa pokusov. Skúste to prosím znova o %s minút.</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">Príliš veľa pokusov. Skúste to prosím neskôr.</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">Príliš veľa pokusov. Skúste to prosím o minútu neskôr.</string>
+    <string name="security__too_many_attempts_try_again_after">Skúste to znova o: %s</string>
     <string name="settings__backup_and_synchronization">Zálohovanie a synchronizácia</string>
     <string name="settings__choose_topic">Vyberte tému</string>
     <string name="settings__configure_mail_service_try_again">Nakonfigurovať emailovú službu a skúsiť to znova</string>
@@ -1155,27 +1149,31 @@
     <string name="backup__cloud_error_resolve_action">Vyriešiť</string>
     <string name="commons__check">Skontrolovať</string>
     <string name="autofill__add_address">Pridať webovú stránku</string>
-    <string name="autofill__address_duplicate">Na túto webovú stránku už vedie odkaz.</string>
+    <string name="autofill__address_duplicate">Táto webová stránka je už prepojená.</string>
     <string name="autofill__address_invalid">Zadajte platnú adresu webovej stránky.</string>
     <string name="autofill__address_placeholder">priklad.sk</string>
-    <string name="autofill__biometry_reason">Odomknúť pre vyplnenie kódu</string>
-    <string name="autofill__blocked_description">Vaša organizácia blokuje zadávanie kódov.</string>
-    <string name="autofill__empty_description">Pridať službu v 2FAS a vyplňte jej kódy tu.</string>
+    <string name="autofill__biometry_reason">Odomknite na vyplnenie tokenu</string>
+    <string name="autofill__blocked_description">Vypĺňanie tokenov je zablokované vašou organizáciou.</string>
+    <string name="autofill__empty_description">Pridajte službu v 2FAS Auth a vypĺňajte jej tokeny tu.</string>
     <string name="autofill__empty_title">Žiadne služby</string>
-    <string name="autofill__enable">Vyplniť kódy z 2FAS</string>
-    <string name="autofill__enable_footer">Umožňuje vám zadávať overovacie kódy priamo v prehliadači Safari a v aplikáciách. Túto funkciu môžete zapnúť alebo vypnúť v systémových nastaveniach.</string>
+    <string name="autofill__enable">Vypĺňať tokeny z 2FAS Auth</string>
+    <string name="autofill__enable_footer">Umožňuje vám vypĺňať 2FA tokeny priamo v Safari a ďalších aplikáciách. Túto funkciu môžete zapnúť alebo vypnúť v systémových nastaveniach.</string>
     <string name="autofill__link_permanently">Vždy používať pre %s</string>
     <string name="autofill__linked_addresses">Prepojené webové stránky</string>
-    <string name="autofill__linked_addresses_footer">Kódy pre túto službu sú uvedené na týchto webových stránkach.</string>
+    <string name="autofill__linked_addresses_footer">Tokeny pre túto službu sa navrhujú na týchto webových stránkach.</string>
     <string name="autofill__managed_by_organization">Spravované vašou organizáciou</string>
     <string name="autofill__remove_address_title">Odstrániť túto webovú stránku?</string>
     <string name="autofill__select_service">Vybrať službu</string>
-    <string name="autofill__skip_pin">Vyplniť prepojené služby bez PIN kódu</string>
-    <string name="autofill__skip_pin_footer">Kódy služieb prepojených s webovou stránkou sa vyplňujú pomocou návrhov z klávesnice bez toho, aby sa od vás vyžadoval PIN alebo biometrické údaje.</string>
+    <string name="autofill__skip_pin">Vypĺňať prepojené služby bez PIN kódu</string>
+    <string name="autofill__skip_pin_footer">Tokeny služieb prepojených s webovou stránkou sa vypĺňajú z návrhov klávesnice bez toho, aby sa od vás vyžadoval PIN kód alebo biometrické údaje.</string>
     <string name="autofill__status_off">Vyp</string>
     <string name="autofill__status_on">Zap</string>
     <string name="autofill__suggested">Odporúčané</string>
-    <string name="autofill__title">Kódy automatického vypĺňania</string>
-    <string name="autofill__unavailable_description">Spustite 2FAS, aby sa dokončila aktualizácia, a potom to skúste znova.</string>
-    <string name="autofill__unavailable_title">Je potrebné otvoriť 2FAS</string>
+    <string name="autofill__title">Automatické vypĺňanie tokenov</string>
+    <string name="autofill__unavailable_description">Otvorte 2FAS Auth, aby sa dokončila aktualizácia, a potom to skúste znova.</string>
+    <string name="autofill__unavailable_title">Je potrebné otvoriť 2FAS Auth</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>

@@ -1,6 +1,12 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.security.ui.biometric
 
-import android.security.keystore.KeyPermanentlyInvalidatedException
+import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.biometric.BiometricPrompt.PromptInfo
 import androidx.compose.runtime.Composable
@@ -10,19 +16,24 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.twofasapp.core.design.ktx.currentActivity
 import com.twofasapp.core.design.ktx.toastLong
+import com.twofasapp.feature.security.biometric.BiometricCipherResult
 import com.twofasapp.feature.security.biometric.BiometricKeyProvider
-import javax.crypto.Cipher
-import javax.crypto.SecretKey
+
+internal enum class BiometricDialogMode {
+    Setup,
+    Auth,
+}
 
 @Composable
-fun BiometricDialog(
+internal fun BiometricDialog(
     title: String,
     subtitle: String,
     negative: String,
-    requireKeyValidation: Boolean,
+    mode: BiometricDialogMode,
     onSuccess: () -> Unit,
     onDismiss: () -> Unit,
     onBiometricInvalidated: () -> Unit = {},
+    onBiometricUnavailable: () -> Unit = {},
     biometricKeyProvider: BiometricKeyProvider,
 ) {
     val context = LocalContext.current
@@ -40,6 +51,7 @@ fun BiometricDialog(
         .setTitle(title)
         .setSubtitle(subtitle)
         .setNegativeButtonText(negative)
+        .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
         .build()
 
     val callback = object : BiometricPrompt.AuthenticationCallback() {
@@ -50,57 +62,76 @@ fun BiometricDialog(
 
         override fun onAuthenticationFailed() {
             super.onAuthenticationFailed()
-            // Failed eg. due to wrong fingerprint
-            onDismiss()
+            // Keep the system biometric prompt open so the user can retry.
         }
 
         override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
             super.onAuthenticationError(errorCode, errString)
-            if (errorCode == 13 || errorCode == 10) {
-                // Cancel action
-                onDismiss()
-                return
+            when (errorCode) {
+                BiometricPrompt.ERROR_NEGATIVE_BUTTON,
+                BiometricPrompt.ERROR_USER_CANCELED,
+                BiometricPrompt.ERROR_CANCELED,
+                -> {
+                    if (mode == BiometricDialogMode.Setup) {
+                        biometricKeyProvider.deleteSecretKey()
+                    }
+                    onDismiss()
+                }
+
+                BiometricPrompt.ERROR_NO_BIOMETRICS -> {
+                    if (mode == BiometricDialogMode.Auth) {
+                        onBiometricInvalidated()
+                    } else {
+                        biometricKeyProvider.deleteSecretKey()
+                        onBiometricUnavailable()
+                    }
+                    onDismiss()
+                }
+
+                else -> {
+                    if (mode == BiometricDialogMode.Setup) {
+                        biometricKeyProvider.deleteSecretKey()
+                    }
+                    context.toastLong(errString.toString())
+                    onDismiss()
+                }
             }
-            context.toastLong("Error: $errString")
-            onDismiss()
         }
     }
 
     val biometricPrompt = BiometricPrompt(activity, executor, callback)
 
     LaunchedEffect(Unit) {
-        try {
-            authenticate(
-                biometricPrompt = biometricPrompt,
-                promptInfo = promptInfo,
-                secretKey = biometricKeyProvider.getSecretKey(),
-            )
-        } catch (e: KeyPermanentlyInvalidatedException) {
-            if (requireKeyValidation) {
-                onBiometricInvalidated()
-            } else {
-                biometricKeyProvider.deleteSecretKey()
+        val result = when (mode) {
+            BiometricDialogMode.Setup -> biometricKeyProvider.prepareCipherForSetup()
+            BiometricDialogMode.Auth -> biometricKeyProvider.prepareCipherForAuth()
+        }
 
-                authenticate(
-                    biometricPrompt = biometricPrompt,
-                    promptInfo = promptInfo,
-                    secretKey = biometricKeyProvider.getSecretKey(),
-                )
+        when (result) {
+            is BiometricCipherResult.Ready -> {
+                biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(result.cipher))
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
-            context.toastLong("Error: ${e.message}")
-            onDismiss()
+
+            BiometricCipherResult.Invalidated -> {
+                onBiometricInvalidated()
+                onDismiss()
+            }
+
+            BiometricCipherResult.NotEnrolled -> {
+                if (mode == BiometricDialogMode.Auth) {
+                    onBiometricInvalidated()
+                } else {
+                    onBiometricUnavailable()
+                }
+                onDismiss()
+            }
+
+            BiometricCipherResult.Unavailable,
+            BiometricCipherResult.Error,
+            -> {
+                onBiometricUnavailable()
+                onDismiss()
+            }
         }
     }
-}
-
-private fun authenticate(
-    biometricPrompt: BiometricPrompt,
-    promptInfo: PromptInfo,
-    secretKey: SecretKey,
-) {
-    val cipher = Cipher.getInstance(BiometricKeyProvider.TRANSFORMATION)
-    cipher.init(Cipher.ENCRYPT_MODE, secretKey)
-    biometricPrompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))
 }

@@ -1,8 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.security.ui.disablepin
 
 import androidx.lifecycle.ViewModel
 import com.twofasapp.common.ktx.launchScoped
 import com.twofasapp.data.session.SecurityRepository
+import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.locale.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,6 +18,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 internal class DisablePinViewModel(
     private val securityRepository: SecurityRepository,
+    private val biometricKeyProvider: BiometricKeyProvider,
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(DisablePinUiState())
@@ -45,6 +53,7 @@ internal class DisablePinViewModel(
 
             if (pin == securityRepository.getPin()) {
                 securityRepository.editPin("")
+                biometricKeyProvider.deleteSecretKey()
                 uiState.update { it.copy(finished = true) }
             } else {
                 delay(200.milliseconds)
