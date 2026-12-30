@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: el-GR, Greek (Greece)
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:40 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:00 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">Παρακαλώ εισάγετε το νέο σας PIN.</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Εισάγετε το PIN σας</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">Πάρα πολλές προσπάθειες. Παρακαλώ δοκιμάστε ξανά %s</string>
-    <string name="security__too_many_attempts_try_again_after">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά μετά από %s λεπτά.</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">Πάρα πολλές προσπάθειες. Παρακαλώ δοκιμάστε ξανά αργότερα.</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">Πάρα πολλές προσπάθειες. Δοκιμάστε μετά από ένα λεπτό</string>
+    <string name="security__too_many_attempts_try_again_after">Δοκιμάστε ξανά σε: %s</string>
     <string name="settings__backup_and_synchronization">Δημιουργία αντιγράφων ασφαλείας και συγχρονισμός</string>
     <string name="settings__choose_topic">Επιλέξτε θέμα</string>
     <string name="settings__configure_mail_service_try_again">Διαμορφώστε την υπηρεσία αλληλογραφίας και δοκιμάστε ξανά</string>
@@ -1146,30 +1140,34 @@
     <string name="backup__keys_import_unverified_title">Αυτά τα κλειδιά δεν μπορούν να ελεγχθούν</string>
     <string name="backup__keys_import_unverified_warning">Το αντίγραφο ασφαλείας σας στο iCloud προστατεύεται με κωδικό, επομένως τα κλειδιά του αρχείου δεν μπορούν να ελεγχθούν με βάση αυτό. Θα αντικαταστήσουν τα κλειδιά κρυπτογράφησης σε όλες τις συσκευές σας. Εάν δεν είναι τα κλειδιά αυτού του αντιγράφου ασφαλείας, οι άλλες συσκευές σας θα ζητήσουν ξανά τον κωδικό του αντιγράφου ασφαλείας και τα συνδεδεμένα Apple Watch θα πρέπει να συνδεθούν ξανά. Εισαγάγετε μόνο αρχείο που έχει εξαχθεί από αυτό το αντίγραφο ασφαλείας.</string>
     <string name="backup__icloud_sync_status">Κατάσταση iCloud Sync</string>
-    <string name="backup__cloud_error_resolve_action">Resolve</string>
-    <string name="commons__check">Check</string>
-    <string name="autofill__add_address">Add website</string>
-    <string name="autofill__address_duplicate">This website is already linked.</string>
-    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="backup__cloud_error_resolve_action">Επίλυση</string>
+    <string name="commons__check">Έλεγχος</string>
+    <string name="autofill__add_address">Προσθήκη ιστότοπου</string>
+    <string name="autofill__address_duplicate">Αυτός ο ιστότοπος έχει ήδη συσχετιστεί.</string>
+    <string name="autofill__address_invalid">Εισαγάγετε μια έγκυρη διεύθυνση ιστότοπου.</string>
     <string name="autofill__address_placeholder">example.com</string>
-    <string name="autofill__biometry_reason">Unlock to fill the code</string>
-    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
-    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
-    <string name="autofill__empty_title">No services</string>
-    <string name="autofill__enable">Fill codes from 2FAS</string>
-    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
-    <string name="autofill__link_permanently">Always use for %s</string>
-    <string name="autofill__linked_addresses">Linked websites</string>
-    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
-    <string name="autofill__managed_by_organization">Managed by your organization</string>
-    <string name="autofill__remove_address_title">Remove this website?</string>
-    <string name="autofill__select_service">Select service</string>
-    <string name="autofill__skip_pin">Fill linked services without PIN</string>
-    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
-    <string name="autofill__status_off">Off</string>
-    <string name="autofill__status_on">On</string>
-    <string name="autofill__suggested">Suggested</string>
-    <string name="autofill__title">AutoFill codes</string>
-    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
-    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
+    <string name="autofill__biometry_reason">Ξεκλειδώστε για να συμπληρωθεί το token</string>
+    <string name="autofill__blocked_description">Η συμπλήρωση των tokens έχει αποκλειστεί από τον οργανισμό σας.</string>
+    <string name="autofill__empty_description">Προσθέστε μια υπηρεσία στο 2FAS Auth για να συμπληρώνετε τα tokens της εδώ.</string>
+    <string name="autofill__empty_title">Δεν υπάρχουν υπηρεσίες</string>
+    <string name="autofill__enable">Συμπλήρωση tokens από το 2FAS Auth</string>
+    <string name="autofill__enable_footer">Σας επιτρέπει να συμπληρώνετε tokens 2FA απευθείας στο Safari και σε άλλες εφαρμογές. Μπορείτε να ενεργοποιήσετε ή να απενεργοποιήσετε τη λειτουργία στις ρυθμίσεις του συστήματος.</string>
+    <string name="autofill__link_permanently">Να χρησιμοποιείται πάντα για %s</string>
+    <string name="autofill__linked_addresses">Συσχετισμένοι ιστότοποι</string>
+    <string name="autofill__linked_addresses_footer">Τα tokens για αυτήν την υπηρεσία προτείνονται σε αυτούς τους ιστότοπους.</string>
+    <string name="autofill__managed_by_organization">Διαχείριση από τον οργανισμό σας</string>
+    <string name="autofill__remove_address_title">Κατάργηση αυτού του ιστότοπου;</string>
+    <string name="autofill__select_service">Επιλέξτε υπηρεσία</string>
+    <string name="autofill__skip_pin">Συμπλήρωση συσχετισμένων υπηρεσιών χωρίς PIN</string>
+    <string name="autofill__skip_pin_footer">Τα tokens για υπηρεσίες που έχουν συσχετιστεί με ιστότοπο συμπληρώνονται από τις προτάσεις του πληκτρολογίου, χωρίς να ζητούνται το PIN ή τα βιομετρικά σας στοιχεία.</string>
+    <string name="autofill__status_off">Απενεργοποιημένο</string>
+    <string name="autofill__status_on">Ενεργοποιημένο</string>
+    <string name="autofill__suggested">Προτεινόμενα</string>
+    <string name="autofill__title">Αυτόματη συμπλήρωση tokens</string>
+    <string name="autofill__unavailable_description">Ανοίξτε το 2FAS Auth για να ολοκληρωθεί η ενημέρωση και, στη συνέχεια, δοκιμάστε ξανά.</string>
+    <string name="autofill__unavailable_title">Πρέπει να ανοίξετε το 2FAS Auth</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>

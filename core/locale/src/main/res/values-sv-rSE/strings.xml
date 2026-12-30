@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: sv-SE, Swedish (Sweden)
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:40 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:00 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">Välj PIN-kod</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Ange PIN-kod</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">För många försök har gjorts. Försök igen %s.</string>
-    <string name="security__too_many_attempts_try_again_after">För många försök har gjorts. Försök igen om %s minuter.</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">För många försök har gjorts. Försök igen senare.</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">För många försök har gjorts. Försök igen om en minut.</string>
+    <string name="security__too_many_attempts_try_again_after">Försök igen om: %s</string>
     <string name="settings__backup_and_synchronization">Säkerhetskopiering och synkronisering</string>
     <string name="settings__choose_topic">Välj ämne</string>
     <string name="settings__configure_mail_service_try_again">Konfigurera e-posttjänst och försök igen</string>
@@ -1146,30 +1140,34 @@
     <string name="backup__keys_import_unverified_title">De här nycklarna kan inte kontrolleras</string>
     <string name="backup__keys_import_unverified_warning">Din iCloud-säkerhetskopia är skyddad med ett lösenord, så nycklarna i filen kan inte kontrolleras mot den. De ersätter krypteringsnycklarna på alla dina enheter. Om de inte är nycklarna för den här säkerhetskopian frågar dina andra enheter efter lösenordet för säkerhetskopian igen, och parkopplade Apple Watch-klockor måste parkopplas på nytt. Importera bara en fil som har exporterats från den här säkerhetskopian.</string>
     <string name="backup__icloud_sync_status">Status för synkning med iCloud</string>
-    <string name="backup__cloud_error_resolve_action">Resolve</string>
-    <string name="commons__check">Check</string>
-    <string name="autofill__add_address">Add website</string>
-    <string name="autofill__address_duplicate">This website is already linked.</string>
-    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="backup__cloud_error_resolve_action">Åtgärda</string>
+    <string name="commons__check">Kontrollera</string>
+    <string name="autofill__add_address">Lägg till webbplats</string>
+    <string name="autofill__address_duplicate">Den här webbplatsen är redan länkad.</string>
+    <string name="autofill__address_invalid">Ange en giltig webbadress.</string>
     <string name="autofill__address_placeholder">example.com</string>
-    <string name="autofill__biometry_reason">Unlock to fill the code</string>
-    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
-    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
-    <string name="autofill__empty_title">No services</string>
-    <string name="autofill__enable">Fill codes from 2FAS</string>
-    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
-    <string name="autofill__link_permanently">Always use for %s</string>
-    <string name="autofill__linked_addresses">Linked websites</string>
-    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
-    <string name="autofill__managed_by_organization">Managed by your organization</string>
-    <string name="autofill__remove_address_title">Remove this website?</string>
-    <string name="autofill__select_service">Select service</string>
-    <string name="autofill__skip_pin">Fill linked services without PIN</string>
-    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
-    <string name="autofill__status_off">Off</string>
-    <string name="autofill__status_on">On</string>
-    <string name="autofill__suggested">Suggested</string>
-    <string name="autofill__title">AutoFill codes</string>
-    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
-    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
+    <string name="autofill__biometry_reason">Lås upp för att fylla i koden</string>
+    <string name="autofill__blocked_description">Ifyllning av koder har blockerats av din organisation.</string>
+    <string name="autofill__empty_description">Lägg till ett konto i 2FAS Auth för att fylla i dess koder här.</string>
+    <string name="autofill__empty_title">Inga konton</string>
+    <string name="autofill__enable">Fyll i koder från 2FAS Auth</string>
+    <string name="autofill__enable_footer">Låter dig fylla i 2FA-koder direkt i Safari och andra appar. Du kan slå på eller stänga av funktionen i systeminställningarna.</string>
+    <string name="autofill__link_permanently">Använd alltid för %s</string>
+    <string name="autofill__linked_addresses">Länkade webbplatser</string>
+    <string name="autofill__linked_addresses_footer">Koder för det här kontot föreslås på dessa webbplatser.</string>
+    <string name="autofill__managed_by_organization">Hanteras av din organisation</string>
+    <string name="autofill__remove_address_title">Ta bort den här webbplatsen?</string>
+    <string name="autofill__select_service">Välj konto</string>
+    <string name="autofill__skip_pin">Fyll i länkade konton utan PIN-kod</string>
+    <string name="autofill__skip_pin_footer">Koder för konton som är länkade till en webbplats fylls i från tangentbordsförslagen utan att du behöver ange PIN-kod eller använda biometri.</string>
+    <string name="autofill__status_off">Av</string>
+    <string name="autofill__status_on">På</string>
+    <string name="autofill__suggested">Förslag</string>
+    <string name="autofill__title">Autofyll koder</string>
+    <string name="autofill__unavailable_description">Öppna 2FAS Auth för att slutföra uppdateringen och försök sedan igen.</string>
+    <string name="autofill__unavailable_title">2FAS Auth måste öppnas</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>

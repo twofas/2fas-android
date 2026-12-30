@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: zh-Hans, Simplified Chinese
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:41 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:02 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">请输入您的新 PIN 码</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">请输入您的 PIN 码</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">尝试次数过多。请重试 %s</string>
-    <string name="security__too_many_attempts_try_again_after">尝试次数过多。请在 %s 分钟后重试。</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">尝试次数过多。请稍后再试。</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">尝试次数过多。请一分钟后再试</string>
+    <string name="security__too_many_attempts_try_again_after">请在以下时间后重试：%s</string>
     <string name="settings__backup_and_synchronization">备份与同步</string>
     <string name="settings__choose_topic">选择主题</string>
     <string name="settings__configure_mail_service_try_again">配置邮件服务并重试</string>
@@ -1140,30 +1134,34 @@
     <string name="backup__keys_import_unverified_title">无法验证这些密钥</string>
     <string name="backup__keys_import_unverified_warning">您的 iCloud 备份受密码保护，因此无法验证文件中的密钥是否与其匹配。这些密钥将替换您所有设备上的加密密钥。如果它们不是此备份的密钥，您的其他设备将再次要求输入备份密码，并且已配对的 Apple Watch 需要重新配对。请仅导入从此备份导出的文件。</string>
     <string name="backup__icloud_sync_status">iCloud 同步状态</string>
-    <string name="backup__cloud_error_resolve_action">Resolve</string>
-    <string name="commons__check">Check</string>
-    <string name="autofill__add_address">Add website</string>
-    <string name="autofill__address_duplicate">This website is already linked.</string>
-    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="backup__cloud_error_resolve_action">解决</string>
+    <string name="commons__check">检查</string>
+    <string name="autofill__add_address">添加网站</string>
+    <string name="autofill__address_duplicate">此网站已关联。</string>
+    <string name="autofill__address_invalid">请输入有效的网站地址。</string>
     <string name="autofill__address_placeholder">example.com</string>
-    <string name="autofill__biometry_reason">Unlock to fill the code</string>
-    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
-    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
-    <string name="autofill__empty_title">No services</string>
-    <string name="autofill__enable">Fill codes from 2FAS</string>
-    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
-    <string name="autofill__link_permanently">Always use for %s</string>
-    <string name="autofill__linked_addresses">Linked websites</string>
-    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
-    <string name="autofill__managed_by_organization">Managed by your organization</string>
-    <string name="autofill__remove_address_title">Remove this website?</string>
-    <string name="autofill__select_service">Select service</string>
-    <string name="autofill__skip_pin">Fill linked services without PIN</string>
-    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
-    <string name="autofill__status_off">Off</string>
-    <string name="autofill__status_on">On</string>
-    <string name="autofill__suggested">Suggested</string>
-    <string name="autofill__title">AutoFill codes</string>
-    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
-    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
+    <string name="autofill__biometry_reason">解锁以填充令牌</string>
+    <string name="autofill__blocked_description">您的组织已禁止填充令牌。</string>
+    <string name="autofill__empty_description">在 2FAS Auth 中添加服务，即可在此处填充其令牌。</string>
+    <string name="autofill__empty_title">没有服务</string>
+    <string name="autofill__enable">从 2FAS Auth 填充令牌</string>
+    <string name="autofill__enable_footer">让您可以直接在 Safari 和其他应用中填充 2FA 令牌。您可以在系统设置中开启或关闭此功能。</string>
+    <string name="autofill__link_permanently">始终用于 %s</string>
+    <string name="autofill__linked_addresses">已关联的网站</string>
+    <string name="autofill__linked_addresses_footer">系统会在这些网站上建议此服务的令牌。</string>
+    <string name="autofill__managed_by_organization">由您的组织管理</string>
+    <string name="autofill__remove_address_title">删除此网站？</string>
+    <string name="autofill__select_service">选择服务</string>
+    <string name="autofill__skip_pin">无需 PIN 码即可填充已关联的服务</string>
+    <string name="autofill__skip_pin_footer">对于已关联网站的服务，其令牌将通过键盘建议填充，无需输入 PIN 码或进行生物识别。</string>
+    <string name="autofill__status_off">关闭</string>
+    <string name="autofill__status_on">开启</string>
+    <string name="autofill__suggested">建议</string>
+    <string name="autofill__title">自动填充令牌</string>
+    <string name="autofill__unavailable_description">请打开 2FAS Auth 以完成更新，然后重试。</string>
+    <string name="autofill__unavailable_title">需要打开 2FAS Auth</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>

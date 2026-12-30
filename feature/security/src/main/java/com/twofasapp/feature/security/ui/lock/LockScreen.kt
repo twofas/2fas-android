@@ -64,10 +64,7 @@ internal fun LockScreen(
         currentPinState = currentPinState,
         onPinEntered = { viewModel.pinEntered(it) },
         onBiometricsVerified = { viewModel.biometricsVerified() },
-        onBiometricsInvalidated = {
-            biometricKeyProvider.deleteSecretKey()
-            viewModel.disableBiometric()
-        },
+        onBiometricsInvalidated = { viewModel.disableBiometric() },
         biometricKeyProvider = biometricKeyProvider,
     )
 }

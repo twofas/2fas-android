@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.security.ui.pin
 
 import androidx.compose.animation.AnimatedVisibility
@@ -33,6 +39,7 @@ import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.progress.CircularProgressIndicator
 import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.feature.security.ui.biometric.BiometricDialog
+import com.twofasapp.feature.security.ui.biometric.BiometricDialogMode
 import com.twofasapp.locale.R
 
 internal sealed interface PinScreenState {
@@ -146,7 +153,7 @@ internal fun PinScreen(
                 showBiometricDialog = false
             },
             onBiometricInvalidated = { onBiometricsInvalidated() },
-            requireKeyValidation = true,
+            mode = BiometricDialogMode.Auth,
             biometricKeyProvider = biometricKeyProvider,
         )
     }

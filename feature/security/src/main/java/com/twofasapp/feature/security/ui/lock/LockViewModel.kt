@@ -12,6 +12,7 @@ import com.twofasapp.common.logger.Flog
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.domain.InvalidPinStatus
 import com.twofasapp.data.session.domain.LockMethod
+import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.feature.security.ui.pin.PinScreenState
 import com.twofasapp.locale.R
 import kotlinx.coroutines.delay
@@ -23,6 +24,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 internal class LockViewModel(
     private val securityRepository: SecurityRepository,
+    private val biometricKeyProvider: BiometricKeyProvider,
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(LockUiState())
@@ -114,8 +116,9 @@ internal class LockViewModel(
     fun disableBiometric() {
         launchScoped {
             Flog.persist(tag = "Lock", message = "Biometrics invalidated, falling back to pin")
+            biometricKeyProvider.deleteSecretKey()
             securityRepository.editLockMethod(LockMethod.Pin)
-            uiState.emit(uiState.value.copy(errorMessage = R.string.fingerprint__biometric_invalidated))
+            uiState.update { it.copy(errorMessage = R.string.fingerprint__biometric_invalidated) }
         }
     }
 

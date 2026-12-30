@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: uk-UA, Ukrainian (Ukraine)
  Exported by: rafakob
- Exported at: Tue, 29 Dec 2026 11:26:40 -0800
+ Exported at: Wed, 30 Dec 2026 10:14:00 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -123,13 +123,7 @@
     <string name="security__enter_new_pin">Введіть новий ПІН-код</string>
     <!-- security__enter_your_pin -->
     <string name="security__enter_pin">Будь ласка, введіть свій ПІН-код</string>
-    <!-- MARK: - Security -->
-    <string name="security__too_many_attempts_try_again_after_formatter">Занадто багато спроб. Будь ласка, спробуйте ще раз %s</string>
-    <string name="security__too_many_attempts_try_again_after">Занадто багато спроб. Будь ласка, спробуйте ще раз через %s хвилин.</string>
-    <!-- security__too_many_attempts_try_again_later -->
-    <string name="security__too_many_attempts_error">Занадто багато спроб. Будь ласка, спробуйте пізніше.</string>
-    <!-- security__too_many_attempts_try_again_after_one_minute -->
-    <string name="security__too_many_attempts_error_2">Занадто багато спроб. Будь ласка, спробуйте знову через одну хвилину</string>
+    <string name="security__too_many_attempts_try_again_after">Спробуйте ще раз через: %s</string>
     <string name="settings__backup_and_synchronization">Резервне копіювання та синхронізація</string>
     <string name="settings__choose_topic">Виберіть тему</string>
     <string name="settings__configure_mail_service_try_again">Налаштуйте поштовий сервіс та спробуйте знову</string>
@@ -1152,30 +1146,34 @@
     <string name="backup__keys_import_unverified_title">Ці ключі неможливо перевірити</string>
     <string name="backup__keys_import_unverified_warning">Вашу резервну копію iCloud захищено паролем, тому ключі у файлі неможливо перевірити за нею. Вони замінять ключі шифрування на всіх ваших пристроях. Якщо це не ключі цієї резервної копії, ваші інші пристрої знову запитають пароль резервної копії, а приєднані годинники Apple Watch доведеться приєднати повторно. Імпортуйте лише файл, експортований із цієї резервної копії.</string>
     <string name="backup__icloud_sync_status">Стан синхронізації iCloud</string>
-    <string name="backup__cloud_error_resolve_action">Resolve</string>
-    <string name="commons__check">Check</string>
-    <string name="autofill__add_address">Add website</string>
-    <string name="autofill__address_duplicate">This website is already linked.</string>
-    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="backup__cloud_error_resolve_action">Вирішити</string>
+    <string name="commons__check">Перевірити</string>
+    <string name="autofill__add_address">Додати вебсайт</string>
+    <string name="autofill__address_duplicate">Цей вебсайт уже пов\'язано.</string>
+    <string name="autofill__address_invalid">Введіть дійсну адресу вебсайту.</string>
     <string name="autofill__address_placeholder">example.com</string>
-    <string name="autofill__biometry_reason">Unlock to fill the code</string>
-    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
-    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
-    <string name="autofill__empty_title">No services</string>
-    <string name="autofill__enable">Fill codes from 2FAS</string>
-    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
-    <string name="autofill__link_permanently">Always use for %s</string>
-    <string name="autofill__linked_addresses">Linked websites</string>
-    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
-    <string name="autofill__managed_by_organization">Managed by your organization</string>
-    <string name="autofill__remove_address_title">Remove this website?</string>
-    <string name="autofill__select_service">Select service</string>
-    <string name="autofill__skip_pin">Fill linked services without PIN</string>
-    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
-    <string name="autofill__status_off">Off</string>
-    <string name="autofill__status_on">On</string>
-    <string name="autofill__suggested">Suggested</string>
-    <string name="autofill__title">AutoFill codes</string>
-    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
-    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
+    <string name="autofill__biometry_reason">Розблокуйте, щоб заповнити токен</string>
+    <string name="autofill__blocked_description">Заповнення токенів заблоковано вашою організацією.</string>
+    <string name="autofill__empty_description">Додайте сервіс у 2FAS Auth, щоб заповнювати його токени тут.</string>
+    <string name="autofill__empty_title">Немає сервісів</string>
+    <string name="autofill__enable">Заповнювати токени з 2FAS Auth</string>
+    <string name="autofill__enable_footer">Дозволяє заповнювати токени 2FA безпосередньо в Safari та інших додатках. Увімкнути або вимкнути цю функцію можна в системних налаштуваннях.</string>
+    <string name="autofill__link_permanently">Завжди використовувати для %s</string>
+    <string name="autofill__linked_addresses">Пов\'язані вебсайти</string>
+    <string name="autofill__linked_addresses_footer">Токени для цього сервісу пропонуються на цих вебсайтах.</string>
+    <string name="autofill__managed_by_organization">Керується вашою організацією</string>
+    <string name="autofill__remove_address_title">Видалити цей вебсайт?</string>
+    <string name="autofill__select_service">Виберіть сервіс</string>
+    <string name="autofill__skip_pin">Заповнювати пов\'язані сервіси без ПІН-коду</string>
+    <string name="autofill__skip_pin_footer">Токени для сервісів, пов\'язаних із вебсайтом, заповнюються з підказок клавіатури без запиту ПІН-коду чи біометрії.</string>
+    <string name="autofill__status_off">Вимкнено</string>
+    <string name="autofill__status_on">Увімкнено</string>
+    <string name="autofill__suggested">Запропоновані</string>
+    <string name="autofill__title">Автозаповнення токенів</string>
+    <string name="autofill__unavailable_description">Відкрийте 2FAS Auth, щоб завершити оновлення, а потім спробуйте ще раз.</string>
+    <string name="autofill__unavailable_title">Потрібно відкрити 2FAS Auth</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when no biometrics are enrolled. -->
+    <string name="settings__option_fingerprint_not_enrolled">No biometrics enrolled. Set up biometrics in your device settings to enable.</string>
+    <!-- Security screen: subtitle under disabled Biometric Lock when device has no biometric hardware. -->
+    <string name="settings__option_fingerprint_unavailable">Biometric authentication is not available on this device.</string>
 </resources>
