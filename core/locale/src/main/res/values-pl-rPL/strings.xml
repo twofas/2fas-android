@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: pl-PL, Polish (Poland)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -68,7 +68,7 @@
          commons__provided_text_too_long -->
     <string name="commons__text_long_title">Podany tekst jest za długi (maks. %d znaków)</string>
     <string name="commons__got_it">Rozumiem!</string>
-    <string name="fingerprint__verifying">Weryfikuje...</string>
+    <string name="fingerprint__verifying">Weryfikowanie...</string>
     <!-- fingerprint__setup_content -->
     <string name="fingerprint__confirm_title">Potwierdź odcisk palca, aby kontynuować.</string>
     <!-- fingerprint__use_pin -->
@@ -94,7 +94,7 @@
     <!-- introduction__not_sure -->
     <string name="introduction__what_to_do">Nie wiesz, co robić?</string>
     <!-- introduction__ga_import_description -->
-    <string name="introduction__google_authenticator_import_process">Wyeksportuj swoje tokeny z Google Authenticatora do kodu QR, korzystając z opcji \"Przenieś konta\". Następnie wykonaj zrzut ekranu (jeśli nie możesz wykonać zrzutu, wykorzystaj inne urządzenie i prześlij do mnie zdjęcie ekranu z kodem QR) i użyj opcji \"Wybierz kod QR\" poniżej. Jeśli importujesz kody z innego urządzenia, użyj opcji \"Skanuj kod QR\".</string>
+    <string name="introduction__google_authenticator_import_process">Wyeksportuj swoje tokeny z Google Authenticatora do kodu QR, korzystając z opcji \"Przenieś konta\". Następnie wykonaj zrzut ekranu (jeśli nie możesz wykonać zrzutu, wykorzystaj inne urządzenie i prześlij na to urządzenie zdjęcie ekranu z kodem QR) i użyj opcji \"Wybierz kod QR\" poniżej. Jeśli importujesz kody z innego urządzenia, użyj opcji \"Skanuj kod QR\".</string>
     <!-- introduction__choose_qr -->
     <string name="introduction__choose_qr_code">Wybierz kod QR</string>
     <!-- introduction__scan_qr -->
@@ -114,7 +114,7 @@
     <string name="permissions__open_settings">Otwórz Ustawienia</string>
     <string name="security__incorrect_PIN">Błędny PIN</string>
     <string name="security__change_pin">Zmień PIN</string>
-    <string name="security__confirm_you_are_device_owner">Potwierdź że jesteś właścicielem urządzenia</string>
+    <string name="security__confirm_you_are_device_owner">Potwierdź, że jesteś właścicielem urządzenia</string>
     <!-- security__confirm_your_new_pin -->
     <string name="security__confirm_new_pin">Potwierdź swój nowy PIN</string>
     <string name="security__create_pin">Stwórz PIN</string>
@@ -125,7 +125,7 @@
     <string name="security__enter_pin">Wprowadź swój PIN</string>
     <!-- MARK: - Security -->
     <string name="security__too_many_attempts_try_again_after_formatter">Zbyt wiele prób. Spróbuj ponownie %s</string>
-    <string name="security__too_many_attempts_try_again_after">Zbyt wiele prób. Spróbuj ponownie po %s minutach.</string>
+    <string name="security__too_many_attempts_try_again_after">Spróbuj ponownie za: %s</string>
     <!-- security__too_many_attempts_try_again_later -->
     <string name="security__too_many_attempts_error">Zbyt wiele prób. Spróbuj ponownie później.</string>
     <!-- security__too_many_attempts_try_again_after_one_minute -->
@@ -145,7 +145,7 @@
     <string name="settings__widgets">Widżety</string>
     <string name="settings__display_selected_services">Wyświetlaj wybrane serwisy na widżetach.</string>
     <!-- settings__after_you_enable_widgets -->
-    <string name="settings__widgets_title">Po włączeniu widżetów, wszystkie Twoje tokeny mogą być dostępne bez kodu PIN.\n\nCzy na pewno chcesz włączyć widżety?</string>
+    <string name="settings__widgets_title">Po włączeniu widżetów wszystkie Twoje tokeny mogą być dostępne bez kodu PIN.\n\nCzy na pewno chcesz włączyć widżety?</string>
     <string name="settings__show_next_token">Pokaż następny token</string>
     <string name="settings__see_incoming_tokens">Pokaż następny token na liście.</string>
     <string name="settings__trash">Kosz</string>
@@ -166,7 +166,7 @@
     <string name="tokens__scan_qr_code_title">Skieruj kamerę na ekran, aby zeskanować kod QR</string>
     <!-- tokens__private_key -->
     <string name="tokens__service_key">Tajny klucz</string>
-    <string name="tokens__qr_code_leads_to_app_store">Ten kod QR przeniesie cię do App Store</string>
+    <string name="tokens__qr_code_leads_to_app_store">Ten kod QR przeniesie Cię do App Store</string>
     <!-- tokens__remove_it_forever -->
     <string name="tokens__remove_forever">Usuń token</string>
     <!-- tokens__search_by_service_name_or_login -->
@@ -198,7 +198,7 @@
     <string name="tokens__remove_service_from_app">Usuń ten serwis z aplikacji 2FAS</string>
     <!-- tokens__label_one_or_two -->
     <string name="tokens__label_characters_title">Etykieta (1 lub 2 znaki):</string>
-    <string name="tokens__pick_background_color">Wybierz kolor tła:</string>
+    <string name="tokens__pick_background_color">Kolor tła:</string>
     <string name="tokens__num_added">%s dodane</string>
     <string name="tokens__next_token">Następny token: %s</string>
     <string name="tokens__next_token_title">Następny token</string>
@@ -211,7 +211,7 @@
     <string name="tokens__select_from_gallery">Wybierz z galerii</string>
     <string name="tokens__camera_is_unavailable">Kamera jest niedostępna</string>
     <!-- tokens__check_if_app_has_proper_permissions -->
-    <string name="tokens__check_app_permissions">Sprawdź czy aplikacja ma prawidłowe uprawnienia w wstawieniach systemowych</string>
+    <string name="tokens__check_app_permissions">Sprawdź, czy aplikacja ma prawidłowe uprawnienia w ustawieniach systemowych</string>
     <string name="tokens__no_qr_codes_found">Nie znaleziono kodów QR</string>
     <!-- tokens__no_correct_qr_code_had_been_found
          
@@ -228,7 +228,7 @@
     <string name="tokens__google_auth_import_subtitle">Ten kod QR umożliwia import tokenów z Google Authenticatora</string>
     <!-- A number replaces %d  -->
     <string name="tokens__google_auth_out_of_title">%1$d z %2$d</string>
-    <string name="tokens__google_auth_import_subtitle_end">tokeny zostaną zaimportowane\u0020</string>
+    <string name="tokens__google_auth_import_subtitle_end">tokeny zostaną zaimportowane</string>
     <string name="tokens__sort_by">Sortuj</string>
     <!-- tokens__sort_by_az -->
     <string name="tokens__sort_by_a_to_z">A - Z</string>
@@ -256,16 +256,16 @@
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Serwis został dodany pomyślnie. Zdecydowanie zalecamy\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">usunięcie zrzutu ekranu QR ze swojej galerii.\u0020</string>
-    <string name="tokens__gallery_advice_content_last">Jeśli ktoś przejmie ten zrzut ekranu z kodem QR, będzie mógł uzyskać twoje kody 2FA do tego serwisu.</string>
+    <string name="tokens__gallery_advice_content_middle_bold">usunięcie zrzutu ekranu QR ze swojej galerii.</string>
+    <string name="tokens__gallery_advice_content_last">\nJeśli ktoś przejmie ten zrzut ekranu z kodem QR, będzie mógł uzyskać Twoje kody 2FA do tego serwisu.</string>
     <string name="tokens__request_icon_page_title">Poproś o ikonę</string>
     <string name="tokens__request_icon_social_title">Daj nam znać na Discordzie</string>
-    <string name="tokens__request_icon_social_link">Zaloguj się na nasz serwer Discord\u0020</string>
+    <string name="tokens__request_icon_social_link">Zaloguj się na nasz serwer Discord</string>
     <string name="tokens__request_icon_social_description">i pozwól użytkownikom głosować na żądane ikony.</string>
-    <string name="tokens__request_icon_middle">albo\u0020</string>
+    <string name="tokens__request_icon_middle">albo</string>
     <string name="tokens__request_icon_provider_title">Poinformuj właściciela serwisu</string>
-    <string name="tokens__request_icon_provider_description">Możesz skorzystać z Social Mediów lub wysłać e-mail i podzielić się z nimi tym tekstem:</string>
-    <string name="tokens__request_icon_provider_message">Hej, korzystam z aplikacji 2FAS, aby zalogować się do Waszego serwisu za pomocą 2FA. Jednakże, brakuje Waszej ikony! Możecie wysłać Waszą ikonę tutaj: https://2fas.com/yb</string>
+    <string name="tokens__request_icon_provider_description">Możesz skorzystać z mediów społecznościowych lub wysłać e-mail i podzielić się z nimi tym tekstem:</string>
+    <string name="tokens__request_icon_provider_message">Hej, korzystam z aplikacji 2FAS, aby zalogować się do Waszego serwisu za pomocą 2FA. Jednakże brakuje Waszej ikony! Możecie wysłać Waszą ikonę tutaj: https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_footnote">Nie zapomnij oznaczyć oficjalnego konta firmy!</string>
     <string name="tokens__order_icon_description">Nie możesz znaleźć ikony marki w aplikacji 2FAS?</string>
@@ -279,7 +279,7 @@
     <string name="voiceover__show_service_key">Pokaż tajny klucz</string>
     <string name="voiceover__copy_service_key">Kopiuj tajny klucz</string>
     <!-- voiceover__seconds_left -->
-    <string name="voiceover__seconds_left_counter_title">Licznik z sekundami do zmiany symbolu</string>
+    <string name="voiceover__seconds_left_counter_title">Licznik z sekundami do zmiany tokenu</string>
     <string name="voiceover__delete_button">Przycisk usuń</string>
     <string name="voiceover__service_deleted">Serwis usunięty</string>
     <!-- voiceover__hidden_secret_key_use_show button -->
@@ -288,10 +288,10 @@
     <string name="voiceover__additional_info">Opis: %s</string>
     <string name="voiceover__token_tap_to_copy">Token %s. Kliknij, aby skopiować</string>
     <string name="voiceover__edit">Edytuj %s</string>
-    <string name="voiceover__service_label_with_name_and_color">Etykieta serwisowa z nazwą %1$s i kolorem %2$s</string>
+    <string name="voiceover__service_label_with_name_and_color">Etykieta serwisu z nazwą %1$s i kolorem %2$s</string>
     <string name="voiceover__service_icon">Ikona serwisu %s</string>
     <string name="voiceover__selected">Wybrane</string>
-    <string name="voiceover__not_selected">Nie wybrane</string>
+    <string name="voiceover__not_selected">Niewybrane</string>
     <string name="voiceover__badge_color">Kolor znacznika: %s</string>
     <string name="voiceover__dismissing">Odrzucanie</string>
     <string name="voiceover__secret_hint">Tylko cyfry od 2 do 9, litery. Przynajmniej 4 znaki</string>
@@ -351,7 +351,7 @@
     <string name="backup__services_merge_title">Serwisy z pliku zostaną połączone z tymi w aplikacji</string>
     <string name="backup__no_new_services_error">Albo ten plik jest pusty, albo wszystkie zawarte w nim serwisy są już dostępne w aplikacji</string>
     <string name="backup__update_required_to_import_title">Do zaimportowania zawartości tego pliku potrzebna będzie nowa wersja aplikacji. Najnowszą wersję możesz znaleźć w App Store</string>
-    <string name="backup__cant_read_file_error">Nie można odczytać tego pliku. Może być uszkodzony, lub wystąpił błąd podczas próby odczytania go. Wybierz inny plik</string>
+    <string name="backup__cant_read_file_error">Nie można odczytać tego pliku. Może być uszkodzony lub wystąpił błąd podczas próby odczytania go. Wybierz inny plik</string>
     <string name="backup__password">Hasło</string>
     <string name="backup__repeat_password">Powtórz hasło</string>
     <string name="backup__incorrect_character_error">Nieprawidłowy znak. Używaj tylko liter A-Z, a-z, cyfr i znaków specjalnych: -_/!#$%&amp;+*~@?=^.,\'(){}[]:;&lt;&gt;|.</string>
@@ -383,9 +383,9 @@
     <string name="color__orange">Pomarańczowy</string>
     <string name="color__yellow">Żółty</string>
     <string name="settings__knowledge">Baza wiedzy</string>
-    <string name="settings__support_and_share">Wspierz i udostępnij</string>
+    <string name="settings__support_and_share">Wesprzyj i udostępnij</string>
     <string name="settings__tell_a_friend">Udostępnij znajomym</string>
-    <string name="settings__write_a_review">Napisz recenzje</string>
+    <string name="settings__write_a_review">Napisz recenzję</string>
     <string name="settings__about">Informacje</string>
     <string name="settings__privacy_policy">Polityka prywatności</string>
     <string name="settings__terms_of_service">Warunki korzystania z usługi</string>
@@ -404,16 +404,16 @@
     <string name="settings__5_minutes">5 minut</string>
     <string name="settings__10_minutes">10 minut</string>
     <string name="settings__limit_of_trials">Maksymalna liczba nieudanych prób</string>
-    <string name="settings__pin_4_digits">4 cyfrowy kod</string>
-    <string name="settings__pin_6_digits">6 cyfrowy kod</string>
+    <string name="settings__pin_4_digits">4-cyfrowy kod</string>
+    <string name="settings__pin_6_digits">6-cyfrowy kod</string>
     <string name="settings__biometric_authentication">Uwierzytelnianie biometryczne</string>
     <string name="settings__donations">Darowizny</string>
     <string name="settings__donate_twofas">Wesprzyj 2FAS darowizną</string>
     <string name="new_version__new_version_title">Nowa wersja</string>
-    <string name="new_version__new_version_message_ios">Nowa wersja 2FAS jest dostępna w AppStore. Zaktualizuj teraz!</string>
+    <string name="new_version__new_version_message_ios">Nowa wersja 2FAS jest dostępna w App Store. Zaktualizuj teraz!</string>
     <string name="new_version__update_action">Zaktualizuj teraz</string>
     <!-- new_version__skip_action -->
-    <string name="new_version__skip_title">Pomiń tą wersję</string>
+    <string name="new_version__skip_title">Pomiń tę wersję</string>
     <!-- new_version__later_action -->
     <string name="new_version__update_later">Zaktualizuj później</string>
     <string name="browser__browser_extension">Rozszerzenie przeglądarki</string>
@@ -450,9 +450,9 @@
     <string name="browser__code_success_title">Token wysłany pomyślnie!</string>
     <string name="browser__code_failure">Błąd przy wysyłaniu kodu. %s</string>
     <string name="browser__deleting_paired_device_title">Usuwanie sparowanego urządzenia</string>
-    <string name="browser__deleting_paired_device_content">Czy jesteś pewny że chcesz usunąć sparowane urządzenie?</string>
+    <string name="browser__deleting_paired_device_content">Czy jesteś pewny, że chcesz usunąć sparowane urządzenie?</string>
     <string name="browser__pairing_date">Data sparowania</string>
-    <string name="browser__forget_this_browser">Zapomnij tą przeglądarkę</string>
+    <string name="browser__forget_this_browser">Zapomnij tę przeglądarkę</string>
     <!-- browser__service_is_paired_list_description -->
     <string name="browser__paired_domains_list_title">Lista sparowanych domen.</string>
     <string name="browser__deleting_extension_pairing_title">Usunąć domenę?</string>
@@ -491,7 +491,7 @@
     <string name="backup_error_unknown">Podczas synchronizacji kopii zapasowej wystąpił błąd. Uruchom ponownie aplikację i spróbuj ponownie.</string>
     <string name="backup_error_encrypt_unknown">Podczas szyfrowania kopii zapasowej wystąpił błąd. Proszę ponownie ustawić hasło.</string>
     <string name="backup_error_decrypt_unknown">Podczas odszyfrowywania kopii zapasowej wystąpił błąd. Proszę ponownie ustawić hasło.</string>
-    <string name="backup__google_drive_problem_title">Wystąpił problem z iCloud. Sprawdź ustawienia systemowe</string>
+    <string name="backup__google_drive_problem_title">Wystąpił problem z Dyskiem Google. Sprawdź ustawienia systemowe</string>
     <string name="backup_error_auth">Wystąpił problem z uprawnieniami konta Dysku Google. Spróbuj wyłączyć i włączyć synchronizację.</string>
     <string name="backup_error_no_password">Kopia zapasowa jest chroniona hasłem. Włącz ją i wprowadź swoje hasło.</string>
     <string name="backup_error_wrong_password">Kopia zapasowa jest chroniona hasłem, ale podane hasło jest nieprawidłowe. Wprowadź prawidłowe hasło.</string>
@@ -524,7 +524,7 @@
     <string name="biometric_dialog_auth_subtitle">Potwierdź swoją tożsamość</string>
     <string name="about_licenses">Licencje Open Source</string>
     <string name="externalimport_description">Wybierz aplikację z listy i postępuj zgodnie z instrukcjami.</string>
-    <string name="externalimport_select_app">Wybierz aplikacje\u0020</string>
+    <string name="externalimport_select_app">Wybierz aplikację</string>
     <string name="externalimport_google_authenticator">Google Authenticator</string>
     <string name="externalimport_aegis">Aegis</string>
     <string name="externalimport_raivo">Raivo OTP</string>
@@ -537,7 +537,7 @@
     <string name="permissions__camera_permission_description">Do skanowania kodów QR wymagane jest pozwolenie na używanie kamery. Jeśli chcesz korzystać z tej funkcji, przejdź do uprawnień aplikacji i włącz kamerę.</string>
     <string name="security__disable_pin">Wyłącz PIN</string>
     <string name="security__enter_your_new_pin">Podaj nowy %s PIN</string>
-    <string name="security__pin_error_incorrect">Błędny PIN. Spróbój ponownie.</string>
+    <string name="security__pin_error_incorrect">Błędny PIN. Spróbuj ponownie.</string>
     <string name="settings__biometrics">Biometryka</string>
     <string name="settings__support">Pomoc</string>
     <string name="settings__developer">Ustawienia Developerskie</string>
@@ -580,9 +580,9 @@
     <string name="export_backup_cta">Eksportuj</string>
     <string name="export_backup_share_cta">Udostępnij</string>
     <string name="import_backup_title">Importuj kopię zapasową z pliku</string>
-    <string name="import_backup_msg1">Zaimportujesz plik kopii zapasowej za pomocą</string>
+    <string name="import_backup_msg1">Zaimportujesz plik kopii zapasowej zawierający</string>
     <string name="import_backup_cta">Importuj</string>
-    <string name="widgets_warning_msg">Tokeny widoczne na widżecie nie są chronione przez Twój kod PIN.\n\nCzy na pewno chcesz wyświetlić swoje tokeny na widgecie?</string>
+    <string name="widgets_warning_msg">Tokeny widoczne na widżecie nie są chronione przez Twój kod PIN.\n\nCzy na pewno chcesz wyświetlić swoje tokeny na widżecie?</string>
     <string name="widgets_warning_title">OSTRZEŻENIE!</string>
     <string name="widgets_warning_cta">Tak, jestem pewny</string>
     <string name="backup_notice_title">Kopia zapasowa 2FAS</string>
@@ -590,7 +590,7 @@
     <string name="brand_empty_msg">Nie znaleziono marki</string>
     <!-- Select which services will be visible on widget: -->
     <string name="widgets_select_msg">Wybierz, które serwisy będą widoczne na widżecie:</string>
-    <string name="backup_turn_off_cta">Wyłącz synchronizacje</string>
+    <string name="backup_turn_off_cta">Wyłącz synchronizację</string>
     <string name="backup_turn_off_cancel">Anuluj</string>
     <string name="backup_settings_password_set_title">Ustaw hasło</string>
     <string name="backup_settings_delete_title">Usuń plik kopii zapasowej z Dysku Google</string>
@@ -603,12 +603,12 @@
     <!-- Scanned QR code has unsupported format. Please try again. -->
     <string name="browser__scan_error_dialog_msg_invalid_code">Zeskanowany kod QR ma nieprawidłowy format. Spróbuj ponownie.</string>
     <string name="browser__scan_error_dialog_msg_unknown">Nieznany błąd podczas skanowania kodu QR. Spróbuj ponownie.</string>
-    <string name="biometric_dialog_auth_cancel">Zaloguj się podając PIN</string>
+    <string name="biometric_dialog_auth_cancel">Zaloguj się, podając PIN</string>
     <string name="biometric_dialog_setup_title">Włącz biometrię</string>
     <string name="biometric_dialog_setup_cancel">Anuluj</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
     <string name="settings__option_fingerprint_description">Aby włączyć blokadę biometryczną, ustaw kod PIN.</string>
-    <string name="settings__block_for_footer">Wybierz na jaki czas aplikacja zostanie zablokowana.\n</string>
+    <string name="settings__block_for_footer">Wybierz, na jaki czas aplikacja zostanie zablokowana.\n</string>
     <string name="error__out_of_disk_space">Wygląda na to, że skończyło się miejsce na dysku, albo takie wydarzenie w przeszłości uszkodziło bazę danych</string>
     <string name="error__cloud_backup_newer_version">Kopia zapasowa w chmurze została zmigrowana do nowej wersji. Zaktualizuj aplikację</string>
     <string name="error__cloud_backup_encrypted_not_supported">Kopia zapasowa w chmurze jest szyfrowana. Zaktualizuj aplikację, aby obsługiwała tę funkcję</string>
@@ -623,7 +623,7 @@
     <string name="extension__not_paired_title">Ta strona internetowa nie jest sparowana</string>
     <string name="extension__not_paired_content">Otwórz aplikację i wybierz serwis dla tej domeny</string>
     <string name="extension__error_open_the_app">Otwórz aplikację i sprawdź, czy rozszerzenie przeglądarki jest prawidłowo sparowane</string>
-    <string name="extension__error_no_internet">Problem z połączniem</string>
+    <string name="extension__error_no_internet">Problem z połączeniem</string>
     <string name="extension__try_again">Spróbuj ponownie</string>
     <string name="extension__error">Błąd</string>
     <string name="extension__error_no_services">Aby rozszerzenie przeglądarki działało poprawnie, dodaj serwisy do aplikacji 2FAS</string>
@@ -631,7 +631,7 @@
     <string name="extension__deny">Odmów</string>
     <string name="settings__turn_pin_code_to_enable_faceid">Włącz autoryzację kodem PIN i Face ID, aby zapobiec nieautoryzowanemu dostępowi do Twoich tokenów na tym urządzeniu.</string>
     <string name="settings__turn_pin_code_to_enable_touchid">Włącz autoryzację kodem PIN i Touch ID, aby zapobiec nieautoryzowanemu dostępowi do Twoich tokenów na tym urządzeniu.</string>
-    <string name="settings__send_logs_error_not_exists">Podany kod jest nieprawidłowy . Sprawdź go jeszcze raz</string>
+    <string name="settings__send_logs_error_not_exists">Podany kod jest nieprawidłowy. Sprawdź go jeszcze raz</string>
     <string name="settings__send_logs_error_expired">Podany kod stracił ważność. Prosimy o kontakt ze wsparciem technicznym w celu uzyskania nowego kodu.</string>
     <string name="settings__send_logs_error_no_internet">Nie ma internetu. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="settings__send_logs_error_server">Wydaje się, że wystąpił problem z naszym serwerem. Jeśli problem nie ustąpi, prosimy o kontakt ze wsparciem technicznym.</string>
@@ -653,7 +653,7 @@
     </plurals>
     <plurals name="past_duration_minutes">
         <item quantity="one">%d minutę temu</item>
-        <item quantity="few">%d minut temu</item>
+        <item quantity="few">%d minuty temu</item>
         <item quantity="other">%d minut temu</item>
     </plurals>
     <plurals name="past_duration_hours">
@@ -668,32 +668,32 @@
     </plurals>
     <plurals name="past_duration_weeks">
         <item quantity="one">%d tydzień temu</item>
-        <item quantity="few">%d tygodni temu</item>
+        <item quantity="few">%d tygodnie temu</item>
         <item quantity="other">%d tygodni temu</item>
     </plurals>
     <plurals name="past_duration_months">
         <item quantity="one">%d miesiąc temu</item>
-        <item quantity="few">%d miesięcy temu</item>
+        <item quantity="few">%d miesiące temu</item>
         <item quantity="other">%d miesięcy temu</item>
     </plurals>
     <string name="commons__unknown_error">Wystąpił nieznany błąd! Spróbuj ponownie!</string>
     <string name="backup__export_result_success">Plik zapisany pomyślnie!</string>
     <string name="backup__share_result_failure">Nie można udostępnić pliku!</string>
     <string name="backup__enter_password_dialog_title">Wpisz hasło</string>
-    <string name="backup__remove_password_msg">Wpisz hasło zapasowe, aby potwierdzić usunięcie.</string>
-    <string name="backup__revoke_google_access_msg">Wprowadź hasło zapasowe, aby kontynuować odbieranie dostępu do Google.</string>
-    <string name="backup__synchronization_settings">Ustawienia synchronizacji\u0020</string>
+    <string name="backup__remove_password_msg">Wpisz hasło kopii zapasowej, aby potwierdzić usunięcie.</string>
+    <string name="backup__revoke_google_access_msg">Wprowadź hasło kopii zapasowej, aby kontynuować odbieranie dostępu do Google.</string>
+    <string name="backup__synchronization_settings">Ustawienia synchronizacji</string>
     <string name="backup__local_file_title">Plik lokalny</string>
     <string name="backup__drive_title">Synchronizacja z Dyskiem Google</string>
     <string name="backup__delete_file_title">Czy na pewno usunąć plik kopii zapasowej na Dysku Google?</string>
-    <string name="backup__delete_file_msg">Synchronizacja z Dyskiem Google zostanie wyłączona. Twoje tokeny pozostaną w pamięci lokalnej tego oraz innych zsynchronizowanych urządzeń. Jednocześnie aplikacja 2FAS zostanie odłączona od twojego konta Google na tym oraz innych zsynchronizowanych urządzeniach.</string>
-    <string name="backup__sync_status_waiting">Oczekiwanie na synchronizacje...</string>
+    <string name="backup__delete_file_msg">Synchronizacja z Dyskiem Google zostanie wyłączona. Twoje tokeny pozostaną w pamięci lokalnej tego oraz innych zsynchronizowanych urządzeń. Jednocześnie aplikacja 2FAS zostanie odłączona od Twojego konta Google na tym oraz innych zsynchronizowanych urządzeniach.</string>
+    <string name="backup__sync_status_waiting">Oczekiwanie na synchronizację...</string>
     <string name="backup__sync_status_progress">Synchronizowanie...</string>
     <string name="import_backup_msg1_encrypted">Zamierzasz zaimportować zaszyfrowany plik kopii zapasowej.</string>
     <string name="externalimport__choose_json_cta">Wybierz plik JSON</string>
     <string name="externalimport__aegis_msg">Wyeksportuj swoje konta z Aegis do niezaszyfrowanego pliku JSON i wczytaj go za pomocą przycisku \"Wybierz plik JSON\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
     <string name="externalimport__raivo_msg">Użyj opcji \"Eksportuj OTP do archiwum ZIP\" w Ustawieniach Raivo, zapisz plik ZIP, rozpakuj go i zaimportuj plik JSON za pomocą przycisku \"Wybierz plik JSON\".</string>
-    <string name="externalimport__no_tokens_msg">Nie ma serwisów, które mogłyby zostać zimportowane.</string>
+    <string name="externalimport__no_tokens_msg">Nie ma serwisów, które mogłyby zostać zaimportowane.</string>
     <string name="commons__try_again">Spróbuj ponownie</string>
     <string name="commons__proceed">Kontynuuj</string>
     <string name="externalimport__ga_title">Import tokenów 2FA z Google Authenticator</string>
@@ -729,7 +729,7 @@
     <string name="settings__enable_crashlytics_description">Pozwól na przesyłanie anonimowych raportów w przypadku awarii aplikacji, aby pomóc 2FAS w identyfikacji i rozwiązaniu problemów (po zmianie wymagane jest ponowne uruchomienie aplikacji).</string>
     <string name="tokens__manage_list">Zarządzaj listą</string>
     <string name="settings__appearance">Wygląd</string>
-    <string name="settings__show_next_token_desc">Pokaż następny token kilka sekund przez wygaśnięciem aktualnego tokenu.</string>
+    <string name="settings__show_next_token_desc">Pokaż następny token kilka sekund przed wygaśnięciem aktualnego tokenu.</string>
     <string name="settings__list_style">Styl listy serwisów</string>
     <string name="backup__reminder_msg">Dysk Google nie jest zsynchronizowany.</string>
     <string name="backup__reminder_cta">Ustawienia</string>
@@ -779,9 +779,9 @@
     <string name="settings__hide_tokens_title">Schowaj tokeny</string>
     <string name="settings__hide_tokens_description">Odsłoń token po kliknięciu.</string>
     <string name="browser__pair_manually_cta">Sparuj ręcznie</string>
-    <string name="browser__pair_manually_hint">Parowanie kodu</string>
+    <string name="browser__pair_manually_hint">Kod parowania</string>
     <string name="externalimport__info_authenticatorpro_title">Importuj tokeny z Authenticator Pro</string>
-    <string name="externalimport__authenticatorpro_success_msg">Ten plik tekstowy pozawala na importowanie tokenów z Authenticator Pro.</string>
+    <string name="externalimport__authenticatorpro_success_msg">Ten plik tekstowy pozwala na importowanie tokenów z Authenticator Pro.</string>
     <string name="externalimport__authenticatorpro_title">Importowanie tokenów 2FA z Authenticator Pro</string>
     <string name="externalimport__authenticatorpro_msg">Wyeksportuj swoje konta z Authenticator Pro do niezaszyfrowanego pliku tekstowego i wczytaj go za pomocą przycisku \"Wybierz plik tekstowy\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
     <string name="externalimport__authenticatorpro">Stratum (Authenticator Pro)</string>
@@ -791,28 +791,28 @@
     <string name="tokens__last_pass_import_subtitle">Ten kod QR umożliwia import tokenów z LastPass</string>
     <string name="tokens__add_with_guide">Przewodnik</string>
     <string name="guides__select_title">Przeglądaj serwisy</string>
-    <string name="guides__select_description">Wybierz serwis który chcesz sparować z aplikacją 2FAS</string>
-    <string name="guides__select_provide_guide">Czy chcesz zapewnić poradniki 2FA dla twojego serwisu?</string>
+    <string name="guides__select_description">Wybierz serwis, który chcesz sparować z aplikacją 2FAS</string>
+    <string name="guides__select_provide_guide">Czy chcesz zapewnić poradniki 2FA dla swojego serwisu?</string>
     <string name="guides__select_provide_guide_cta">Zgłoś się</string>
     <string name="color__pink">Różowy</string>
     <string name="color__brown">Brązowy</string>
     <string name="tokens__other_methods_header">Inne metody?</string>
     <string name="tokens__camera_is_unavailable_app_permission">Kamera jest niedostępna. Sprawdź uprawnienia dostępu aplikacji w Ustawieniach systemowych</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
-    <string name="tokens__camera_is_unavailable_app_permission_underline">Ustawienia systemowe</string>
+    <string name="tokens__camera_is_unavailable_app_permission_underline">Ustawieniach systemowych</string>
     <string name="commons__text_short_title">Podany tekst jest zbyt krótki (min. %d znaków)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
     <string name="tokens__add_manual_advanced_description_highlight">nie jest zalecana</string>
     <string name="guides__guide_init_title">Przewodnik 2FAS</string>
     <string name="guides__guide_title">2FAS dla %s</string>
-    <string name="guides__guide_universal_title">Uniwersalny przewodnik 2FAS</string>
+    <string name="guides__guide_universal_title">Uniwersalny przewodnik 2FA</string>
     <string name="browser__save_choice">Zapisz mój wybór</string>
     <string name="externalimport_andotp">andOTP</string>
     <string name="externalimport__andotp_title">Import tokenów 2FA z andOTP</string>
     <string name="externalimport__andotp_success_msg">Ten plik JSON umożliwia import tokenów z andOTP.</string>
     <string name="externalimport__info_andotp_title">Importuj tokeny z andOTP</string>
     <string name="externalimport__andotp_msg">Wyeksportuj swoje konta z andOTP do niezaszyfrowanego pliku JSON i wczytaj go za pomocą przycisku \"Wybierz plik JSON\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
-    <string name="introduction__backup_description">W następnym kroku zostaniesz poproszony o wybranie konta Google Drive, na którym tokeny 2FA będą bezpiecznie przechowywane.</string>
+    <string name="introduction__backup_description">W następnym kroku zostaniesz poproszony o wybranie konta Dysku Google, na którym tokeny 2FA będą bezpiecznie przechowywane.</string>
     <string name="introduction__backup_take_risk_cta">Zaryzykuję, bez kopii zapasowej</string>
     <string name="introduction__backup_success">Synchronizacja z Dyskiem Google została pomyślnie włączona!</string>
     <string name="backup__import_invalid_version">Plik kopii zapasowej, który próbujesz zaimportować, nie jest wspierany przez tę wersję aplikacji. Aplikacja obsługuje tylko pliki kopii zapasowej z wersji do %d, podczas gdy importowany plik jest z wersji %d.</string>
@@ -822,30 +822,30 @@
     <string name="introduction__backup_icloud_description">2FAS używa iCloud do bezpiecznego tworzenia kopii zapasowych i synchronizacji tokenów 2FA. Zaszyfrowane dane kopii zapasowej są przechowywane w iCloud i dostępne wyłącznie za pośrednictwem aplikacji 2FAS. Dodatkowo funkcja ta pomaga odzyskać i zsynchronizować tokeny na urządzeniach z systemem iOS.</string>
     <string name="introduction__backup_icloud_cta">Dowiedz się więcej na temat kopii zapasowej</string>
     <string name="backup__enter_password_google_drive_msg1">Wygląda na to, że plik kopii zapasowej na Dysku Google jest chroniony hasłem. Wprowadź prawidłowe hasło, aby kontynuować. Jeśli chcesz wyczyścić plik kopii zapasowej Dysku Google,</string>
-    <string name="backup__enter_password_google_drive_msg2">dotknij tutaj aby zobaczyć jak</string>
+    <string name="backup__enter_password_google_drive_msg2">dotknij tutaj, aby zobaczyć, jak</string>
     <string name="settings__preferences">Preferencje</string>
     <string name="settings__it_matters">To ważne</string>
     <string name="settings__manage_tokens">Zarządzaj tokenami</string>
     <string name="settings__info_footer">Twoje wsparcie pozwala nam rozwijać nowe funkcje i ulepszać aplikację. Dziękujemy!</string>
     <string name="settings__trash_option">Przywróć z kosza</string>
     <string name="periodic_notification_tips">Cieszymy się, że jesteś z nami w 2FAS! 🌟 Poświęć chwilę, aby odkryć przydatne porady i wskazówki 🛠️ w aplikacji dla większego bezpieczeństwa 🔒.</string>
-    <string name="periodic_notification_backup">Włącz funkcję kopii zapasowej i synchronizacji 2FAS, aby upewnić się że nigdy nie stracisz dostępu do kont, nawet jeśli zgubisz telefon - spokój ducha za jednym dotknięciem! 🔐📱</string>
+    <string name="periodic_notification_backup">Włącz funkcję kopii zapasowej i synchronizacji 2FAS, aby upewnić się, że nigdy nie stracisz dostępu do kont, nawet jeśli zgubisz telefon - spokój ducha za jednym dotknięciem! 🔐📱</string>
     <string name="periodic_notification_browser_extension">Przyśpiesz proces logowania z Rozszerzeniem Przeglądarki 2FAS! 🚀 Pobierz teraz, aby uzyskać szybsze i wygodniejsze uwierzytelnianie. 🌐✨</string>
-    <string name="periodic_notification_donate">Dziękujemy za wspieranie 2FAS! 🌟Jeśli uważasz naszą aplikację za pomocną, rozważ przekazanie darowizny, aby pomóc nam w chronieniu Twojego cyfrowego świata. Każda złotówka pomaga! 🙏💙</string>
+    <string name="periodic_notification_donate">Dziękujemy za wspieranie 2FAS! 🌟 Jeśli uważasz naszą aplikację za pomocną, rozważ przekazanie darowizny, aby pomóc nam w chronieniu Twojego cyfrowego świata. Każda złotówka pomaga! 🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
     <string name="tokens__steam">STEAM</string>
     <string name="widget__placeholder">Symbol zastępczy</string>
     <string name="widget__size_not_supported">Ten rozmiar nie jest jeszcze wspierany</string>
-    <string name="widget__settings_description">Wybierz serwisy, które chcesz wyświetlać na widżecie. Jeśli żadne serwisy nie są dostępne, upewnij się, że włączyłeś Widgety w Ustawieniach aplikacji</string>
-    <string name="widget__service_icon">Ikonka serwisu</string>
+    <string name="widget__settings_description">Wybierz serwisy, które chcesz wyświetlać na widżecie. Jeśli żadne serwisy nie są dostępne, upewnij się, że włączyłeś widżety w Ustawieniach aplikacji</string>
+    <string name="widget__service_icon">Ikona serwisu</string>
     <string name="widget__not_enabled">Funkcja widżetów nie jest włączona w Ustawieniach 2FAS</string>
     <string name="widget__not_enabled_no_services">Funkcja widżetów nie jest włączona w Ustawieniach 2FAS. Brak dostępnych serwisów do wyboru w aplikacji.</string>
     <string name="widget__no_services">W aplikacji nie ma dostępnych serwisów do wyboru</string>
-    <string name="widget__select_service_intent_description">Wybierz serwis, którą chcesz wyświetlać w widżecie 2FAS.</string>
+    <string name="widget__select_service_intent_description">Wybierz serwis, który chcesz wyświetlać w widżecie 2FAS.</string>
     <string name="widget__my_secured_account">Moje zabezpieczone konto</string>
     <string name="widget__token">Token</string>
     <string name="watch__intro">Aplikacja 2FAS na watchOS stanowi uzupełnienie aplikacji mobilnej 2FAS Auth.\n\nWyświetla ona tokeny zapisane w kopii zapasowej iCloud.</string>
-    <string name="tokens__hotp_not_supported">Usługi HOTP nie są jeszcze obsługiwane</string>
+    <string name="tokens__hotp_not_supported">Serwisy HOTP nie są jeszcze obsługiwane</string>
     <string name="tokens__favorite_services">Ulubione serwisy</string>
     <string name="security__enter_new_pin_short">Wprowadź nowy PIN</string>
     <string name="security__repeat_new_pin_short">Powtórz nowy PIN</string>
@@ -858,7 +858,7 @@
     <string name="appleWatch__installation_second_step">Upewnij się, że synchronizacja z iCloud jest włączona</string>
     <string name="appleWatch__installation_second_step_link">Przejdź do ustawień kopii zapasowej 2FAS</string>
     <string name="settings__apple_watch">Apple Watch</string>
-    <string name="widget__no_selected_services">Przytrzymaj i wybierz serwis, aby aktywować widget...</string>
+    <string name="widget__no_selected_services">Przytrzymaj i wybierz serwis, aby aktywować widżet...</string>
     <string name="widget__reveal_tokens_long_message">Odsłoń swoje tokeny 2FAS na 60 sekund</string>
     <string name="widget__reveal_tokens_short_message">Odsłoń na 60 sekund</string>
     <string name="settings__show_error_details">Pokaż szczegóły błędu</string>
@@ -875,15 +875,15 @@
     <string name="backup__watch_pairing_description">Czy chcesz sparować zegarek Apple Watch z kopią zapasową iCloud? Wprowadź nazwę urządzenia:</string>
     <string name="backup__watch_pairing_default_name">Apple Watch</string>
     <string name="backup__watch_pairing_action">Sparuj urządzenie</string>
-    <string name="backup__watch_pairing_error">Nie można sparować z Apple Watch. Upewnij się że kopia zapasowa iCloud jest włączona i zsynchronizowana przy użyciu hasła.</string>
+    <string name="backup__watch_pairing_error">Nie można sparować z Apple Watch. Upewnij się, że kopia zapasowa iCloud jest włączona i zsynchronizowana przy użyciu hasła.</string>
     <string name="backup__cloud_error_title">Błąd kopii zapasowej iCloud</string>
-    <string name="backup__cloud_error_missing_system_key_content">Nie można odszyfrować kopii zapasowej iCloud z powodu braku klucza systemowego. Sprawdź, czy pęk kluczy iCloud jest włączony i działa poprawnie.</string>
+    <string name="backup__cloud_error_missing_system_key_content">Nie można odszyfrować kopii zapasowej iCloud z powodu braku klucza systemowego. Sprawdź, czy pęk kluczy iCloud jest włączony i działa poprawnie. Jeśli masz kopię klucza systemowego użytego do utworzenia kopii zapasowej, możesz zaimportować ją ręcznie w sekcji Zaawansowane. Możesz też usunąć kopię zapasową i zacząć od nowa.</string>
     <string name="backup__cloud_error_mismatch_key_content">Nie można odszyfrować kopii zapasowej iCloud, ponieważ jest zaszyfrowana kluczem systemowym, a używasz własnego hasła. Czy chcesz przełączyć na klucz systemowy?</string>
     <string name="backup__cloud_error_new_version_content">Nie można zsynchronizować z kopią zapasową iCloud, ponieważ została ona przeniesiona do nowej wersji aplikacji. Zaktualizuj aplikację.</string>
     <string name="backup__enter_cloud_backup_password_title">Wprowadź hasło kopii zapasowej iCloud</string>
-    <string name="backup__enter_password_description">Kopia zapasowa iCloud jest zaszyfrowana twoim hasłem. Wprowadź je, aby włączyć synchronizację.</string>
+    <string name="backup__enter_password_description">Kopia zapasowa iCloud jest zaszyfrowana Twoim hasłem. Wprowadź je, aby włączyć synchronizację.</string>
     <string name="backup__enter_password_failure">Błąd! %s</string>
-    <string name="backup__enter_password_wrong_password">Nieprawidłowe hasło! Spróbuj ponownie.</string>
+    <string name="backup__enter_password_wrong_password">Nieprawidłowe hasło! Spróbuj ponownie. Sprawdź również, czy pęk kluczy iCloud jest włączony, lub zaimportuj wymagane klucze ręcznie z urządzenia, na którym utworzono tę kopię zapasową.</string>
     <string name="backup__migration_title">Trwa aktualizacja</string>
     <string name="backup__migration_subtitle">Proszę czekać...</string>
     <string name="backup__migration_description">Aktualizujemy aplikację, aby zapewnić Ci ulepszone funkcje bezpieczeństwa.</string>
@@ -892,7 +892,7 @@
     <string name="backup__encryption_select">Wybierz rodzaj szyfrowania</string>
     <string name="backup__encryption_enter_password">Wprowadź hasło</string>
     <string name="backup__encryption_change_password">Zmień hasło</string>
-    <string name="backup__encryption_password_description">Hasło służy do szyfrowania twoich danych. Jeśli je utracisz, nie będziesz w stanie odzyskać danych z kopii zapasowej iCloud.</string>
+    <string name="backup__encryption_password_description">Hasło służy do szyfrowania Twoich danych. Jeśli je utracisz, nie będziesz w stanie odzyskać danych z kopii zapasowej iCloud.</string>
     <string name="backup__encryption_change_title">Zmień rodzaj szyfrowania</string>
     <string name="backup__encryption_method_footer">Wybierz własne hasło lub szyfrowanie systemowe</string>
     <string name="backup__manage_paired_watches_title">Zarządzaj sparowanymi Watchami</string>
@@ -903,8 +903,8 @@
     <string name="backup__manage_paired_watches_title_short">Apple Watche</string>
     <string name="backup__manage_paired_watches_empty_list">Lista jest pusta. Sparuj z Apple Watch przyciskiem +</string>
     <string name="backup__manage_paired_watches_syncing">Synchronizacja kopii zapasowej...</string>
-    <string name="backup__watch_pair_title">Sparuj twój Apple Watch</string>
-    <string name="backup__watch_pair_description">Przejdź do ustawień 2FAS Backup w 2FAS Auth na iPhonie/iPadzie i do „Zarządzaj sparowanymi Apple Watch”. Ta opcja będzie widoczna, jeśli kopia zapasowa jest zsynchronizowana. Zeskanuj stamtąd kod QR.</string>
+    <string name="backup__watch_pair_title">Sparuj swój Apple Watch</string>
+    <string name="backup__watch_pair_description">Przejdź do ustawień kopii zapasowej 2FAS w 2FAS Auth na iPhonie/iPadzie i do „Zarządzaj sparowanymi Apple Watch”. Ta opcja będzie widoczna, jeśli kopia zapasowa jest zsynchronizowana. Zeskanuj stamtąd kod QR.</string>
     <string name="backup__watch_pair_qr_error">Błąd przy generowaniu kodu QR</string>
     <string name="backup__cloud_switch_system_key">Przełącz na klucz systemowy</string>
     <string name="backup__cloud_turn_backup_off">Wyłącz kopię zapasową iCloud</string>
@@ -934,7 +934,7 @@
     <string name="settings__export_options_export_qr_codes">Exportuj kody QR</string>
     <string name="settings__export_options_footer">Wybierz sposób eksportowania tokenów.</string>
     <string name="settings__import_otpauth_title">Linki OTPAuth</string>
-    <string name="settings__import_from_file">Immportuj z pliku</string>
+    <string name="settings__import_from_file">Importuj z pliku</string>
     <string name="settings__import_from_text_file">Importuj tokeny z pliku tekstowego</string>
     <string name="settings__import_from_text_file_description">Plik tekstowy powinien zawierać listę linków zaczynających się od „otpauth://”.</string>
     <string name="settings__import_contents_file">Importowanie tokenów z pliku tekstowego</string>
@@ -951,7 +951,7 @@
     <string name="transfer__export_otp_qr">Eksport tokenów jako kody QR</string>
     <string name="exportwarning__title_file">Eksport tokenów do pliku</string>
     <string name="exportwarning__cta_file">Eksportuj do pliku</string>
-    <string name="exportwarning__description_file">Zamierzasz wyeksportować wszystkie swoje tokeny 2FA do niezaszyfrowanego pliku. Każdy, kto uzyska dostęp do tego pliku, będzie mógł przejąć kontrolę nad Twoimi kontami. Przechowuj go w bezpiecznym miejscu.</string>
+    <string name="exportwarning__description_file">Zamierzasz wyeksportować wszystkie swoje tokeny 2FA wraz z ich tajnymi kluczami do niezaszyfrowanego pliku. Każdy, kto uzyska dostęp do tego pliku, będzie mógł przejąć kontrolę nad Twoimi kontami. Przechowuj go w bezpiecznym miejscu.</string>
     <string name="exportwarning__toggle">Rozumiem ryzyko</string>
     <string name="transfer__import_otpauth_file">Ogólny plik OTPAuth</string>
     <string name="exportwarning__description_qr">Zamierzasz wyeksportować wszystkie swoje tokeny 2FA do niezaszyfrowanego pliku z kodami QR w środku. Te kody QR mogą zostać użyte, aby przejąć kontrolę nad Twoimi kontami. Przechowuj je w bezpiecznym miejscu.</string>
@@ -959,13 +959,13 @@
     <string name="exportwarning__cta_qr">Eksportuj jako kody QR</string>
     <string name="commons__icloud_backup_password">Hasło kopii zapasowej iCloud</string>
     <string name="backup__manage_title">Zarządzaj kopią zapasową</string>
-    <string name="backup__password_length_error">Hasło musi mieć conajmniej %1$d-%2$d znaków.</string>
+    <string name="backup__password_length_error">Hasło musi mieć %1$d-%2$d znaków.</string>
     <string name="backup__password_characters_error">Hasło może zawierać tylko litery, cyfry, spacje i symbole.</string>
     <string name="backup__password_match_error">Hasła się nie zgadzają</string>
     <string name="backup__encryption_title">Szyfrowanie</string>
     <string name="backup__removing_password">Usuwanie hasła</string>
     <string name="backup__veryfing_password">Weryfikowanie hasła</string>
-    <string name="backup__verify_password_description">Kopia zapasowa iCloud jest zaszyfrowana twoim hasłem. Wpisz je aby wprowadzić zmiany.</string>
+    <string name="backup__verify_password_description">Kopia zapasowa iCloud jest zaszyfrowana Twoim hasłem. Wpisz je, aby wprowadzić zmiany.</string>
     <string name="backup__password_set">Hasło ustawione pomyślnie</string>
     <string name="backup__setting_password">Ustawianie hasła</string>
     <string name="backup__changing_password">Zmiana hasła</string>
@@ -973,13 +973,13 @@
     <string name="backup__change_password">Zmień hasło</string>
     <string name="backup__password_set_description">Wprowadź hasło, aby dodatkowo zabezpieczyć swoją kopię zapasową. W przypadku utraty hasła konieczne będzie usunięcie i stworzenie nowej kopii zapasowej.</string>
     <string name="backup__password_rules_description">Dozwolone są tylko litery, cyfry, spacja oraz znaki specjalne (!@#$%^&amp;*()-_).</string>
-    <string name="pass_promo_banner_title">Stworzyliśmy coś nowego dla ciebie!</string>
-    <string name="pass_promo_banner_msg">Bezpieczny i lokalny **Menedżer haseł - 2FAS Pass**, zaprojektowany do doskonałej współpracy z 2FAS Auth, aby zwiększyć bezpieczeństwo twoich danych.</string>
+    <string name="pass_promo_banner_title">Stworzyliśmy coś nowego dla Ciebie!</string>
+    <string name="pass_promo_banner_msg">Bezpieczny i lokalny **Menedżer haseł - 2FAS Pass**, zaprojektowany do doskonałej współpracy z 2FAS Auth, aby zwiększyć bezpieczeństwo Twoich danych.</string>
     <string name="pass_promo_banner_positive_cta">Idź do sklepu</string>
     <string name="pass_promo_banner_negative_cta">Nie pokazuj ponownie</string>
     <string name="appearance_dynamic_colors">Dynamiczny motyw</string>
     <string name="appearance_dynamic_colors_description">Zmieniaj motyw aplikacji dynamicznie w oparciu o tapetę.</string>
-    <string name="backup__section_note">UWAGA: Synchronizacja iCloud przechowuje klucze szyfrowania w pęku kluczy iCloud. Jeśli Pęk kluczy iCloud jest wyłączony, wyeksportuj swoje klucze ręcznie w sekcji \"Zarządzaj kopią zapasową\". W przeciwnym razie przywrócenie danych lub synchronizacja z innymi urządzeniami nie będzie możliwe.</string>
+    <string name="backup__section_note">UWAGA: Synchronizacja iCloud przechowuje klucze szyfrowania w pęku kluczy iCloud. Jeśli pęk kluczy iCloud jest wyłączony, wyeksportuj swoje klucze ręcznie w sekcji \"Zarządzaj kopią zapasową\". W przeciwnym razie przywrócenie danych lub synchronizacja z innymi urządzeniami nie będzie możliwe.</string>
     <string name="backup__keys_import_warning">Importowanie kluczy nadpisze obecne klucze szyfrowania. Czy chcesz kontynuować?</string>
     <string name="backup__key_import_system_key">Klucz systemowy</string>
     <string name="backup__keys_import_error">Import kluczy nieudany.</string>
@@ -992,7 +992,7 @@
     <string name="tokens__empty_screen_in_trash">Posiadasz **%d** serwisów w koszu.</string>
     <string name="commons__go_to_trash">Przejdź do kosza</string>
     <string name="backup__moved_to_trash_title">Status synchronizacji iCloud</string>
-    <string name="backup__moved_to_trash_message">Ostatnia synchronizacja iClouda przeniosła wszystkie twoje serwisy do kosza. Możesz przywrócić je w każdym momencie.</string>
+    <string name="backup__moved_to_trash_message">Ostatnia synchronizacja iClouda przeniosła wszystkie Twoje serwisy do kosza. Możesz przywrócić je w każdym momencie.</string>
     <string name="commons__understood">Rozumiem</string>
     <string name="introduction__backup_icloud_description_note">Jest domyślnie włączony i może zostać w każdym momencie wyłączony w ustawieniach kopii zapasowej.</string>
     <string name="introduction__call_1">Witaj w</string>
@@ -1001,15 +1001,15 @@
     <string name="login__hello_header">Witaj ponownie!</string>
     <string name="login__hello_header_1">Cześć!</string>
     <string name="login__hello_header_2">Witaj ponownie!</string>
-    <string name="login__hello_header_3">Dobrze cię znów widzieć!</string>
+    <string name="login__hello_header_3">Dobrze Cię znów widzieć!</string>
     <string name="login__hello_header_4">Hej!</string>
     <string name="tokens__empty_list_title">Dodaj pierwszy serwis</string>
     <string name="guides__request_service">Formularz</string>
     <string name="guides__step_number">Krok %d</string>
-    <string name="about__generate_logs">Wyślij logi</string>
-    <string name="about__generate_logs_alert_title">Wysłać logi?</string>
-    <string name="about__generate_logs_alert_message">Czy chcesz wysłać logi?</string>
-    <string name="about__generate_logs_alert_action">Wyślij</string>
+    <string name="about__generate_logs">Wygeneruj logi</string>
+    <string name="about__generate_logs_alert_title">Wygenerować logi?</string>
+    <string name="about__generate_logs_alert_message">Czy chcesz wygenerować logi? Może to chwilę potrwać.</string>
+    <string name="about__generate_logs_alert_action">Wygeneruj</string>
     <string name="introduction__backup_header">Kopia zapasowa</string>
     <string name="home__app_review_title">Podoba Ci się 2FAS Auth?</string>
     <string name="home__app_review_msg">Jeśli aplikacja była przydatna, poświęć chwilę, aby ją ocenić. To dla nas wielkie wsparcie!</string>
@@ -1029,7 +1029,7 @@
     <string name="settings__about_description">Wersja, licencje i informacje o aplikacji.</string>
     <string name="settings__support_description">Wsparcie techniczne 2FAS</string>
     <string name="settings__donate_description">Wesprzyj rozwój 2FAS</string>
-    <string name="shortcuts__backup_title">Nie usuwaj bez kopii zapasowej</string>
+    <string name="shortcuts__backup_title">UWAGA! Ryzyko utraty danych!</string>
     <string name="shortcuts__support_title">Wsparcie</string>
     <string name="shortcuts__pair_title">Sparuj serwis</string>
     <string name="shortcuts__search_title">Szukaj serwisu</string>
@@ -1048,7 +1048,7 @@
     <string name="externalimport__proton_title">Import tokenów 2FA z Proton Authenticator</string>
     <string name="tokens__group_use_default_name">Użyj domyślnej</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
-    <string name="externalimport__bitwarden_msg">Wyeksportuj swoje konta z Bitwarden Authenticator do pliku CSV lub JSON i wczytaj go za pomocą przycisku \"Wybierz plik JSON\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
+    <string name="externalimport__bitwarden_msg">Wyeksportuj swoje konta z Bitwarden Authenticator do niezaszyfrowanego pliku CSV lub JSON i wczytaj go za pomocą przycisku \"Wybierz plik JSON lub CSV\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
     <string name="externalimport__bitwarden_success_msg">Ten plik umożliwia import tokenów z Bitwardena.</string>
     <string name="externalimport__bitwarden_title">Import tokenów 2FA z Bitwarden Auth</string>
     <string name="externalimport__choose_json_csv_cta">Wybierz plik JSON lub CSV</string>
@@ -1060,7 +1060,7 @@
     <string name="externalimport__ente_success_msg">Ten plik umożliwia import tokenów z Ente Auth.</string>
     <string name="externalimport__ente_title">Import tokenów 2FA z Ente Auth</string>
     <string name="externalimport__onepassword_msg">Wyeksportuj swoje konta z 1Password do pliku CSV i wczytaj go za pomocą przycisku \"Wybierz plik CSV\". Pamiętaj, aby usunąć plik po pomyślnym imporcie.</string>
-    <string name="externalimport__onepassword_success_msg">Ten plik JSON umożliwia import tokenów z 1Password.</string>
+    <string name="externalimport__onepassword_success_msg">Ten plik CSV umożliwia import tokenów z 1Password.</string>
     <string name="externalimport__onepassword_title">Import tokenów 2FA z 1Password</string>
     <string name="externalimport__choose_csv_cta">Wybierz plik CSV</string>
     <string name="externalimport__info_ente_title">Importuj tokeny z Ente Auth</string>
@@ -1077,7 +1077,7 @@
     <string name="logs_empty">Brak dostępnych logów</string>
     <string name="logs_share_title">Wyślij logi</string>
     <string name="externalimport__ga_batch_title">Wykryto wiele kodów QR</string>
-    <string name="externalimport__ga_batch_msg">Twój eksport z Google Auth zawiera %1$d kodów QR. Zeskanuj je wszystkie aby zaimportować tokeny.</string>
+    <string name="externalimport__ga_batch_msg">Twój eksport z Google Auth zawiera %1$d kodów QR. Zeskanuj je wszystkie, aby zaimportować tokeny.</string>
     <string name="externalimport__ga_batch_qr_code">Kod QR %1$d z %2$d</string>
     <string name="externalimport__ga_batch_scanned">Zeskanowano · %1$d tokenów</string>
     <string name="externalimport__ga_batch_not_scanned">Jeszcze nie zeskanowano</string>
@@ -1089,4 +1089,93 @@
     <string name="externalimport__ga_batch_already_scanned">Ten kod QR został już zeskanowany</string>
     <string name="externalimport__ga_batch_different_export">Ten kod QR należy do innego eksportu</string>
     <string name="tokens__copy_token_long">Kopiuj token</string>
+    <string name="tokens__add_manual_other_settings">Inne ustawienia opcjonalne</string>
+    <string name="tokens__add_manual_service_name_placeholder">Nazwa</string>
+    <string name="tokens__add_manual_service_key_placeholder">Klucz</string>
+    <string name="tokens__edit_icon">Edytuj ikonę</string>
+    <string name="tokens__icon_editor_icon">Ikona</string>
+    <string name="tokens__icon_editor_search">Wyszukaj serwisy</string>
+    <string name="tokens__icon_editor_label_placeholder">1 lub 2 znaki</string>
+    <string name="tokens__change_icon">Zmień ikonę</string>
+    <string name="tokens__service_name_too_short">Podana nazwa jest zbyt krótka (min. %d znaków)</string>
+    <string name="tokens__service_name_too_long">Podana nazwa jest zbyt długa (max. %d znaków)</string>
+    <string name="extension__local_data_unavailable">Twoje serwisy są obecnie niedostępne. Otwórz aplikację 2FAS Auth i spróbuj ponownie.</string>
+    <string name="storage__key_lost_auto_reset">Jeśli klucz nadal nie zostanie znaleziony, dane lokalne zostaną automatycznie zresetowane. Pozostała liczba uruchomień aplikacji: %d</string>
+    <string name="storage__key_lost_msg">2FAS Auth nie może znaleźć klucza zabezpieczającego dane przechowywane na tym urządzeniu. Klucz nigdy nie opuszcza urządzenia, na którym został utworzony, więc sytuacja ta występuje zazwyczaj po przywróceniu kopii zapasowej lub przeniesieniu danych na nowe urządzenie.\n\nJeśli jest to to samo urządzenie i nie przywrócono żadnych danych, zamknij całkowicie aplikację 2FAS i uruchom ją ponownie lub zrestartuj urządzenie.\n\nJeśli wiesz, że klucz zaginął, zresetuj dane lokalne. Serwisy zsynchronizowane z iCloud zostaną pobrane ponownie; pozostałe serwisy należy zaimportować z pliku kopii zapasowej.</string>
+    <string name="storage__key_lost_title">Nie można odblokować Twoich danych</string>
+    <string name="storage__local_data_unavailable_msg">W tej chwili 2FAS Auth nie ma dostępu do klucza zabezpieczającego Twoje dane, więc Twoje serwisy nie mogą zostać wyświetlone. Twoje dane są bezpieczne i nic nie uległo zmianie.\n\nSpróbuj ponownie za chwilę. Jeśli to nie pomoże, zamknij całkowicie aplikację 2FAS i uruchom ją ponownie lub zrestartuj urządzenie.\n\nW ostateczności możesz zresetować dane lokalne. Spowoduje to usunięcie serwisów przechowywanych na tym urządzeniu. Serwisy zsynchronizowane z iCloud zostaną pobrane ponownie.</string>
+    <string name="storage__local_data_unavailable_title">Twoje dane są chwilowo niedostępne</string>
+    <string name="storage__migration_failed_msg">2FAS Auth nie mógł zaktualizować danych przechowywanych na tym urządzeniu do nowego formatu. Twoje dane nie uległy zmianie.\n\nSpróbuj ponownie lub zwolnij trochę miejsca w pamięci urządzenia i uruchom je ponownie.\n\nW ostateczności możesz zresetować dane lokalne. Spowoduje to usunięcie serwisów przechowywanych na tym urządzeniu. Serwisy zsynchronizowane z iCloud zostaną pobrane ponownie.</string>
+    <string name="storage__migration_failed_title">Nie udało się zaktualizować Twoich danych</string>
+    <string name="storage__reset_confirm_action">Resetuj</string>
+    <string name="storage__reset_confirm_msg">Wszystkie serwisy zapisane na tym urządzeniu zostaną usunięte. Tej czynności nie można cofnąć. Serwisy zsynchronizowane z iCloud zostaną pobrane ponownie.</string>
+    <string name="storage__reset_confirm_title">Zresetować dane lokalne?</string>
+    <string name="storage__reset_local_data">Zresetuj dane lokalne</string>
+    <string name="storage__still_unavailable">Nadal niedostępne. Spróbuj ponownie za chwilę.</string>
+    <string name="storage__try_again">Spróbuj ponownie</string>
+    <string name="widget__local_data_unavailable">Otwórz 2FAS Auth aby wczytać swoje serwisy</string>
+    <string name="backup__cant_create_keys_msg">Nie udało się utworzyć kluczy szyfrowania. Uruchom ponownie urządzenie. Jeśli to nie pomoże, upewnij się, że na urządzeniu jest wolne miejsce, a pęk kluczy iCloud jest włączony.</string>
+    <string name="backup__error_cant_create_keys">Nie udało się utworzyć kluczy szyfrowania</string>
+    <string name="backup__error_missing_all_keys">Brak kluczy szyfrowania kopii zapasowej iCloud</string>
+    <string name="backup__error_missing_system_key">Brak klucza systemowego kopii zapasowej iCloud</string>
+    <string name="backup__error_missing_user_key">Na tym urządzeniu wymagane jest hasło kopii zapasowej</string>
+    <string name="backup__error_unreadable_records">Nie można odczytać części danych w kopii zapasowej iCloud</string>
+    <string name="backup__unreadable_records_msg">Części danych w Twojej kopii zapasowej iCloud nie można odczytać na tym urządzeniu, dlatego kopia zapasowa została wyłączona. Nic nie zostało zmienione. Jeśli zmieniasz hasło kopii zapasowej na innym urządzeniu, poczekaj, aż zmiana się zakończy, a następnie ponownie włącz kopię zapasową. Jeśli problem będzie się powtarzał, wyczyść kopię zapasową iCloud i zacznij od nowa, korzystając z danych z tego urządzenia.</string>
+    <string name="backup__missing_key_clear_action">Wyczyść kopię zapasową</string>
+    <string name="backup__missing_key_clear_confirm_msg">Cała zawartość Twojej kopii zapasowej iCloud zostanie usunięta i zastąpiona danymi z tego urządzenia. Tej czynności nie można cofnąć.</string>
+    <string name="backup__missing_key_clear_confirm_title">Wyczyścić kopię zapasową iCloud?</string>
+    <string name="backup__missing_key_clear_failed">Nie udało się wyczyścić kopii zapasowej iCloud. Sprawdź połączenie z internetem i spróbuj ponownie. Nic nie zostało zmienione.</string>
+    <string name="backup__missing_key_clear_msg">Wyczyść kopię zapasową iCloud i zacznij od nowa, korzystając z danych z tego urządzenia.</string>
+    <string name="backup__missing_key_clear_title">Nie mam kluczy</string>
+    <string name="backup__missing_key_import_msg">Jeśli Twoje klucze szyfrowania zostały wyeksportowane do pliku, zaimportuj ten plik, aby przywrócić dostęp.</string>
+    <string name="backup__missing_key_import_title">Zaimportuj brakujące klucze</string>
+    <string name="backup__missing_key_keychain_msg">Otwórz aplikację Ustawienia, stuknij w swoje imię i nazwisko, a następnie w iCloud i upewnij się, że opcja „Hasła i pęk kluczy” jest włączona. Brakujące klucze mogą wtedy zostać ponownie zsynchronizowane automatycznie.</string>
+    <string name="backup__missing_key_keychain_title">Upewnij się, że pęk kluczy iCloud jest włączony</string>
+    <string name="backup__missing_key_password_action">Wprowadź hasło</string>
+    <string name="backup__missing_key_password_msg">Twoja kopia zapasowa iCloud jest chroniona hasłem. Wprowadź je, aby uzyskać dostęp do kopii zapasowej na tym urządzeniu.</string>
+    <string name="backup__missing_key_password_title">Wprowadź hasło kopii zapasowej</string>
+    <string name="backup__missing_key_password_wrong">To hasło nie pasuje do Twojej kopii zapasowej iCloud. Spróbuj ponownie.</string>
+    <string name="backup__missing_key_title_all">Brak kluczy szyfrowania Twojej kopii zapasowej iCloud</string>
+    <string name="backup__missing_key_title_system">Brak klucza systemowego Twojej kopii zapasowej iCloud</string>
+    <string name="backup__missing_key_title_user">Wymagane jest hasło kopii zapasowej</string>
+    <string name="backup__keys_import_wrong_keys">Za pomocą tych kluczy nie można odszyfrować Twojej kopii zapasowej iCloud – została ona zaszyfrowana innymi kluczami lub hasłem. Nic nie zostało zmienione.</string>
+    <string name="backup__missing_key_create_action">Utwórz nowy klucz</string>
+    <string name="backup__missing_key_create_confirm_msg">Jeśli inne urządzenie nadal ma obecny klucz systemowy, klucz zostanie zastąpiony również na nim, a tamto urządzenie ponownie poprosi o hasło kopii zapasowej. Klucze wcześniej wyeksportowane do pliku przestaną działać.</string>
+    <string name="backup__missing_key_create_confirm_title">Utworzyć nowy klucz systemowy?</string>
+    <string name="backup__missing_key_create_msg">Użyj tej opcji tylko wtedy, gdy żadne z Twoich pozostałych urządzeń nie ma klucza systemowego. Urządzenia te ponownie poproszą o hasło kopii zapasowej.</string>
+    <string name="backup__missing_key_create_title">Utwórz nowy klucz systemowy</string>
+    <string name="backup__missing_key_local_system_msg">Twoja kopia zapasowa iCloud jest chroniona Twoim hasłem. Bez klucza systemowego to urządzenie nie może eksportować kluczy szyfrowania ani sparować się z Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">Na tym urządzeniu brakuje klucza systemowego kopii zapasowej iCloud</string>
+    <string name="backup__encryption">Szyfrowanie:</string>
+    <string name="backup__encryption_password">Własne hasło</string>
+    <string name="backup__encryption_system_key">Klucz systemowy</string>
+    <string name="backup__keys_import_unverified_title">Nie można sprawdzić tych kluczy</string>
+    <string name="backup__keys_import_unverified_warning">Twoja kopia zapasowa iCloud jest chroniona hasłem, więc nie można sprawdzić, czy klucze z pliku do niej pasują. Zastąpią one klucze szyfrowania na wszystkich Twoich urządzeniach. Jeśli nie są to klucze tej kopii zapasowej, Twoje pozostałe urządzenia ponownie poproszą o hasło kopii zapasowej, a sparowane zegarki Apple Watch trzeba będzie sparować ponownie. Importuj tylko plik wyeksportowany z tej kopii zapasowej.</string>
+    <string name="backup__icloud_sync_status">Status synchronizacji z iCloud</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

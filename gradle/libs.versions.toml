@@ -108,6 +108,7 @@ roomRuntime = { module = "androidx.room:room-runtime", version.ref = "room" }
 securityCrypto = "androidx.security:security-crypto:1.1.0"
 sqlCipher = "net.zetetic:sqlcipher-android:4.19.0"
 timber = "com.jakewharton.timber:timber:5.0.1"
+turbine = "app.cash.turbine:turbine:1.2.1"
 workManager = "androidx.work:work-runtime-ktx:2.11.2"
 zxing = "com.google.zxing:core:3.5.4"
 
@@ -182,6 +183,13 @@ room = [
     "roomKtx",
     "roomRuntime",
     "sqlCipher",
+]
+unitTest = [
+    "junit",
+    "kotest",
+    "kotlinCoroutinesTest",
+    "mockk",
+    "turbine",
 ]
 viewModel = [
     "lifecycle",

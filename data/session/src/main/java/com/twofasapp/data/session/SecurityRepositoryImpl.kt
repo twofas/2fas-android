@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.session
 
 import com.twofasapp.common.logger.Flog
@@ -5,7 +11,6 @@ import com.twofasapp.common.storage.DataStoreOwner
 import com.twofasapp.common.storage.enumPref
 import com.twofasapp.common.storage.serializedPref
 import com.twofasapp.common.storage.stringPref
-import com.twofasapp.common.time.TimeProvider
 import com.twofasapp.data.session.domain.InvalidPinStatus
 import com.twofasapp.data.session.domain.LockMethod
 import com.twofasapp.data.session.domain.PinOptions
@@ -17,11 +22,10 @@ import com.twofasapp.data.session.mapper.asEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
-import kotlin.math.ceil
 
 internal class SecurityRepositoryImpl(
     dataStoreOwner: DataStoreOwner,
-    private val timeProvider: TimeProvider,
+    private val pinLockout: PinLockout,
 ) : SecurityRepository, DataStoreOwner by dataStoreOwner {
 
     private val lockMethod by enumPref(
@@ -98,24 +102,23 @@ internal class SecurityRepositoryImpl(
     }
 
     override fun observeInvalidPinStatus(): Flow<InvalidPinStatus> {
-        return invalidPinStatus.asFlow().map {
-            val pinOptions = pinOptions.get()
-            val timeLeftMs = it.lastAttemptSinceBootMs + pinOptions.timeout - timeProvider.systemElapsedTime()
+        return pinLockout.observe(
+            invalidPinStatusFlow = invalidPinStatus.asFlow(),
+            pinOptionsFlow = pinOptions.asFlow(),
+        )
+    }
 
-            InvalidPinStatus(
-                attempts = it.attempts,
-                lastAttemptSinceBootMs = it.lastAttemptSinceBootMs,
-                shouldBlock = when {
-                    pinOptions.trials <= 0 -> false
-                    it.attempts < pinOptions.trials -> false
-                    timeProvider.systemElapsedTime() < it.lastAttemptSinceBootMs -> false // User restarted device
-                    timeProvider.systemElapsedTime() - it.lastAttemptSinceBootMs > pinOptions.timeout -> false // Timeout elapsed
-                    else -> true
-                },
-                timeLeftMs = timeLeftMs,
-                timeLeftMin = ceil(timeLeftMs / 1000f / 60f).toInt(),
-            )
-        }
+    override suspend fun recordInvalidPinAttempt(): InvalidPinStatus {
+        val options = pinOptions.get()
+        val updated = pinLockout.nextAttempt(
+            current = invalidPinStatus.get(),
+            options = options,
+        )
+        invalidPinStatus.set(updated)
+        return pinLockout.compute(
+            status = updated,
+            options = options,
+        )
     }
 
     override suspend fun editInvalidPinStatus(invalidPinStatus: InvalidPinStatus) {

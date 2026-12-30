@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: ja-JP, Japanese (Japan)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -75,7 +75,7 @@
     <string name="fingerprint__use_pin_title">今回はPINを使用</string>
     <!-- MARK: - Introduction -->
     <string name="introduction__page_1_title">すばらしい！</string>
-    <string name="introduction__page_1_content">2FASにより、あなたのスマートフォンがオンラインサービスへの安全な認証鍵となりました。世界中で600万人以上のユーザーに信頼されています。</string>
+    <string name="introduction__page_1_content">2FASにより、あなたのスマートフォンがオンラインサービスへの安全な認証鍵となりました。世界中で1000万人以上のユーザーに信頼されています。</string>
     <string name="introduction__page_2_title">シンプル</string>
     <string name="introduction__page_2_content">2FAS をオンラインサービスとペアリングしてください。QRコードを使って数秒で2要素認証を有効にできます。</string>
     <string name="introduction__page_3_title">プライバシー</string>
@@ -199,7 +199,7 @@
     <!-- tokens__label_one_or_two -->
     <string name="tokens__label_characters_title">ラベル（1文字または2文字）:</string>
     <string name="tokens__pick_background_color">背景色を選択:</string>
-    <string name="tokens__num_added">％@ を追加しました</string>
+    <string name="tokens__num_added">%s を追加しました</string>
     <string name="tokens__next_token">次の認証コード: %s</string>
     <string name="tokens__next_token_title">次の認証コード</string>
     <string name="tokens__my_tokens">マイトークン</string>
@@ -227,7 +227,7 @@
     <string name="tokens__google_auth_import">Google Authenticatorから認証コードをインポートします</string>
     <string name="tokens__google_auth_import_subtitle">このQRコードを使用すると、Google Authenticatorから認証コードをインポートできます</string>
     <!-- A number replaces %d  -->
-    <string name="tokens__google_auth_out_of_title">%1$d 件中 %2$d 件</string>
+    <string name="tokens__google_auth_out_of_title">%1$d / %2$d</string>
     <string name="tokens__google_auth_import_subtitle_end">認証コードをインポートします。</string>
     <string name="tokens__sort_by">並べ替え</string>
     <!-- tokens__sort_by_az -->
@@ -257,12 +257,12 @@
     <string name="tokens__gallery_advice_content_first">サービスが正常に追加されました。次のことを強くお勧めします　</string>
     <!-- ADD A SPACE AFTER COMA -->
     <string name="tokens__gallery_advice_content_middle_bold">QRスクリーンショットをギャラリーから削除</string>
-    <string name="tokens__gallery_advice_content_last">\nこのQRコードのスクリーンショットが他人の手に渡ると、そのサービスの２要素認証コードが取得される可能性があります。</string>
+    <string name="tokens__gallery_advice_content_last">\nこのQRコードのスクリーンショットが他人の手に渡ると、そのサービスの2要素認証コードが取得される可能性があります。</string>
     <string name="tokens__request_icon_page_title">アイコンをリクエスト</string>
     <string name="tokens__request_icon_social_title">Discordで教える</string>
     <string name="tokens__request_icon_social_link">Discordサーバーにログイン</string>
     <string name="tokens__request_icon_social_description">ユーザーがリクエストしたアイコンに投票できるようにします。</string>
-    <string name="tokens__request_icon_middle">か</string>
+    <string name="tokens__request_icon_middle">または</string>
     <string name="tokens__request_icon_provider_title">サービスプロバイダーに知らせる</string>
     <string name="tokens__request_icon_provider_description">ソーシャル メディアやメールを使用して、このテキストを共有できます。</string>
     <string name="tokens__request_icon_provider_message">こんにちは！2FASを使用して、2要素認証であなたのサービスにログインしています。しかし、サービスのアイコンが表示されていません。こちらのリンクからアイコンを登録できます：https://2fas.com/yb</string>
@@ -285,7 +285,7 @@
     <!-- voiceover__hidden_secret_key_use_show button -->
     <string name="voiceover__reveal_hidden_secret_key_button_title">このフィールドには秘密鍵が隠されています。表示するには、[表示] ボタンを押してください。ロック画面にアプリのPINを設定している場合のみ機能します。</string>
     <string name="voiceover__service_name">サービス名: %s</string>
-    <string name="voiceover__additional_info">追加情報： ％@</string>
+    <string name="voiceover__additional_info">追加情報： %s</string>
     <string name="voiceover__token_tap_to_copy">%s の認証コード。タップしてコピー</string>
     <string name="voiceover__edit">%sを編集</string>
     <string name="voiceover__service_label_with_name_and_color">名前 %1$s と色 %2$s のサービス ラベル</string>
@@ -344,7 +344,7 @@
     <!-- backup__youre_goint_to_import_backup -->
     <string name="backup__import_other_devices">バックアップファイルをインポートします。</string>
     <string name="backup__import_file">ファイルをインポートする</string>
-    <string name="backup__choose_antother_file">他のファイルを選んでください\n</string>
+    <string name="backup__choose_antother_file">他のファイルを選んでください</string>
     <string name="backup__no_new_services">インポートするものがありません</string>
     <string name="backup__file_error">ファイルエラー！</string>
     <!-- backup__services_form_file_will_be_merged -->
@@ -357,7 +357,7 @@
     <string name="backup__incorrect_character_error">使えない文字が含まれています。アルファベットA～Z、a～zと数字、次の記号のみが使えます: -_/!#$%&amp;+*~@?=^.,\'(){}[]:;&lt;&gt;|</string>
     <string name="backup__to_short_error">指定されたフレーズが短すぎます (最小 3 文字)</string>
     <string name="backup__passwords_dont_match">パスワードが一致しません</string>
-    <string name="backup__save_and_export">保存してエクスポート\n</string>
+    <string name="backup__save_and_export">保存してエクスポート</string>
     <string name="backup__set_password_title">バックアップファイルの保護を強化するため、パスワードを設定してください</string>
     <string name="backup__enter_password_title">インポート処理を続行するには、このバックアップファイルのパスワードを入力してください</string>
     <string name="backup__backup_file_password_title">バックアップファイルにパスワードを設定</string>
@@ -397,7 +397,7 @@
     <string name="settings__face_id">Face ID</string>
     <string name="settings__touch_id">Touch ID</string>
     <!-- settings__how_many_attempts_header -->
-    <string name="settings__too_many_attempts_header">X 回の失敗後にブロック:</string>
+    <string name="settings__too_many_attempts_header">失敗した試行回数:</string>
     <string name="settings__how_many_attempts_footer">アプリをロックするまでのパスコード入力の最大試行回数を選択 (ロックアウト時間は以下で変更できます)。</string>
     <string name="settings__block_for">ロックアウト時間</string>
     <string name="settings__3_minutes">3分</string>
@@ -410,7 +410,7 @@
     <string name="settings__donations">寄付</string>
     <string name="settings__donate_twofas">2FASに寄付</string>
     <string name="new_version__new_version_title">新しいバージョン</string>
-    <string name="new_version__new_version_message_ios">2FASの新しいバージョンがAppStoreから入手できます。今すぐアップデート！</string>
+    <string name="new_version__new_version_message_ios">2FASの新しいバージョンがApp Storeから入手できます。今すぐアップデート！</string>
     <string name="new_version__update_action">今すぐ更新</string>
     <!-- new_version__skip_action -->
     <string name="new_version__skip_title">このバージョンをスキップ</string>
@@ -462,7 +462,7 @@
     <string name="browser__request_expired">リクエスト有効期限切れ</string>
     <string name="browser__2fa_token_request_title">認証コードのリクエスト</string>
     <!-- ADD A SPACE AT THE END! -->
-    <string name="browser__2fa_token_request_content">認証コードを入力:\u0020</string>
+    <string name="browser__2fa_token_request_content">次の認証コードを共有しますか:\u0020</string>
     <string name="notifications__no_notifications">通知はありません</string>
     <string name="CFBundleSpokenName">2 F A S</string>
     <string name="commons__2fas_toolbar">2FAS</string>
@@ -491,7 +491,7 @@
     <string name="backup_error_unknown">バックアップの同期中にエラーが発生しました。数分後にアプリを再起動してもう一度お試しください。</string>
     <string name="backup_error_encrypt_unknown">バックアップの暗号化中にエラーが発生しました。パスワードを再設定してください。</string>
     <string name="backup_error_decrypt_unknown">バックアップの復号中にエラーが発生しました。パスワードを再設定してください。</string>
-    <string name="backup__google_drive_problem_title">iCloudに問題が発生しました。システム設定を確認してください</string>
+    <string name="backup__google_drive_problem_title">Google Driveに問題が発生しました。システム設定を確認してください</string>
     <string name="backup_error_auth">Googleドライブのアカウント権限に問題があります。同期のオン/オフを切り替えてみてください。</string>
     <string name="backup_error_no_password">バックアップはパスワードで保護されています。オンにしてパスワードを入力してください。</string>
     <string name="backup_error_wrong_password">バックアップはパスワードで保護されていますが、指定されたパスワードが正しくありません。オンにしてパスワードを入力してください。</string>
@@ -512,7 +512,7 @@
     <string name="backup__section_description_google">推奨: Googleドライブ同期は、デバイスを紛失または破損した場合に備えて、認証コードをGoogleドライブに安全に保管します。オンにしておいてください。</string>
     <string name="backup_turn_off_title">Google ドライブの同期をオフにしますか?</string>
     <string name="backup_turn_off_msg1">認証コードはこのデバイスと Google ドライブに残りますが、同期されません。また、Google アカウントからもログアウトされます。</string>
-    <string name="backup_turn_off_msg2">注意：このデバイスの紛失や破損、またはアプリを削除した場合、認証コードを復元できなくなる可能性があります。その結果、二要素認証で保護されているオンラインアカウントにアクセスできなくなる恐れがあります。</string>
+    <string name="backup_turn_off_msg2">注意：このデバイスの紛失や破損、またはアプリを削除した場合、認証コードを復元できなくなる可能性があります。その結果、2要素認証で保護されているオンラインアカウントにアクセスできなくなる恐れがあります。</string>
     <string name="backup_settings_password_set_subtitle">Googleドライブのバックアップファイルをカスタムパスワードで保護します。</string>
     <string name="backup_settings_password_remove_title">パスワード削除</string>
     <string name="backup_settings_password_remove_subtitle">Google ドライブのバックアップ ファイルのパスワードを削除します。</string>
@@ -535,7 +535,7 @@
     <string name="errors__no_app">このリンクをサポートするアプリケーションはありません</string>
     <string name="permissions__camera_permission">カメラの権限</string>
     <string name="permissions__camera_permission_description">QR コードをスキャンするにはカメラの権限が必要です。この機能を使用する場合は、設定の「アプリ情報」の「権限」で、カメラの権限を許可してください。</string>
-    <string name="security__disable_pin">PIN無効</string>
+    <string name="security__disable_pin">PINを無効にする</string>
     <string name="security__enter_your_new_pin">新しい %s PIN を入力してください</string>
     <string name="security__pin_error_incorrect">PINが間違っています。もう一度お試しください</string>
     <string name="settings__biometrics">生体認証</string>
@@ -550,7 +550,7 @@
     <string name="tokens__copied_clipboard">認証コードをクリップボードにコピーしました！</string>
     <string name="tokens__next_copied_clipboard">次の認証コードがクリップボードにコピーされました。</string>
     <string name="tokens__do_you_really_want_to_remove_all_devices">この2要素認証サービスを完全に削除しますか？</string>
-    <string name="tokens__fab_addmanually">手動で追加\n</string>
+    <string name="tokens__fab_addmanually">手動で追加</string>
     <string name="tokens__qr_does_not_work">このQRコードは正しくありません</string>
     <!-- Could not read QR code from the image! -->
     <string name="tokens__qr_read_image_failed">画像からQRコードを読み取ることができませんでした。</string>
@@ -563,7 +563,7 @@
     <string name="tokens__service_key_invalid_characters">キーに無効な文字が含まれています</string>
     <string name="tokens__show_service_key">秘密鍵を表示</string>
     <!-- Your Service Key is protected. Please add PIN or Fingerprint lock in order to see it. -->
-    <string name="tokens__show_service_key_setup_lock">あなたの秘密鍵は保護されています。表示するには、PINまたは指紋ロックを追加してください。</string>
+    <string name="tokens__show_service_key_setup_lock">あなたの秘密鍵は保護されています。表示するには、PINまたは生体認証ロックを追加してください。</string>
     <string name="tokens__tokens_list_is_empty">サービスリストは空です</string>
     <string name="tokens__use_plus_button_to_add_tokens">「+」ボタンで新しいサービスを追加します</string>
     <string name="tokens__you_will_not_be_able_to_sign_in_to_your">%1$s の2要素認証を有効にしている限り、この認証コードがなければ%2$sのアカウントにログインすることができなくなります。\n\nこの認証コードを2FASのゴミ箱から復元することはできません。</string>
@@ -575,7 +575,7 @@
     <string name="update_app_msg">すべての機能を利用し、高いセキュリティ レベルを維持するために、2FASを最新バージョンにアップデートしてください。</string>
     <string name="delete_service_title">削除します</string>
     <!-- from your 2FAS service list.\n\nRemember, as long as you have second factor authentication turned on, you will not log in to %s account without this token. -->
-    <string name="delete_service_msg">2FASのサービス リストから選択\n\nご注意ください:%sの2要素認証をオンにしている限り、この認証コードがないとアカウントにログインできなくなります。</string>
+    <string name="delete_service_msg">2FASのサービス リストから削除します。\n\nご注意ください:%sの2要素認証をオンにしている限り、この認証コードがないとアカウントにログインできなくなります。</string>
     <string name="delete_service_cta">削除</string>
     <string name="export_backup_cta">エクスポート</string>
     <string name="export_backup_share_cta">共有</string>
@@ -590,7 +590,7 @@
     <string name="brand_empty_msg">すみません、ブランドが見つかりません</string>
     <!-- Select which services will be visible on widget: -->
     <string name="widgets_select_msg">ウィジェットに表示するサービスを選択してください</string>
-    <string name="backup_turn_off_cta">同期を無効</string>
+    <string name="backup_turn_off_cta">同期を無効にする</string>
     <string name="backup_turn_off_cancel">キャンセル</string>
     <string name="backup_settings_password_set_title">パスワードを設定</string>
     <string name="backup_settings_delete_title">バックアップファイルをGoogleドライブから削除する</string>
@@ -608,7 +608,7 @@
     <string name="biometric_dialog_setup_cancel">キャンセル</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
     <string name="settings__option_fingerprint_description">生体認証を有効にするには、PINコードを有効にする必要があります。</string>
-    <string name="settings__block_for_footer">アプリがロックされるまでの時間を設定します。</string>
+    <string name="settings__block_for_footer">アプリがロックされる時間を設定します。</string>
     <string name="error__out_of_disk_space">ディスク容量が不足しているか、以前に同様の状況でデータベースが破損したようです。</string>
     <string name="error__cloud_backup_newer_version">クラウドバックアップは新しいバージョンに移行しました。アプリを更新してください</string>
     <string name="error__cloud_backup_encrypted_not_supported">クラウドバックアップは暗号化されています。この機能を使用するにはアプリを更新してください</string>
@@ -621,7 +621,7 @@
     <string name="extension__send_question_content">%1$s は %2$s の 2FAS認証コードを要求しました</string>
     <string name="extension__error_while_sending">認証コードの送信中にエラーが発生しました</string>
     <string name="extension__not_paired_title">このウェブサイトはペアリングされていません</string>
-    <string name="extension__not_paired_content">アプリを開いてこのドメインのサービスを選択してください\n</string>
+    <string name="extension__not_paired_content">アプリを開いてこのドメインのサービスを選択してください</string>
     <string name="extension__error_open_the_app">アプリを開き、ブラウザ拡張機能が正しくペアリングされているか確認してください</string>
     <string name="extension__error_no_internet">接続に問題があります</string>
     <string name="extension__try_again">もう一度お試しください</string>
@@ -644,7 +644,7 @@
     <string name="settings__send_logs_description_edit">サポートチームから提供されたコードを入力または貼り付けてください</string>
     <string name="settings__send_logs">ログ送信</string>
     <string name="settings__recommendation">2FASの素晴らしい2要素認証アプリをチェックしよう: https://2fas.com</string>
-    <string name="settings__acknowledgements">謝辞\n\n</string>
+    <string name="settings__acknowledgements">謝辞</string>
     <string name="introduction__import_external_app">他のアプリからインポート</string>
     <plurals name="past_duration_seconds">
         <item quantity="other">ほんの少し前</item>
@@ -706,7 +706,7 @@
     <string name="backup__import_error_file_invalid">インポートしようとしたファイルは不正か壊れています。他のファイルを選択してください。</string>
     <string name="appearance__toggle_active_search">すぐに検索</string>
     <string name="appearance__active_search_description">起動時に検索を始めます</string>
-    <string name="widgets__expires_in">有効期限:\u0020</string>
+    <string name="widgets__expires_in">有効期限:</string>
     <string name="widgets__settings">ウィジェットの設定</string>
     <string name="errors__input_integer_number">入力は整数でなければなりません</string>
     <string name="errors__input_number">入力は数字でなければなりません</string>
@@ -736,7 +736,7 @@
     <string name="time_unit_seconds_short">秒</string>
     <string name="tokens__add_title">2FASとサービスをペアリング</string>
     <string name="tokens__add_description">カメラをQRコードに向けてください</string>
-    <string name="tokens__add_other_methods">\u0020他の方法</string>
+    <string name="tokens__add_other_methods">他の方法</string>
     <string name="tokens__add_enter_manual">手動で秘密鍵を入力</string>
     <string name="tokens__add_from_gallery">QRコードのスクリーンショットをアップロード</string>
     <string name="tokens__add_success_title">あと少しです！</string>
@@ -780,9 +780,9 @@
     <string name="tokens__add_with_guide">登録ガイド</string>
     <string name="guides__select_title">サービスを見る</string>
     <string name="guides__select_description">2FASとペアリングするサービスを選択</string>
-    <string name="guides__select_provide_guide">あなたのサービスを2要素認証ガイドに提供しませんか？</string>
+    <string name="guides__select_provide_guide">あなたのサービスの2要素認証ガイドを提供しませんか？</string>
     <string name="guides__select_provide_guide_cta">申し込む</string>
-    <string name="color__pink">\u0020ピンク</string>
+    <string name="color__pink">ピンク</string>
     <string name="color__brown">茶色</string>
     <string name="tokens__other_methods_header">他の方法は？</string>
     <string name="tokens__camera_is_unavailable_app_permission">カメラが使用できません。システム設定でアプリ権限を確認してください</string>
@@ -790,7 +790,7 @@
     <string name="tokens__camera_is_unavailable_app_permission_underline">システム設定</string>
     <string name="commons__text_short_title">テキストが短すぎます(最小%d文字)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
-    <string name="tokens__add_manual_advanced_description_highlight">は非推奨です</string>
+    <string name="tokens__add_manual_advanced_description_highlight">は推奨されません</string>
     <string name="guides__guide_init_title">2FASガイド</string>
     <string name="guides__guide_title">%sを2FASに登録する</string>
     <string name="guides__guide_universal_title">一般的な2要素認証ガイド</string>
@@ -819,7 +819,7 @@
     <string name="periodic_notification_tips">2FASをご利用いただきありがとうございます！🌟 アプリ内のヒントとコツ🛠️をぜひチェックして、セキュリティを強化しましょう🔒</string>
     <string name="periodic_notification_backup">2FASのバックアップと同期を有効にすると、携帯電話を紛失した場合でもロックアウトされることがなくなります。ワンタップで心に平穏を🔐📱</string>
     <string name="periodic_notification_browser_extension">2FASブラウザ拡張でログインをスピードアップ！🚀 今すぐダウンロードして、より速く、より便利な認証を🌐✨</string>
-    <string name="periodic_notification_donate">2FASをサポートしていただきありがとうございます！🌟 もし私たちのアプリがお役に立つようでしたら、あなたのデジタル世界の安全を守るために寄付をご検討ください。少しでもお役に立てれば幸いです！🙏💙</string>
+    <string name="periodic_notification_donate">2FASをサポートしていただきありがとうございます！🌟 もし私たちのアプリがお役に立つようでしたら、あなたのデジタル世界の安全を守るために寄付をご検討ください。少額でも大きな助けになります！🙏💙</string>
     <!-- DO NOT TRANSLATE! -->
     <string name="tokens__steam">STEAM</string>
     <string name="widget__placeholder">プレースホルダ</string>
@@ -832,7 +832,7 @@
     <string name="widget__select_service_intent_description">2FASのウィジェットに表示するサービスを選択</string>
     <string name="widget__my_secured_account">保護されたアカウント</string>
     <string name="widget__token">認証コード</string>
-    <string name="watch__intro">2FASのwatchOSアプリは、2FAS iOSアプリケーションのコンパニオンアプリです。iCloud同期を使用してバックアップされたサービスを表示します。\n\nすばやくアクセスするには、お気に入りのサービスに追加してください。\n\n2FASプラットフォームのさらなる改善のため、寄付をお願いします！</string>
+    <string name="watch__intro">2FASのwatchOSアプリは、2FAS Authモバイルアプリのコンパニオンアプリです。\n\niCloud同期を使用してバックアップされた認証コードを表示します。</string>
     <string name="tokens__hotp_not_supported">HOTPサービスは未サポートです</string>
     <string name="tokens__favorite_services">お気に入りサービス</string>
     <string name="security__enter_new_pin_short">新しいPINを入力</string>
@@ -847,7 +847,7 @@
     <string name="appleWatch__installation_second_step_link">2FASのバックアップ設定に移動します</string>
     <string name="settings__apple_watch">Apple Watch</string>
     <string name="widget__no_selected_services">ウィジェットを有効化するには、サービスを長押しして選択してください...</string>
-    <string name="widget__reveal_tokens_long_message">2FASのトークンを60秒間表示</string>
+    <string name="widget__reveal_tokens_long_message">2FASの認証コードを60秒間表示</string>
     <string name="widget__reveal_tokens_short_message">60秒間表示</string>
     <string name="settings__show_error_details">エラーの詳細を表示</string>
     <string name="tokens__show_qr_code">サービスのQRコード</string>
@@ -865,13 +865,13 @@
     <string name="backup__watch_pairing_action">デバイスをペアリング</string>
     <string name="backup__watch_pairing_error">Watchとペアリングできません。クラウドバックアップが有効で、パスワードを使って同期されていることを確認してください。</string>
     <string name="backup__cloud_error_title">クラウドバックアップエラー</string>
-    <string name="backup__cloud_error_missing_system_key_content">システムキーがないためクラウドバックアップは復号できません。 iCloudキーチェーン同期が有効で、正しく構成されているか確認してください。</string>
+    <string name="backup__cloud_error_missing_system_key_content">システムキーがないためクラウドバックアップは復号できません。 iCloudキーチェーン同期が有効で、正しく構成されているか確認してください。バックアップの作成に使用したシステムキーのコピーをお持ちの場合は、「詳細」セクションから手動でインポートできます。バックアップを削除して最初からやり直すこともできます。</string>
     <string name="backup__cloud_error_mismatch_key_content">クラウドバックアップはシステムキーを使って暗号化されていますが、現在はカスタムパスワードを使っているため復号できません。切り替えますか？</string>
-    <string name="backup__cloud_error_new_version_content">アプリが新しいバージョンになったためクラウドバックアップが同期できません。クラウドバックアップを使い続けるためにアプリをアップデートしてください。</string>
+    <string name="backup__cloud_error_new_version_content">クラウドバックアップが新しいバージョンのアプリに移行されたため同期できません。クラウドバックアップを使い続けるためにアプリをアップデートしてください。</string>
     <string name="backup__enter_cloud_backup_password_title">クラウドバックアップのパスワードを入力</string>
     <string name="backup__enter_password_description">iCloudバックアップはパスワードで暗号化されています。同期を有効にするにはパスワードを入力してください。</string>
     <string name="backup__enter_password_failure">失敗しました: %s</string>
-    <string name="backup__enter_password_wrong_password">パスワードが違います！やり直してください</string>
+    <string name="backup__enter_password_wrong_password">パスワードが違います！やり直してください。また、iCloudキーチェーンが有効になっているか確認するか、このバックアップを作成したデバイスから必要なキーを手動でインポートしてください。</string>
     <string name="backup__migration_title">アップグレード中です</string>
     <string name="backup__migration_subtitle">お待ちください…</string>
     <string name="backup__migration_description">新しいセキュリティ機能を追加するため、アプリをアップグレードしています。</string>
@@ -962,7 +962,7 @@
     <string name="backup__password_set_description">バックアップの中身をより強固に保護するため、パスワードを入力してください。パスワードを忘れた場合、バックアップを削除してはじめからやりなおす必要があります。</string>
     <string name="backup__password_rules_description">英数字、空白及び特殊文字 (!@#$%^&amp;*()-_) のみ使用できます。</string>
     <string name="pass_promo_banner_title">新しいアプリを作りました！</string>
-    <string name="pass_promo_banner_msg">「2FAS Pass」— 2FAS Authとの連携に最適化された、セキュアなローカルファースト・パスワードマネージャー。既存の認証アプリ（Authenticator）の使い勝手はそのままに。</string>
+    <string name="pass_promo_banner_msg">**「2FAS Pass」**— 2FAS Authとの連携に最適化された、セキュアなローカルファースト・パスワードマネージャー。既存の認証アプリ（Authenticator）の使い勝手はそのままに。</string>
     <string name="pass_promo_banner_positive_cta">ストアへ</string>
     <string name="pass_promo_banner_negative_cta">今後表示しない</string>
     <string name="appearance_dynamic_colors">ダイナミックカラー</string>
@@ -977,14 +977,14 @@
     <string name="watch__intro_step4">「ペアリングされたApple Watchを管理」を選択します。</string>
     <string name="watch__intro_step5">「＋」をタップして、次のページからQRコードをスキャンしてください。</string>
     <string name="watch__intro_step6">このウィンドウを閉じても構いません。同期には時間がかかる場合があります。</string>
-    <string name="tokens__empty_screen_in_trash">%d個のサービスがゴミ箱に入っています。</string>
+    <string name="tokens__empty_screen_in_trash">**%d**個のサービスがゴミ箱に入っています。</string>
     <string name="commons__go_to_trash">ゴミ箱に移動する</string>
     <string name="backup__moved_to_trash_title">iCloud同期結果</string>
     <string name="backup__moved_to_trash_message">最後のiCloud同期により、すべてのサービスがゴミ箱に移動されました。いつでも戻せます。</string>
     <string name="commons__understood">理解しました</string>
     <string name="introduction__backup_icloud_description_note">デフォルトで有効になっており、アプリのバックアップ設定でいつでも無効にできます。</string>
-    <string name="introduction__call_1">これだけは知っておいて</string>
-    <string name="introduction__call_2">すばらしい！</string>
+    <string name="introduction__call_1">ようこそ</string>
+    <string name="introduction__call_2">2FAS Authへ</string>
     <string name="restore__reset__title">アプリを復元する</string>
     <string name="login__hello_header">また会えましたね！</string>
     <string name="login__hello_header_1">こんにちは！</string>
@@ -1006,8 +1006,8 @@
     <string name="settings__backup_and_transfer">バックアップと転送</string>
     <string name="settings__browser_extension_header">ブラウザ拡張</string>
     <string name="settings__more">もっと</string>
-    <string name="settings__removed_items">認証コードを削除する</string>
-    <string name="settings__connected_extensions">接続済みのエクステンション</string>
+    <string name="settings__removed_items">削除した認証コード</string>
+    <string name="settings__connected_extensions">接続済みの拡張機能</string>
     <string name="settings__security_description">アプリのセキュリティとプライバシー設定を管理します</string>
     <string name="settings__appearance_description">アプリの見た目と機能をカスタマイズします</string>
     <string name="settings__removed_items_description">アプリから削除した認証コードを復元、または完全に削除します</string>
@@ -1019,7 +1019,7 @@
     <string name="settings__donate_description">2FASの開発を支援する</string>
     <string name="shortcuts__backup_title">完全バックアップせずに削除しないでください</string>
     <string name="shortcuts__support_title">サポート</string>
-    <string name="shortcuts__pair_title">ペアリング済みサービス</string>
+    <string name="shortcuts__pair_title">サービスをペアリング</string>
     <string name="shortcuts__search_title">サービスを検索</string>
     <string name="tokens__empty_screen_trashed_title">サービスをお探しですか？</string>
     <string name="settings__trash_selected">%d件を選択中</string>
@@ -1028,19 +1028,19 @@
     <string name="settings__list_style_option_large">大</string>
     <string name="commons__select">選択</string>
     <string name="commons__clear">クリア</string>
-    <string name="tokens__service_autodetected_title">利用可能なサービスの種類: %s</string>
+    <string name="tokens__service_autodetected_title">推定されるサービスの種類: %s</string>
     <string name="externalimport_proton">Proton Authenticator</string>
     <string name="externalimport__info_proton_title">Proton Authenticatorから認証コードをインポートする</string>
     <string name="externalimport__proton_msg">Proton Authenticatorからアカウント情報をJSONファイルにエクスポートし、「JSONファイルを選択」ボタンを使用してアップロードしてください。インポートが完了したら、必ずファイルを削除してください。</string>
-    <string name="externalimport__proton_success_msg">このJSONファイルを使うと、Proton Authenticatorから認証キーをインポートできます。</string>
+    <string name="externalimport__proton_success_msg">このJSONファイルを使うと、Proton Authenticatorから認証コードをインポートできます。</string>
     <string name="externalimport__proton_title">Proton Authenticatorアプリから認証コードをインポートする</string>
     <string name="tokens__group_use_default_name">デフォルトを使う</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
-    <string name="externalimport__bitwarden_msg">Bitwarden パスワードマネージャーから、アカウント情報を暗号化されていないJSONまたはCSVファイルにエクスポートし、「ファイルを選択」ボタンを使用してアップロードしてください。インポートが完了したら、必ずファイルを削除してください。</string>
+    <string name="externalimport__bitwarden_msg">Bitwarden Authenticatorから、アカウント情報を暗号化されていないJSONまたはCSVファイルにエクスポートし、「ファイルを選択」ボタンを使用してアップロードしてください。インポートが完了したら、必ずファイルを削除してください。</string>
     <string name="externalimport__bitwarden_success_msg">このファイルを使うと、Bitwardenから認証コードをインポートできます。</string>
-    <string name="externalimport__bitwarden_title">Bitwardenから認証キーをインポートする</string>
+    <string name="externalimport__bitwarden_title">Bitwardenから認証コードをインポートする</string>
     <string name="externalimport__choose_json_csv_cta">JSONかCSVファイルを選択する</string>
-    <string name="externalimport__info_bitwarden_title">Bitwardenから認証キーをインポートする</string>
+    <string name="externalimport__info_bitwarden_title">Bitwardenから認証コードをインポートする</string>
     <string name="browser__request_source_description_ios">%s の 2FA認証コードが要求されました。認証するサービスを選択し、このドメインとともに保存してください。</string>
     <string name="externalimport_ente">Ente Auth</string>
     <string name="externalimport_onepassword">1Password</string>
@@ -1077,4 +1077,93 @@
     <string name="externalimport__ga_batch_already_scanned">このQRコードはすでにスキャンされています</string>
     <string name="externalimport__ga_batch_different_export">このQRコードは別のエクスポートのものです</string>
     <string name="tokens__copy_token_long">認証コードをコピー</string>
+    <string name="tokens__add_manual_other_settings">その他のオプション設定</string>
+    <string name="tokens__add_manual_service_name_placeholder">名前</string>
+    <string name="tokens__add_manual_service_key_placeholder">キー</string>
+    <string name="tokens__edit_icon">アイコン編集</string>
+    <string name="tokens__icon_editor_icon">アイコン</string>
+    <string name="tokens__icon_editor_search">サービス検索</string>
+    <string name="tokens__icon_editor_label_placeholder">1文字か2文字</string>
+    <string name="tokens__change_icon">アイコン変更</string>
+    <string name="tokens__service_name_too_short">入力された名前が短すぎます(最低 %d 文字)</string>
+    <string name="tokens__service_name_too_long">入力された名前が長すぎます(最大 %d 文字)</string>
+    <string name="extension__local_data_unavailable">現在、サービスを利用できません。2FAS Authを開いてもう一度お試しください。</string>
+    <string name="storage__key_lost_auto_reset">キーが見つからない状態が続く場合、ローカルデータは自動的にリセットされます。リセットまでの残りのアプリ起動回数：%d</string>
+    <string name="storage__key_lost_msg">2FAS Authは、このデバイスに保存されているデータを保護するキーを見つけられません。キーは作成されたデバイスの外に出ることはないため、通常この問題はバックアップを復元した後や新しいデバイスに移行した後に発生します。\n\n同じデバイスで何も復元していない場合は、2FASを完全に終了してからもう一度開くか、デバイスを再起動してください。現時点では何も削除されません。\n\nキーが失われたことが分かっている場合は、ローカルデータをリセットしてください。iCloudと同期されたサービスは再度ダウンロードされます。その他のサービスはバックアップファイルからインポートする必要があります。</string>
+    <string name="storage__key_lost_title">データのロックを解除できません</string>
+    <string name="storage__local_data_unavailable_msg">2FAS Authは現在、データを保護するキーにアクセスできないため、サービスを表示できません。データは安全で、何も変更されていません。\n\nしばらくしてからもう一度お試しください。解決しない場合は、2FASを完全に終了してからもう一度開くか、デバイスを再起動してください。\n\nそれでも解決しない場合は、ローカルデータをリセットできます。これにより、このデバイスに保存されているサービスが削除されます。iCloudと同期されたサービスは再度ダウンロードされます。</string>
+    <string name="storage__local_data_unavailable_title">データが一時的に利用できません</string>
+    <string name="storage__migration_failed_msg">2FAS Authは、このデバイスに保存されているデータを新しい形式に更新できませんでした。データは変更されていません。\n\nもう一度お試しください。それでも失敗する場合は、ストレージの空き容量を増やしてデバイスを再起動してください。\n\n最終手段として、ローカルデータをリセットできます。これにより、このデバイスに保存されているサービスが削除されます。iCloudと同期されたサービスは再度ダウンロードされます。</string>
+    <string name="storage__migration_failed_title">データを更新できませんでした</string>
+    <string name="storage__reset_confirm_action">リセット</string>
+    <string name="storage__reset_confirm_msg">このデバイスに保存されているすべてのサービスが削除されます。この操作は元に戻せません。iCloudと同期されたサービスは再度ダウンロードされます。</string>
+    <string name="storage__reset_confirm_title">ローカルデータをリセットしますか？</string>
+    <string name="storage__reset_local_data">ローカルデータをリセット</string>
+    <string name="storage__still_unavailable">まだ利用できません。しばらくしてからもう一度お試しください。</string>
+    <string name="storage__try_again">再試行</string>
+    <string name="widget__local_data_unavailable">2FAS Authを開いてサービスを読み込む</string>
+    <string name="backup__cant_create_keys_msg">暗号化キーを作成できませんでした。デバイスを再起動してください。それでも解決しない場合は、デバイスに十分な空き容量があり、iCloudキーチェーンがオンになっていることを確認してください。</string>
+    <string name="backup__error_cant_create_keys">暗号化キーを作成できませんでした</string>
+    <string name="backup__error_missing_all_keys">iCloudバックアップの暗号化キーがありません</string>
+    <string name="backup__error_missing_system_key">iCloudバックアップのシステムキーがありません</string>
+    <string name="backup__error_missing_user_key">このデバイスではバックアップのパスワードが必要です</string>
+    <string name="backup__error_unreadable_records">iCloudバックアップの一部のデータを読み取れません</string>
+    <string name="backup__unreadable_records_msg">iCloudバックアップの一部のデータをこのデバイスで読み取れないため、バックアップをオフにしました。何も変更されていません。別のデバイスでバックアップのパスワードを変更している場合は、完了するまで待ってから、バックアップをもう一度オンにしてください。この問題が続く場合は、iCloudバックアップを消去し、このデバイスのデータを使ってやり直してください。</string>
+    <string name="backup__missing_key_clear_action">バックアップを消去</string>
+    <string name="backup__missing_key_clear_confirm_msg">iCloudバックアップの内容はすべて削除され、このデバイスのデータに置き換えられます。この操作は元に戻せません。</string>
+    <string name="backup__missing_key_clear_confirm_title">iCloudバックアップを消去しますか？</string>
+    <string name="backup__missing_key_clear_failed">iCloudバックアップを消去できませんでした。インターネット接続を確認して、もう一度お試しください。何も変更されていません。</string>
+    <string name="backup__missing_key_clear_msg">iCloudバックアップを消去し、このデバイスのデータを使ってやり直します。</string>
+    <string name="backup__missing_key_clear_title">キーが手元にない</string>
+    <string name="backup__missing_key_import_msg">暗号化キーをファイルにエクスポートしていた場合は、そのファイルをインポートしてアクセスを復元してください。</string>
+    <string name="backup__missing_key_import_title">不足しているキーをインポート</string>
+    <string name="backup__missing_key_keychain_msg">「設定」アプリを開き、ご自分の名前、「iCloud」の順にタップして、「パスワードとキーチェーン」がオンになっていることを確認してください。不足しているキーが自動的に再同期される場合があります。</string>
+    <string name="backup__missing_key_keychain_title">iCloudキーチェーンがオンか確認</string>
+    <string name="backup__missing_key_password_action">パスワードを入力</string>
+    <string name="backup__missing_key_password_msg">iCloudバックアップはパスワードで保護されています。このデバイスでバックアップにアクセスするには、パスワードを入力してください。</string>
+    <string name="backup__missing_key_password_title">バックアップのパスワードを入力</string>
+    <string name="backup__missing_key_password_wrong">このパスワードはiCloudバックアップと一致しません。もう一度お試しください。</string>
+    <string name="backup__missing_key_title_all">iCloudバックアップの暗号化キーが見つかりません</string>
+    <string name="backup__missing_key_title_system">iCloudバックアップのシステムキーが見つかりません</string>
+    <string name="backup__missing_key_title_user">バックアップのパスワードが必要です</string>
+    <string name="backup__keys_import_wrong_keys">これらのキーではiCloudバックアップを復号できません。バックアップは別のキーまたはパスワードで暗号化されています。何も変更されていません。</string>
+    <string name="backup__missing_key_create_action">新しいキーを作成</string>
+    <string name="backup__missing_key_create_confirm_msg">現在のシステムキーが別のデバイスに残っている場合、そのデバイスのキーも置き換えられ、そのデバイスではバックアップのパスワードを再度求められます。以前ファイルにエクスポートしたキーは使用できなくなります。</string>
+    <string name="backup__missing_key_create_confirm_title">新しいシステムキーを作成しますか？</string>
+    <string name="backup__missing_key_create_msg">ほかのどのデバイスにもシステムキーがない場合にのみ使用してください。ほかのデバイスでは、バックアップのパスワードを再度求められます。</string>
+    <string name="backup__missing_key_create_title">新しいシステムキーを作成</string>
+    <string name="backup__missing_key_local_system_msg">iCloudバックアップはパスワードで保護されています。システムキーがないと、このデバイスでは暗号化キーのエクスポートやApple Watchとのペアリングができません。</string>
+    <string name="backup__missing_key_title_local_system">このデバイスにiCloudバックアップのシステムキーがありません</string>
+    <string name="backup__encryption">暗号化:</string>
+    <string name="backup__encryption_password">カスタムパスワード</string>
+    <string name="backup__encryption_system_key">システムキー</string>
+    <string name="backup__keys_import_unverified_title">これらのキーは確認できません</string>
+    <string name="backup__keys_import_unverified_warning">iCloudバックアップはパスワードで保護されているため、ファイル内のキーがこのバックアップのものか確認できません。これらのキーは、すべてのデバイスの暗号化キーを置き換えます。このバックアップのキーでない場合、他のデバイスではバックアップのパスワードを再度求められ、ペアリング済みのApple Watchは再度ペアリングする必要があります。このバックアップからエクスポートしたファイルのみをインポートしてください。</string>
+    <string name="backup__icloud_sync_status">iCloud同期のステータス</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

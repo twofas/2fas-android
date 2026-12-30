@@ -4,7 +4,7 @@
  Project: 2FAS App
  Locale: fr-FR, French (France)
  Exported by: rafakob
- Exported at: Mon, 19 Oct 2026 11:12:19 -0700
+ Exported at: Tue, 29 Dec 2026 11:26:40 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- InfoPlist.strings
@@ -109,7 +109,7 @@
     <string name="notifications__token_copied">Jeton copié</string>
     <string name="notifications__next_token_copied">Prochain jeton copié</string>
     <!-- notifications__would_you_like_to_add_this_code -->
-    <string name="notifications__add_code_question_title">Voulez-vous ajouter ce code : %s?</string>
+    <string name="notifications__add_code_question_title">Voulez-vous ajouter ce code : %s ?</string>
     <!-- MARK: - Permissions -->
     <string name="permissions__open_settings">Ouvrir les réglages</string>
     <string name="security__incorrect_PIN">Code PIN incorrect</string>
@@ -145,9 +145,9 @@
     <string name="settings__widgets">Widgets</string>
     <string name="settings__display_selected_services">Afficher les services sélectionnés pour les widgets de l\'écran d\'accueil.</string>
     <!-- settings__after_you_enable_widgets -->
-    <string name="settings__widgets_title">Après avoir activé les widgets, tous vos codes 2FA seront accessibles sans code PIN. Êtes-vous sur de vouloir activer les widgets ?</string>
+    <string name="settings__widgets_title">Après avoir activé les widgets, tous vos codes 2FA seront accessibles sans code PIN. Êtes-vous sûr de vouloir activer les widgets ?</string>
     <string name="settings__show_next_token">Afficher le prochain jeton</string>
-    <string name="settings__see_incoming_tokens">Voir les prochains jeton dans la liste.</string>
+    <string name="settings__see_incoming_tokens">Voir les prochains jetons dans la liste.</string>
     <string name="settings__trash">Corbeille</string>
     <string name="settings__restore">Restaurer</string>
     <string name="settings__trash_is_empty">La corbeille est vide</string>
@@ -216,7 +216,7 @@
     <!-- tokens__no_correct_qr_code_had_been_found
          
          No correct QR codes had been found in the selected image. Please try a different image. -->
-    <string name="tokens__no_correct_qr_code_found_title">Il n\'y aucun QR code valide sur l\'image sélectionnée. Réessayez avec une autre image.</string>
+    <string name="tokens__no_correct_qr_code_found_title">Il n\'y a aucun QR code valide sur l\'image sélectionnée. Réessayez avec une autre image.</string>
     <string name="tokens__select_service">Choisir un service</string>
     <string name="tokens__adding_service_question_title">Quel service souhaitez-vous ajouter ?</string>
     <string name="tokens__retype_this_token">Retaper cette clé 2FA</string>
@@ -239,9 +239,9 @@
     <!-- tokens__advanced_alert_title -->
     <string name="tokens__advanced_alert">Alerte</string>
     <!-- tokens__advanced_alert_description -->
-    <string name="tokens__advanced_alert_description_title">Modifier les réglages avancés n\'est pas recommandé. Faites le uniquement si votre fournisseur 2FA l\'exige et vous fournit des consignes claires.</string>
+    <string name="tokens__advanced_alert_description_title">Modifier les réglages avancés n\'est pas recommandé. Faites-le uniquement si votre fournisseur 2FA l\'exige et vous fournit des consignes claires.</string>
     <string name="tokens__token_settings">Paramètres de clé 2FA</string>
-    <string name="tokens__otp_authentication">Authentication OTP</string>
+    <string name="tokens__otp_authentication">Authentification OTP</string>
     <string name="tokens__algorithm">Algorithme</string>
     <string name="tokens__refresh_time">Temps d\'actualisation</string>
     <string name="tokens__number_of_digits">Nombre de chiffres</string>
@@ -251,22 +251,22 @@
     <string name="tokens__second">%d secondes</string>
     <string name="tokens__hotp">HOTP</string>
     <string name="tokens__totp">TOTP</string>
-    <string name="tokens__advanced_settings_footer_title">Modifier les réglages avancés n\'est pas recommandé. Faites le uniquement si votre fournisseur 2FA l\'exige et vous fournit des consignes claires.</string>
+    <string name="tokens__advanced_settings_footer_title">Modifier les réglages avancés n\'est pas recommandé. Faites-le uniquement si votre fournisseur 2FA l\'exige et vous fournit des consignes claires.</string>
     <string name="tokens__gallery_advice_title">Meilleures pratiques</string>
     <!-- ADD A SPACE AT THE END -->
     <string name="tokens__gallery_advice_content_first">Service ajouté avec succès. Nous vous recommandons vivement de\u0020</string>
     <!-- ADD A SPACE AFTER COMA -->
-    <string name="tokens__gallery_advice_content_middle_bold">supprimer le QR code de votre galerie.\u0020</string>
-    <string name="tokens__gallery_advice_content_last">Si quelqu\'un récupère cette capture d\'écran, il sera en mesure d\'obtenir vos codes 2FA pour ce service.</string>
+    <string name="tokens__gallery_advice_content_middle_bold">supprimer le QR code de votre galerie.</string>
+    <string name="tokens__gallery_advice_content_last">\nSi quelqu\'un récupère cette capture d\'écran, il sera en mesure d\'obtenir vos codes 2FA pour ce service.</string>
     <string name="tokens__request_icon_page_title">Demander une icône</string>
     <string name="tokens__request_icon_social_title">Faites-le nous savoir sur Discord</string>
     <string name="tokens__request_icon_social_link">Rejoignez notre serveur Discord</string>
-    <string name="tokens__request_icon_social_description">et laisser les utilisateurs voter pour les icônes demandées</string>
+    <string name="tokens__request_icon_social_description">et laissez les utilisateurs voter pour les icônes demandées</string>
     <string name="tokens__request_icon_middle">ou</string>
     <string name="tokens__request_icon_provider_title">Faites-le savoir au fournisseur du service</string>
-    <string name="tokens__request_icon_provider_description">Vous pouvez en faire la demande via les réseaux sociaux ou par courriel en partager ce texte :</string>
+    <string name="tokens__request_icon_provider_description">Vous pouvez en faire la demande via les réseaux sociaux ou par courriel en partageant ce texte :</string>
     <string name="tokens__request_icon_provider_message">Bonjour, j\'utilise l\'application 2FAS pour me connecter à votre service via 2FA. Cependant, votre icône est manquante ! Vous pouvez soumettre votre icône ici : https://2fas.com/yb</string>
-    <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb/</string>
+    <string name="tokens__request_icon_provider_message_link">https://2fas.com/yb</string>
     <string name="tokens__request_icon_provider_footnote">N\'oubliez pas de taguer le compte officiel de l\'entreprise !</string>
     <string name="tokens__order_icon_description">Impossible de trouver l\'icône d\'une marque dans l\'application 2FAS ?</string>
     <string name="tokens__order_icon_link">Demander l\'icône d\'une entreprise</string>
@@ -289,11 +289,11 @@
     <string name="voiceover__token_tap_to_copy">Code %s. Appuyez pour copier</string>
     <string name="voiceover__edit">Modifier %s</string>
     <string name="voiceover__service_label_with_name_and_color">Label du service ayant le nom %1$s et la couleur %2$s</string>
-    <string name="voiceover__service_icon">%s icône du service</string>
-    <string name="voiceover__selected">Sélectionnés</string>
+    <string name="voiceover__service_icon">Icône du service %s</string>
+    <string name="voiceover__selected">Sélectionné</string>
     <string name="voiceover__not_selected">Non sélectionné</string>
-    <string name="voiceover__badge_color">Couleur du badge: %s</string>
-    <string name="voiceover__dismissing">Révoquer</string>
+    <string name="voiceover__badge_color">Couleur du badge : %s</string>
+    <string name="voiceover__dismissing">Fermeture</string>
     <string name="voiceover__secret_hint">Uniquement des nombres de 2 à 9 et des lettres. Au moins 4 caractères.</string>
     <string name="voiceover__add_service">Ajouter un service</string>
     <string name="voiceover__add_group">Ajouter un groupe</string>
@@ -318,7 +318,7 @@
     <string name="restore__how_to_restore">Comment restaurer l\'application 2FAS ?</string>
     <string name="restore__application_restoration">Restauration de l\'application</string>
     <!-- restore_if_you_forgotten -->
-    <string name="restore__reset_Pin_title">Si vous avez oublié votre code PIN ou vous souhaitez réinitialiser votre application 2FAS, vous devez réinstaller l\'application.</string>
+    <string name="restore__reset_Pin_title">Si vous avez oublié votre code PIN ou si vous souhaitez réinitialiser votre application 2FAS, vous devez réinstaller l\'application.</string>
     <!-- restore_please_remember -->
     <string name="restore__backup_advice">Sachez que si vous n\'avez pas de sauvegarde et que vous réinitialisez l\'application, vous perdrez l\'accès à tous vos codes. Et donc, l\'accès à tous vos comptes sécurisés par 2FA.</string>
     <!-- restore_if_you_have_backup -->
@@ -356,7 +356,7 @@
     <string name="backup__repeat_password">Confirmer le mot de passe</string>
     <string name="backup__incorrect_character_error">Caractère incorrect. N\'utilisez que les lettres A-Z, a-z, les chiffres et les caractères spéciaux : -_/!#$%&amp;+*~@?=^.,\'(){}[]:;&lt;&gt;|</string>
     <string name="backup__to_short_error">La phrase indiquée est trop courte (min. 3 caractères).</string>
-    <string name="backup__passwords_dont_match">Les mots de passes ne correspondent pas</string>
+    <string name="backup__passwords_dont_match">Les mots de passe ne correspondent pas</string>
     <string name="backup__save_and_export">Sauvegarder et exporter</string>
     <string name="backup__set_password_title">Pour renforcer la protection de votre fichier de sauvegarde, veuillez définir un mot de passe.</string>
     <string name="backup__enter_password_title">Saisissez un mot de passe pour ce fichier de sauvegarde afin de poursuivre le processus d\'importation</string>
@@ -418,7 +418,7 @@
     <string name="new_version__update_later">Mettre à jour plus tard</string>
     <string name="browser__browser_extension">Extension web</string>
     <string name="browser__info_title">Extension web 2FAS</string>
-    <string name="browser__info_description_first">Installer l\'extension web 2FAS sur votre ordinateur.</string>
+    <string name="browser__info_description_first">Installez l\'extension web 2FAS sur votre ordinateur.</string>
     <string name="browser__info_description_second">Associez-la à votre application 2FAS.</string>
     <string name="browser__more_info">Plus d\'infos :</string>
     <string name="browser__more_info_link_title">2fas.com/be</string>
@@ -491,7 +491,7 @@
     <string name="backup_error_unknown">Une erreur s\'est produite pendant la synchronisation de la sauvegarde. Veuillez redémarrer l\'application après quelques minutes et réessayer.</string>
     <string name="backup_error_encrypt_unknown">Une erreur s\'est produite lors du chiffrement de la sauvegarde. Veuillez entrer à nouveau votre mot de passe.</string>
     <string name="backup_error_decrypt_unknown">Une erreur s\'est produite lors du déchiffrement de la sauvegarde. Veuillez entrer à nouveau votre mot de passe.</string>
-    <string name="backup__google_drive_problem_title">Il y a un problème avec iCloud. Vérifiez vos paramètres système.</string>
+    <string name="backup__google_drive_problem_title">Il y a un problème avec Google Drive. Vérifiez vos paramètres système.</string>
     <string name="backup_error_auth">Il y a un problème avec vos autorisations Google Drive. Désactivez la synchronisation et réactivez-la.</string>
     <string name="backup_error_no_password">Votre sauvegarde est protégée par un mot de passe. Activez-la et entrez votre mot de passe.</string>
     <string name="backup_error_wrong_password">Votre sauvegarde est protégée par un mot de passe, mais le mot de passe fourni est incorrect. Réessayez.</string>
@@ -511,7 +511,7 @@
     <string name="widgets_empty_msg">Aucun service ajouté</string>
     <string name="backup__section_description_google">RECOMMANDATION : La synchronisation Google Drive permet de conserver vos clés 2FA en toute sécurité dans Google Drive en cas de perte ou de dysfonctionnement de votre appareil. Gardez-la activée.</string>
     <string name="backup_turn_off_title">Désactiver la synchronisation Google Drive ?</string>
-    <string name="backup_turn_off_msg1">Les clés 2FA resteront sur cet appareil et sur votre Google Drive, mais ne seront pas synchronisés. Vous serez également déconnecté de votre compte Google.</string>
+    <string name="backup_turn_off_msg1">Les clés 2FA resteront sur cet appareil et sur votre Google Drive, mais ne seront pas synchronisées. Vous serez également déconnecté de votre compte Google.</string>
     <string name="backup_turn_off_msg2">N\'oubliez pas qu\'en cas de suppression de l\'application, de perte ou d\'endommagement de cet appareil, il se peut que vous ne puissiez pas récupérer vos clés et que vous perdiez l\'accès à vos comptes sécurisés par 2FA.</string>
     <string name="backup_settings_password_set_subtitle">Sécuriser votre sauvegarde Google Drive avec un mot de passe personnel.</string>
     <string name="backup_settings_password_remove_title">Supprimer le mot de passe</string>
@@ -539,7 +539,7 @@
     <string name="security__enter_your_new_pin">Veuillez entrer votre nouveau code PIN %s</string>
     <string name="security__pin_error_incorrect">Code PIN incorrect ! Réessayez</string>
     <string name="settings__biometrics">Données biométriques</string>
-    <string name="settings__support">Supporter 2FAS</string>
+    <string name="settings__support">Assistance 2FAS</string>
     <string name="settings__developer">Options développeur</string>
     <string name="settings__option_fingerprint">Verrouillage biométrique</string>
     <string name="settings__option_theme">Thème</string>
@@ -549,7 +549,7 @@
     <string name="settings__theme_option_light">Clair</string>
     <string name="tokens__copied_clipboard">Code copié dans le presse-papiers !</string>
     <string name="tokens__next_copied_clipboard">Prochain code copié dans le presse-papiers !</string>
-    <string name="tokens__do_you_really_want_to_remove_all_devices">Êtes-vous sûr(e) de supprimer définitivement ce service 2FA ?</string>
+    <string name="tokens__do_you_really_want_to_remove_all_devices">Êtes-vous sûr(e) de vouloir supprimer définitivement ce service 2FA ?</string>
     <string name="tokens__fab_addmanually">Ajouter manuellement</string>
     <string name="tokens__qr_does_not_work">Ce QR code ne fonctionne pas !</string>
     <!-- Could not read QR code from the image! -->
@@ -566,7 +566,7 @@
     <string name="tokens__show_service_key_setup_lock">Votre Clé secrète est protégée. Ajoutez un code PIN ou un verrouillage par empreinte pour l\'afficher.</string>
     <string name="tokens__tokens_list_is_empty">La liste des services est vide</string>
     <string name="tokens__use_plus_button_to_add_tokens">Utilisez le bouton « + » pour ajouter un nouveau service</string>
-    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Impossible de vous connecter à votre compte %1$s sans ce code tant que la vérification en deux étapes %2$s est activée.</string>
+    <string name="tokens__you_will_not_be_able_to_sign_in_to_your">Impossible de vous connecter à votre compte %1$s sans ce code tant que la vérification en deux étapes %2$s est activée.\n\nVous ne pourrez pas restaurer cette clé 2FA depuis la corbeille de 2FAS.</string>
     <string name="import_ga_success">Services importés avec succès !</string>
     <!-- You need active Internet connection in order to sync your backup. Please turn on your network connection and try again. -->
     <string name="backup_error_network">Vous avez besoin d\'une connexion Internet pour synchroniser votre sauvegarde. Veuillez vérifier votre connexion Internet et réessayer.</string>
@@ -580,13 +580,13 @@
     <string name="export_backup_cta">Exporter</string>
     <string name="export_backup_share_cta">Partager</string>
     <string name="import_backup_title">Importer une sauvegarde depuis le fichier</string>
-    <string name="import_backup_msg1">Vous êtes sur le point d\'importer une fichier de sauvegarde avec</string>
+    <string name="import_backup_msg1">Vous êtes sur le point d\'importer un fichier de sauvegarde avec</string>
     <string name="import_backup_cta">Importer</string>
     <string name="widgets_warning_msg">Les codes 2FA visibles sur le widget ne sont pas protégés par votre code PIN.\nÊtes-vous sûr(e) de vouloir afficher vos codes 2FA sur le widget ?</string>
     <string name="widgets_warning_title">ATTENTION !</string>
     <string name="widgets_warning_cta">Oui, je suis sûr(e)</string>
     <string name="backup_notice_title">Sauvegarde 2FAS</string>
-    <string name="backup_notice_msg">Activer la sauvegarde 2FAS. Dans le cas où vous perdez ou restaurez votre appareil, vous pourrez alors récupérer toutes vos clés.</string>
+    <string name="backup_notice_msg">Activer la sauvegarde 2FAS. Dans le cas où vous perdriez ou réinitialiseriez votre appareil, vous pourrez alors récupérer toutes vos clés.</string>
     <string name="brand_empty_msg">Erreur, marque non trouvée</string>
     <!-- Select which services will be visible on widget: -->
     <string name="widgets_select_msg">Sélectionnez les services visibles sur le widget :</string>
@@ -603,12 +603,12 @@
     <!-- Scanned QR code has unsupported format. Please try again. -->
     <string name="browser__scan_error_dialog_msg_invalid_code">Le format du QR code scanné n\'est pas supporté. Veuillez réessayer.</string>
     <string name="browser__scan_error_dialog_msg_unknown">Erreur inconnue lors de la lecture du QR code. Veuillez réessayer.</string>
-    <string name="biometric_dialog_auth_cancel">Utiliser ce code PIN cette fois-ci.</string>
+    <string name="biometric_dialog_auth_cancel">Utiliser le code PIN cette fois-ci.</string>
     <string name="biometric_dialog_setup_title">Activer l\'authentification</string>
     <string name="biometric_dialog_setup_cancel">Annuler</string>
     <!-- To enable Biometric Lock you need to enable and set a PIN Code. -->
     <string name="settings__option_fingerprint_description">Pour activer le verrouillage biométrique, vous devez configurer un code PIN.</string>
-    <string name="settings__block_for_footer">Sélectionner le délai restant avant le verrouillage de l\'application.</string>
+    <string name="settings__block_for_footer">Sélectionner la durée pendant laquelle l\'application sera verrouillée.</string>
     <string name="error__out_of_disk_space">La base de données semble avoir été endommagée par un manque d\'espace disque ou par une autre situation similaire</string>
     <string name="error__cloud_backup_newer_version">La sauvegarde dans le nuage a été migrée vers la nouvelle version. Veuillez mettre à jour l\'application</string>
     <string name="error__cloud_backup_encrypted_not_supported">La sauvegarde dans le nuage est chiffrée. Veuillez mettre à jour l\'application pour bénéficier de cette fonctionnalité</string>
@@ -640,7 +640,7 @@
     <string name="settings__send_logs_sent_description">Nous allons les vérifier, cela peut prendre un certain temps.</string>
     <string name="commons__send">Envoyer</string>
     <string name="settings__send_logs_title">Envoyer le journal d\'erreurs</string>
-    <string name="settings__send_logs_description_link">Le code envoyé par l\'équipe de support est renseigné automatiquement. Envoyer les traces ?</string>
+    <string name="settings__send_logs_description_link">Le code envoyé par l\'équipe de support est renseigné automatiquement. Envoyer le journal d\'erreurs ?</string>
     <string name="settings__send_logs_description_edit">Veuillez entrer le code fourni par notre service d\'aide</string>
     <string name="settings__send_logs">Envoyer le journal d\'erreurs</string>
     <string name="settings__recommendation">Découvrez cette super application d\'authentification double facteur de 2FAS : https://2fas.com</string>
@@ -685,8 +685,8 @@
     <string name="backup__sync_status_progress">Synchronisation en cours…</string>
     <string name="import_backup_msg1_encrypted">Vous êtes sur le point d\'importer un fichier de sauvegarde chiffré.</string>
     <string name="externalimport__choose_json_cta">Choisir un fichier JSON</string>
-    <string name="externalimport__aegis_msg">Exportez vos comptes d\'Aegis vers un fichier JSON non chiffré et importez le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
-    <string name="externalimport__raivo_msg">Dans les paramètres Raivo, utilisez l\'option « Exporter les OTP vers une archive ZIP », enregistrer en fichier ZIP puis extraire le fichier. Importez ensuite le fichier JSON en utilisant le bouton « Choisir un fichier JSON ».</string>
+    <string name="externalimport__aegis_msg">Exportez vos comptes d\'Aegis vers un fichier JSON non chiffré et importez-le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
+    <string name="externalimport__raivo_msg">Dans les paramètres Raivo, utilisez l\'option « Exporter les OTP vers une archive ZIP », enregistrez un fichier ZIP puis extrayez-le. Importez ensuite le fichier JSON en utilisant le bouton « Choisir un fichier JSON ».</string>
     <string name="externalimport__no_tokens_msg">Néanmoins, il n\'y a pas de services pouvant être importés</string>
     <string name="commons__try_again">Réessayer</string>
     <string name="commons__proceed">Poursuivre</string>
@@ -718,7 +718,7 @@
     <string name="errors__input_number">La valeur saisie doit être un nombre</string>
     <string name="errors__input_empty">Le champ ne peut être vide</string>
     <string name="errors__input_too_long">La valeur saisie est trop longue. Limite : %d</string>
-    <string name="commons__best_match">Meilleur correspondance</string>
+    <string name="commons__best_match">Meilleure correspondance</string>
     <string name="settings__enable_crashlytics">Envoyer des rapports d\'erreur anonymes</string>
     <string name="settings__enable_crashlytics_description">Envoyer des rapports d\'erreur anonymes pour aider 2FAS à identifier et à résoudre les erreurs dans l\'application (redémarrage de l\'application nécessaire).</string>
     <string name="tokens__manage_list">Gestion de la liste</string>
@@ -728,9 +728,9 @@
     <string name="backup__reminder_msg">Google Drive n\'est pas synchronisé.</string>
     <string name="backup__reminder_cta">Accéder aux paramètres de sauvegarde</string>
     <string name="settings__list_style_option_default">Défaut</string>
-    <string name="settings__list_style_option_compact">Compacte</string>
+    <string name="settings__list_style_option_compact">Compact</string>
     <string name="externalimport_lastpass">LastPass</string>
-    <string name="externalimport__lastpass_msg">Exportez vos comptes LastPass vers un fichier JSON non chiffré et importez le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussie l\'importation.</string>
+    <string name="externalimport__lastpass_msg">Exportez vos comptes LastPass vers un fichier JSON non chiffré et importez-le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
     <string name="settings__about_crash_optout_title">Rapports d\'incident</string>
     <string name="externalimport__lastpass_title">Importation des clés 2FA depuis l\'application LastPass</string>
     <string name="externalimport__lastpass_success_msg">Ce fichier JSON permet d\'importer des clés depuis LastPass.</string>
@@ -765,7 +765,7 @@
     <string name="social__social_media">Réseaux sociaux</string>
     <string name="social__discord">Discord</string>
     <string name="social__youtube">YouTube</string>
-    <string name="social__twitter">Twitter</string>
+    <string name="social__twitter">X (anciennement Twitter)</string>
     <string name="social__github">GitHub</string>
     <string name="social__linkedin">LinkedIn</string>
     <string name="social__reddit">Reddit</string>
@@ -777,7 +777,7 @@
     <string name="externalimport__info_authenticatorpro_title">Importer les clés depuis Authenticator Pro</string>
     <string name="externalimport__authenticatorpro_success_msg">Ce fichier texte vous permet d\'importer les clés depuis Authenticator Pro.</string>
     <string name="externalimport__authenticatorpro_title">Importer les clés 2FA depuis l\'application Authenticator Pro</string>
-    <string name="externalimport__authenticatorpro_msg">Exportez vos comptes depuis Authenticator Pro vers un fichier texte non chiffré et importez le via le bouton « Choisir un fichier texte ». N\'oubliez pas de supprimer ce fichier une fois importé avec succès.</string>
+    <string name="externalimport__authenticatorpro_msg">Exportez vos comptes depuis Authenticator Pro vers un fichier texte non chiffré et importez-le via le bouton « Choisir un fichier texte ». N\'oubliez pas de supprimer ce fichier une fois importé avec succès.</string>
     <string name="externalimport__authenticatorpro">Stratum (Authenticator Pro)</string>
     <string name="externalimport__choose_txt_cta">Choisir un fichier texte</string>
     <string name="fingerprint__biometric_invalidated">Les connexions biométriques ont été désactivées en raison de changements dans les paramètres biométriques du système.</string>
@@ -785,35 +785,35 @@
     <string name="tokens__last_pass_import_subtitle">Ce QR code autorise l\'importation de clés 2FA depuis LastPass</string>
     <string name="tokens__add_with_guide">Guidez-moi</string>
     <string name="guides__select_title">Parcourir les services</string>
-    <string name="guides__select_description">Sélectionnez le service à appairer avec l\'appli 2FA</string>
+    <string name="guides__select_description">Sélectionnez le service à appairer avec l\'appli 2FAS</string>
     <string name="guides__select_provide_guide">Souhaitez-vous fournir des guides 2FA pour votre service ?</string>
-    <string name="guides__select_provide_guide_cta">Appliquer maintenant</string>
+    <string name="guides__select_provide_guide_cta">Faire une demande</string>
     <string name="color__pink">Rose</string>
     <string name="color__brown">Marron</string>
     <string name="tokens__other_methods_header">Autres méthodes ?</string>
-    <string name="tokens__camera_is_unavailable_app_permission">L\'appareil photo n\'est pas disponible. Vérifiez le droits d\'accès dans les réglages système</string>
+    <string name="tokens__camera_is_unavailable_app_permission">L\'appareil photo n\'est pas disponible. Vérifiez les droits d\'accès dans les réglages système</string>
     <!-- This key contains part of the tokens__camera_is_unavailable_app_permission key, which will be underlined in the app to look like a link to System Settings -->
-    <string name="tokens__camera_is_unavailable_app_permission_underline">Réglages système</string>
-    <string name="commons__text_short_title">Le texte fourni est trop court (mini. %d carac)</string>
+    <string name="tokens__camera_is_unavailable_app_permission_underline">réglages système</string>
+    <string name="commons__text_short_title">Le texte fourni est trop court (min. %d caractères)</string>
     <!-- This key should contain a part of the tokens__add_manual_advanced_description which is written in bold in the app -->
     <string name="tokens__add_manual_advanced_description_highlight">n\'est pas recommandé</string>
-    <string name="guides__guide_init_title">guide 2FA</string>
-    <string name="guides__guide_title">2FA pour %s</string>
+    <string name="guides__guide_init_title">Guide 2FAS</string>
+    <string name="guides__guide_title">2FAS pour %s</string>
     <string name="guides__guide_universal_title">Guide 2FA universel</string>
     <string name="browser__save_choice">Sauvegarder mon choix</string>
     <string name="externalimport_andotp">andOTP</string>
     <string name="externalimport__andotp_title">Importation des clés 2FA depuis l\'application andOTP</string>
     <string name="externalimport__andotp_success_msg">Ce fichier JSON permet d\'importer des clés depuis andOTP.</string>
     <string name="externalimport__info_andotp_title">Importer les clés 2FA depuis andOTP</string>
-    <string name="externalimport__andotp_msg">Exportez vos comptes andOTP vers un fichier JSON non chiffré et importez le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussie l\'importation.</string>
-    <string name="introduction__backup_description">Lors de la prochaine étape, il vous sera demandé de choisir votre compte Google Drive, où vos jetons 2FA seront stockés de manière \nsécurisée.</string>
+    <string name="externalimport__andotp_msg">Exportez vos comptes andOTP vers un fichier JSON non chiffré et importez-le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
+    <string name="introduction__backup_description">Lors de la prochaine étape, il vous sera demandé de choisir votre compte Google Drive, où vos jetons 2FA seront stockés de manière sécurisée.</string>
     <string name="introduction__backup_take_risk_cta">J\'accepte le risque, pas de sauvegarde</string>
     <string name="introduction__backup_success">Synchronisation avec Google Drive activée avec succès !</string>
     <string name="backup__import_invalid_version">Le fichier de sauvegarde que vous tentez d\'importer n\'est pas pris en charge par cette version de l\'application. L\'application ne prend en charge que les versions de format de sauvegarde jusqu\'à %d, alors que le fichier que vous essayez d\'importer est en version %d.</string>
     <string name="commons__pair">Appairer</string>
     <string name="introduction__backup_icloud_title">Sécuriser la synchronisation et la sauvegarde</string>
     <!-- "**...**" means thar part between those asterisks will be in bold. -->
-    <string name="introduction__backup_icloud_description">2FAS utilise iCloud pour sécuriser la sauvegarde et synchroniser vos jetons 2FA. Les données de sauvegarde chiffrées sont enregistrées dans iCloud, accessibles uniquement par l\'application 2FA. De plus, cette fonction facilite l\'utilisation des jetons de récupération et de synchronisation entre les périphériques iOS.</string>
+    <string name="introduction__backup_icloud_description">2FAS utilise iCloud pour sécuriser la sauvegarde et synchroniser vos jetons 2FA. Les données de sauvegarde chiffrées sont enregistrées dans iCloud, accessibles uniquement par l\'application 2FAS. De plus, cette fonction facilite la récupération et la synchronisation des jetons entre les appareils iOS.</string>
     <string name="introduction__backup_icloud_cta">En apprendre plus sur la sauvegarde</string>
     <string name="backup__enter_password_google_drive_msg1">On dirait que votre fichier de sauvegarde Google Drive est protégé par un mot de passe. Renseignez correctement le mot de passe pour poursuivre. Si vous souhaitez effacer votre fichier de sauvegarde Google Drive,</string>
     <string name="backup__enter_password_google_drive_msg2">appuyez ici pour voir la manoeuvre</string>
@@ -834,11 +834,11 @@
     <string name="widget__service_icon">Icône du service</string>
     <string name="widget__not_enabled">La fonctionnalité widget n\'est pas activée dans la section des réglages 2FAS</string>
     <string name="widget__not_enabled_no_services">La fonctionnalité widget n\'est pas activée dans les réglages 2FAS et il n\'y a aucun service enregistré</string>
-    <string name="widget__no_services">Aucun service n\'est disponible dans l\'application de sélection</string>
+    <string name="widget__no_services">Aucun service n\'est disponible à la sélection dans l\'application</string>
     <string name="widget__select_service_intent_description">Sélectionnez le service que vous voulez afficher sur votre widget 2FAS</string>
     <string name="widget__my_secured_account">Mon compte sécurisé</string>
     <string name="widget__token">Jeton</string>
-    <string name="watch__intro">L\'application 2FAS watchOS est une application compagnon pour l\'application 2FAS iOS. Elle présentera les services enregistrés à l\'aide de la synchronisation iCloud.\n\nPour un accès rapide, ajoutez-les dans les Services Favoris.\n\nN\'oubliez pas de faire un don pour nous encourager à améliorer la plateforme 2FAS !</string>
+    <string name="watch__intro">L\'application 2FAS watchOS est une application compagnon pour l\'application mobile 2FAS Auth.\n\nElle affichera les jetons sauvegardés à l\'aide de la synchronisation iCloud.</string>
     <string name="tokens__hotp_not_supported">Les services HOTP ne sont pas encore supportés</string>
     <string name="tokens__favorite_services">Services favoris</string>
     <string name="security__enter_new_pin_short">Entrez le nouveau code PIN</string>
@@ -847,7 +847,7 @@
     <string name="security__enter_pin_short">Renseignez le code PIN</string>
     <string name="settings__sort_tokens">Trier les jetons</string>
     <string name="appleWatch__installation_info_title">Installation de l\'application Apple Watch 2FAS</string>
-    <string name="appleWatch__installation_first_step">Installer l\'authentification 2FAS via l\'application Watch</string>
+    <string name="appleWatch__installation_first_step">Installer 2FAS Auth via l\'application Watch</string>
     <string name="appleWatch__installation_first_step_link">Ouvrir l\'application Watch</string>
     <string name="appleWatch__installation_second_step">Assurez-vous que la synchronisation de la sauvegarde iCloud soit activée.</string>
     <string name="appleWatch__installation_second_step_link">Aller dans les réglages de sauvegarde 2FAS</string>
@@ -871,15 +871,15 @@
     <string name="backup__watch_pairing_action">Associer un appareil</string>
     <string name="backup__watch_pairing_error">Impossible d\'appairer avec la montre pour le moment. Vérifiez que la sauvegarde dans le nuage soit bien activée et synchronisée avec votre mot de passe.</string>
     <string name="backup__cloud_error_title">Erreur de sauvegarde dans le nuage</string>
-    <string name="backup__cloud_error_missing_system_key_content">Impossible de déchiffrer la sauvegarde dans le nuage en l\'absence de Clé Système. Veuillez vous assurer que la synchronisation du trousseau iCloud soit bien activée et fonctionnelle.</string>
+    <string name="backup__cloud_error_missing_system_key_content">Impossible de déchiffrer la sauvegarde dans le nuage en l\'absence de Clé Système. Veuillez vous assurer que la synchronisation du trousseau iCloud soit bien activée et fonctionnelle. Si vous disposez d\'une copie de la Clé Système utilisée pour créer la sauvegarde, vous pouvez l\'importer manuellement dans la section Avancé. Vous pouvez également supprimer la sauvegarde et recommencer.</string>
     <string name="backup__cloud_error_mismatch_key_content">Impossible de déchiffrer la sauvegarde dans le nuage car celle-ci est chiffrée avec votre Clé Système, et vous utilisez un mot de passe personnalisé. Souhaitez-vous changer de méthode ?</string>
     <string name="backup__cloud_error_new_version_content">Impossible de synchroniser la sauvegarde avec le nuage car celle-ci a été migrée vers une nouvelle version de l\'application. Merci de mettre à jour l\'appli afin de poursuivre l\'opération.</string>
     <string name="backup__enter_cloud_backup_password_title">Saisir le mdp de sauvegarde dans le nuage</string>
     <string name="backup__enter_password_description">La sauvegarde iCloud est chiffrée avec votre mot de passe. Veuillez le saisir pour activer la synchronisation.</string>
     <string name="backup__enter_password_failure">Échec ! %s</string>
-    <string name="backup__enter_password_wrong_password">Mauvais mot de passe ! Veuillez ressayer</string>
+    <string name="backup__enter_password_wrong_password">Mauvais mot de passe ! Veuillez réessayer. Vérifiez également que le trousseau iCloud est activé ou importez manuellement les clés requises depuis l\'appareil qui a créé cette sauvegarde.</string>
     <string name="backup__migration_title">Mise à niveau en cours</string>
-    <string name="backup__migration_subtitle">Merci de patienter...\n</string>
+    <string name="backup__migration_subtitle">Merci de patienter...</string>
     <string name="backup__migration_description">Nous mettons l\'app à niveau afin de vous fournir de nouvelles fonctionnalités de sécurité.</string>
     <string name="commons__success_ex">L\'opération s\'est terminée avec succès !</string>
     <string name="backup__encryption_type">Type de chiffrement</string>
@@ -891,23 +891,23 @@
     <string name="backup__encryption_method_footer">Sélectionner Système ou Mot de passe personnalisé</string>
     <string name="backup__manage_paired_watches_title">Gérer les montres Apple Watch associées</string>
     <string name="backup__manage_paired_watches_footer">Ajouter, retirer ou renommer les montres Apple Watch avec accès à cette sauvegarde dans le nuage.</string>
-    <string name="backup__manage_paired_watches_rename_title">Renommer le/les titre(s)</string>
-    <string name="backup__manage_paired_watches_rename_description">Renommer la/les descritption(s)</string>
-    <string name="backup__manage_paired_watches_rename_action">Renommer la/les sauvegarde(s)</string>
-    <string name="backup__manage_paired_watches_title_short">Titre court - Gestion des montres appairées</string>
-    <string name="backup__manage_paired_watches_empty_list">Gestion des sauvegardes/appairages montre - liste vide</string>
-    <string name="backup__manage_paired_watches_syncing">Gestion des sauvegarde/appairages de la montre - synchronisation</string>
-    <string name="backup__watch_pair_title">Titre sauvegarde/appairage montre</string>
-    <string name="backup__watch_pair_description">Description de la sauvegarde/appairage de la montre</string>
-    <string name="backup__watch_pair_qr_error">Erreur de sauvegarde/appairage montre QR code</string>
-    <string name="backup__cloud_switch_system_key">sauvegarde dans le cloud - changer la clé du système</string>
-    <string name="backup__cloud_turn_backup_off">sauvegarde dans le cloud - désactiver la sauvegarde</string>
+    <string name="backup__manage_paired_watches_rename_title">Renommer la montre</string>
+    <string name="backup__manage_paired_watches_rename_description">Saisissez le nouveau nom de l\'appareil</string>
+    <string name="backup__manage_paired_watches_rename_action">Renommer</string>
+    <string name="backup__manage_paired_watches_title_short">Apple Watch</string>
+    <string name="backup__manage_paired_watches_empty_list">La liste est vide. Appairez une montre à l\'aide du bouton +</string>
+    <string name="backup__manage_paired_watches_syncing">Synchronisation de la sauvegarde dans le nuage...</string>
+    <string name="backup__watch_pair_title">Appairez votre Apple Watch</string>
+    <string name="backup__watch_pair_description">Accédez aux réglages de la sauvegarde 2FAS dans 2FAS Auth sur votre iPhone/iPad, puis à « Gérer les montres Apple Watch associées ». Cette option est visible si la sauvegarde est synchronisée. Scannez ensuite le QR code à partir de cet écran.</string>
+    <string name="backup__watch_pair_qr_error">Erreur lors de la génération du QR code</string>
+    <string name="backup__cloud_switch_system_key">Passer à la Clé Système</string>
+    <string name="backup__cloud_turn_backup_off">Désactiver la sauvegarde dans le nuage</string>
     <string name="commons__apply">Appliquer</string>
-    <string name="backup__state">État de la sauvegarde</string>
-    <string name="backup__check_password">Vérification de la sauvegarde de la clé du système</string>
-    <string name="backup__missing_system_key">Sauvegarde manquante de la clé du système</string>
-    <string name="backup__system_key">Sauvegarde de la clé du système</string>
-    <string name="backup__custom_password">Sauvegarde du mot de passe personnalisé</string>
+    <string name="backup__state">État :</string>
+    <string name="backup__check_password">Vérifier le mot de passe</string>
+    <string name="backup__missing_system_key">Clé Système manquante</string>
+    <string name="backup__system_key">Clé Système</string>
+    <string name="backup__custom_password">Mot de passe personnalisé</string>
     <string name="commons__options_title">Options</string>
     <string name="tokens__copy_secret">Copier la clé secrète</string>
     <string name="tokens__copy_link">Copier le lien</string>
@@ -918,9 +918,9 @@
     <string name="settings_open_twofass">Ouvrir 2FAS Pass</string>
     <string name="settings_manage_passwords_title">Gérer les mots de passe</string>
     <string name="quick_setup_drive_sync_title">Synchronisation du coffre-fort</string>
-    <string name="quick_setup_drive_sync_description">Synchronisez vos données de façon sécurisée avec Google Drive au cas où cet appareil serait endommagé ou volé.</string>
-    <string name="commons__file_creation_error">Erreur de la création du fichier</string>
-    <string name="settings__export_pin_needed">Vos Clés secrètes sont protégées. Veuillez choisir un NIP ou le verrouillage biométrique pour les exporter.</string>
+    <string name="quick_setup_drive_sync_description">Synchronisez vos données de façon sécurisée avec Google Drive au cas où cet appareil serait perdu ou endommagé.</string>
+    <string name="commons__file_creation_error">Erreur lors de la création du fichier</string>
+    <string name="settings__export_pin_needed">Vos Clés secrètes sont protégées. Veuillez choisir un code PIN ou le verrouillage biométrique pour les exporter.</string>
     <string name="settings__export_title_tokens">Exporter les jetons</string>
     <string name="settings__export_title_qr_codes">Exporter les QR codes</string>
     <string name="settings__export_title_options">Options d\'export</string>
@@ -945,15 +945,15 @@
     <string name="transfer__export_otp_qr">Exporter tous les jetons en tant que QR codes</string>
     <string name="exportwarning__title_file">Exporter tous les jetons vers un fichier</string>
     <string name="exportwarning__cta_file">Exporter vers un fichier</string>
-    <string name="exportwarning__description_file">Vous êtes sur le point d\'exporter tous vos jetons 2FA - y compris les clés secrètes - sous forme d\'archive ZIP non chiffrée. Ces QR codes peuvent être utilisées pour prendre le contrôle de vos comptes. Veuillez les conserver avec précaution.</string>
+    <string name="exportwarning__description_file">Vous êtes sur le point d\'exporter tous vos jetons 2FA - y compris les clés secrètes - dans un fichier non chiffré. Toute personne ayant accès à ce fichier peut l\'utiliser pour prendre le contrôle de vos comptes. Veuillez le conserver avec précaution.</string>
     <string name="exportwarning__toggle">Je comprends et accepte les risques</string>
     <string name="transfer__import_otpauth_file">Fichier OTPAuth générique</string>
-    <string name="exportwarning__description_qr">Vous êtes sur le point d\'exporter tous vos jetons 2FA sous forme d\'archive ZIP non chiffrée. Ces QR codes peuvent être utilisées pour prendre le contrôle de vos comptes. Veuillez les conserver avec précaution.</string>
+    <string name="exportwarning__description_qr">Vous êtes sur le point d\'exporter tous vos jetons 2FA sous forme d\'archive ZIP non chiffrée. Ces QR codes peuvent être utilisés pour prendre le contrôle de vos comptes. Veuillez les conserver avec précaution.</string>
     <string name="exportwarning__title_qr">Exporter tous les jetons en tant que QR codes</string>
     <string name="exportwarning__cta_qr">Exporter en tant que QR codes</string>
     <string name="commons__icloud_backup_password">Mot de passe de la sauvegarde iCloud</string>
     <string name="backup__manage_title">Gérer la sauvegarde</string>
-    <string name="backup__password_length_error">Le mot de passe doit contenir au minimum %1$d-%2$d caractères.</string>
+    <string name="backup__password_length_error">Le mot de passe doit contenir de %1$d à %2$d caractères.</string>
     <string name="backup__password_characters_error">Le mot de passe doit contenir uniquement des lettres, chiffres, espaces ou symboles.</string>
     <string name="backup__password_match_error">Les mots de passe ne correspondent pas.</string>
     <string name="backup__encryption_title">Chiffrement</string>
@@ -972,8 +972,8 @@
     <string name="pass_promo_banner_positive_cta">Aller au Store</string>
     <string name="pass_promo_banner_negative_cta">Ne plus afficher</string>
     <string name="appearance_dynamic_colors">Couleurs dynamiques</string>
-    <string name="appearance_dynamic_colors_description">Modifiez dynamiquement les couleurs de l’application en fonction de votre fond d’écran.\n</string>
-    <string name="backup__section_note">NOTE : la synchronisation iCloud conserve vos clés de chiffrement dans le trousseau iCloud. Si le trousseau iCloud est désactivé, veuillez exporter vos clés manuellement depuis la section Gérer les sauvegardes ; sans quoi la restauration de données ou la synchronisation avec d\'autres appareils ne sera pas possible.</string>
+    <string name="appearance_dynamic_colors_description">Modifiez dynamiquement les couleurs de l’application en fonction de votre fond d’écran.</string>
+    <string name="backup__section_note">NOTE : la synchronisation iCloud conserve vos clés de chiffrement dans le trousseau iCloud. Si le trousseau iCloud est désactivé, veuillez exporter vos clés manuellement depuis la section Gérer la sauvegarde ; sans quoi la restauration de données ou la synchronisation avec d\'autres appareils ne sera pas possible.</string>
     <string name="backup__keys_import_warning">Importer des clés écrasera vos clés de chiffrement. Souhaitez-vous vraiment continuer ?</string>
     <string name="backup__key_import_system_key">Clé Système</string>
     <string name="backup__keys_import_error">Échec de l\'import des clés.</string>
@@ -989,20 +989,20 @@
     <string name="backup__moved_to_trash_message">La dernière synchronisation iCloud a déplacé tous vos services vers la Corbeille. Vous pouvez les restaurer à tout moment.</string>
     <string name="commons__understood">D\'accord</string>
     <string name="introduction__backup_icloud_description_note">Cette fonctionnalité est activée par défaut et peut être désactivée à tout moment dans les paramètres de sauvegarde de l\'application.</string>
-    <string name="introduction__call_1">Sache simplement que tu es</string>
-    <string name="introduction__call_2">Incroyable !</string>
+    <string name="introduction__call_1">Bienvenue sur</string>
+    <string name="introduction__call_2">2FAS Auth</string>
     <string name="restore__reset__title">Restauration de l\'application</string>
     <string name="login__hello_header">Bonjour à nouveau !</string>
-    <string name="login__hello_header_1">Bonjour ici!</string>
-    <string name="login__hello_header_2">Bon retour parmis nous!</string>
-    <string name="login__hello_header_3">C\'est bon de vous revoir à nouveau!</string>
+    <string name="login__hello_header_1">Bonjour !</string>
+    <string name="login__hello_header_2">Bon retour parmi nous !</string>
+    <string name="login__hello_header_3">C\'est bon de vous revoir !</string>
     <string name="login__hello_header_4">Salut !</string>
     <string name="tokens__empty_list_title">Ajouter un premier service</string>
     <string name="guides__request_service">Demande</string>
     <string name="guides__step_number">Étape %d</string>
     <string name="about__generate_logs">Générer les journaux</string>
     <string name="about__generate_logs_alert_title">Générer les journaux ?</string>
-    <string name="about__generate_logs_alert_message">Voulez-vous générer les journaux ?</string>
+    <string name="about__generate_logs_alert_message">Voulez-vous générer les journaux ? Cela peut prendre un certain temps.</string>
     <string name="about__generate_logs_alert_action">Générer</string>
     <string name="introduction__backup_header">Sauvegarde</string>
     <string name="home__app_review_title">Vous aimez 2FAS Auth ?</string>
@@ -1012,13 +1012,13 @@
     <string name="settings__backup_and_transfer">Sauvegarde et transfert</string>
     <string name="settings__browser_extension_header">Extension de navigateur</string>
     <string name="settings__more">Plus</string>
-    <string name="settings__removed_items">Tokens supprimés</string>
+    <string name="settings__removed_items">Clés 2FA supprimées</string>
     <string name="settings__connected_extensions">Extensions connectées</string>
     <string name="settings__security_description">Gérez les paramètres de sécurité et de confidentialité de l’application.</string>
     <string name="settings__appearance_description">Personnalisez l’apparence et les fonctionnalités de l’application.</string>
-    <string name="settings__removed_items_description">Récupérez ou supprimez définitivement les tokens que vous avez supprimés de l’application.</string>
-    <string name="settings__backup_description">Sauvegardez et synchronisez vos tokens entre vos appareils</string>
-    <string name="settings__import_tokens_description">Importer des tokens depuis d’autres applications.</string>
+    <string name="settings__removed_items_description">Récupérez ou supprimez définitivement les clés 2FA que vous avez supprimées de l’application.</string>
+    <string name="settings__backup_description">Sauvegardez et synchronisez vos clés 2FA entre vos appareils</string>
+    <string name="settings__import_tokens_description">Importer des clés 2FA depuis d’autres applications.</string>
     <string name="settings__connected_extensions_description">Gérez les extensions de navigateur connectées.</string>
     <string name="settings__about_description">Informations sur l’application, version et licences.</string>
     <string name="settings__support_description">Assistance 2FAS</string>
@@ -1040,7 +1040,7 @@
     <string name="externalimport__proton_msg">Exportez vos comptes de Proton Authenticator vers un fichier JSON et importez-le en utilisant le bouton « Choisir un fichier JSON ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
     <string name="externalimport__proton_success_msg">Ce fichier JSON permet d\'importer des clés depuis Proton Authenticator.</string>
     <string name="externalimport__proton_title">Importation des clés 2FA depuis l\'application Proton Authenticator</string>
-    <string name="tokens__group_use_default_name">Utiliser par défaut</string>
+    <string name="tokens__group_use_default_name">Utiliser le nom par défaut</string>
     <string name="externalimport_bitwarden">Bitwarden</string>
     <string name="externalimport__bitwarden_msg">Exportez vos comptes de Bitwarden Authenticator vers un fichier JSON ou CSV non chiffré et importez-le en utilisant le bouton « Choisir un fichier JSON ou CSV ». N\'oubliez pas de supprimer le fichier après avoir réussi l\'importation.</string>
     <string name="externalimport__bitwarden_success_msg">Ce fichier permet d\'importer des clés depuis Bitwarden.</string>
@@ -1083,4 +1083,93 @@
     <string name="externalimport__ga_batch_already_scanned">Ce code QR a déjà été scanné</string>
     <string name="externalimport__ga_batch_different_export">Ce code QR appartient à une autre exportation</string>
     <string name="tokens__copy_token_long">Copier le code</string>
+    <string name="tokens__add_manual_other_settings">Autres paramètres facultatifs</string>
+    <string name="tokens__add_manual_service_name_placeholder">Nom</string>
+    <string name="tokens__add_manual_service_key_placeholder">Clé</string>
+    <string name="tokens__edit_icon">Modifier l’icône</string>
+    <string name="tokens__icon_editor_icon">Icône</string>
+    <string name="tokens__icon_editor_search">Rechercher des services</string>
+    <string name="tokens__icon_editor_label_placeholder">1 ou 2 caractères</string>
+    <string name="tokens__change_icon">Changer l’icône</string>
+    <string name="tokens__service_name_too_short">Le nom fourni est trop court (min. %d caractères)</string>
+    <string name="tokens__service_name_too_long">Le nom fourni est trop long (max. %d caractères)</string>
+    <string name="extension__local_data_unavailable">Vos services sont actuellement indisponibles. Ouvrez 2FAS Auth et réessayez.</string>
+    <string name="storage__key_lost_auto_reset">Si la clé est toujours introuvable, les données locales seront automatiquement réinitialisées. Lancements de l\'application restants avant cela : %d</string>
+    <string name="storage__key_lost_msg">2FAS Auth ne trouve pas la clé qui protège les données stockées sur cet appareil. La clé ne quitte jamais l\'appareil sur lequel elle a été créée ; cela se produit donc généralement après la restauration d\'une sauvegarde ou le passage à un nouvel appareil.\n\nS\'il s\'agit du même appareil et que rien n\'a été restauré, fermez complètement 2FAS puis rouvrez-le, ou redémarrez votre appareil – rien n\'est supprimé pour le moment.\n\nSi vous savez que la clé est perdue, réinitialisez les données locales. Les services synchronisés avec iCloud seront à nouveau téléchargés ; les autres services devront être importés depuis votre fichier de sauvegarde.</string>
+    <string name="storage__key_lost_title">Impossible de déverrouiller vos données</string>
+    <string name="storage__local_data_unavailable_msg">2FAS Auth ne peut pas accéder pour le moment à la clé qui protège vos données, vos services ne peuvent donc pas être affichés. Vos données sont en sécurité et rien n\'a été modifié.\n\nRéessayez dans un instant. Si cela ne fonctionne pas, fermez complètement 2FAS puis rouvrez-le, ou redémarrez votre appareil.\n\nSi le problème persiste, vous pouvez réinitialiser les données locales. Cela supprimera les services stockés sur cet appareil – les services synchronisés avec iCloud seront à nouveau téléchargés.</string>
+    <string name="storage__local_data_unavailable_title">Vos données sont temporairement indisponibles</string>
+    <string name="storage__migration_failed_msg">2FAS Auth n\'a pas pu mettre à jour les données stockées sur cet appareil vers le nouveau format. Vos données n\'ont pas été modifiées.\n\nRéessayez. Si l\'échec persiste, libérez de l\'espace de stockage et redémarrez votre appareil.\n\nEn dernier recours, vous pouvez réinitialiser les données locales. Cela supprimera les services stockés sur cet appareil. Les services synchronisés avec iCloud seront à nouveau téléchargés.</string>
+    <string name="storage__migration_failed_title">Impossible de mettre à jour vos données</string>
+    <string name="storage__reset_confirm_action">Réinitialiser</string>
+    <string name="storage__reset_confirm_msg">Tous les services stockés sur cet appareil seront supprimés. Cette action est irréversible. Les services synchronisés avec iCloud seront à nouveau téléchargés.</string>
+    <string name="storage__reset_confirm_title">Réinitialiser les données locales ?</string>
+    <string name="storage__reset_local_data">Réinitialiser les données locales</string>
+    <string name="storage__still_unavailable">Toujours indisponible. Réessayez dans un instant.</string>
+    <string name="storage__try_again">Réessayer</string>
+    <string name="widget__local_data_unavailable">Ouvrez 2FAS Auth pour charger vos services</string>
+    <string name="backup__cant_create_keys_msg">Les clés de chiffrement n\'ont pas pu être créées. Redémarrez votre appareil. Si le problème persiste, assurez-vous que votre appareil dispose d\'espace de stockage libre et que le trousseau iCloud est activé.</string>
+    <string name="backup__error_cant_create_keys">Impossible de créer les clés de chiffrement</string>
+    <string name="backup__error_missing_all_keys">Les clés de chiffrement de la sauvegarde iCloud sont manquantes</string>
+    <string name="backup__error_missing_system_key">La Clé Système de la sauvegarde iCloud est manquante</string>
+    <string name="backup__error_missing_user_key">Le mot de passe de sauvegarde est requis sur cet appareil</string>
+    <string name="backup__error_unreadable_records">Certaines données de la sauvegarde iCloud sont illisibles</string>
+    <string name="backup__unreadable_records_msg">Certaines données de votre sauvegarde iCloud ne peuvent pas être lues sur cet appareil, la sauvegarde a donc été désactivée. Rien n\'a été modifié. Si vous êtes en train de changer le mot de passe de sauvegarde sur un autre appareil, attendez la fin de l\'opération, puis réactivez la sauvegarde. Si le problème se reproduit, effacez la sauvegarde iCloud et recommencez à partir des données de cet appareil.</string>
+    <string name="backup__missing_key_clear_action">Effacer la sauvegarde</string>
+    <string name="backup__missing_key_clear_confirm_msg">Tout le contenu de votre sauvegarde iCloud sera supprimé et remplacé par les données de cet appareil. Cette action est irréversible.</string>
+    <string name="backup__missing_key_clear_confirm_title">Effacer la sauvegarde iCloud ?</string>
+    <string name="backup__missing_key_clear_failed">La sauvegarde iCloud n\'a pas pu être effacée. Vérifiez votre connexion Internet et réessayez. Rien n\'a été modifié.</string>
+    <string name="backup__missing_key_clear_msg">Effacez la sauvegarde iCloud et recommencez à partir des données de cet appareil.</string>
+    <string name="backup__missing_key_clear_title">Je n\'ai pas les clés</string>
+    <string name="backup__missing_key_import_msg">Si vous avez exporté vos clés de chiffrement dans un fichier, importez ce fichier pour rétablir l\'accès.</string>
+    <string name="backup__missing_key_import_title">Importer les clés manquantes</string>
+    <string name="backup__missing_key_keychain_msg">Ouvrez l\'app Réglages, touchez votre nom, puis iCloud, et vérifiez que Mots de passe et trousseau est activé. Les clés manquantes pourront alors être resynchronisées automatiquement.</string>
+    <string name="backup__missing_key_keychain_title">Vérifiez que le trousseau iCloud est activé</string>
+    <string name="backup__missing_key_password_action">Saisir le mot de passe</string>
+    <string name="backup__missing_key_password_msg">Votre sauvegarde iCloud est protégée par un mot de passe. Saisissez-le pour accéder à la sauvegarde sur cet appareil.</string>
+    <string name="backup__missing_key_password_title">Saisissez votre mot de passe de sauvegarde</string>
+    <string name="backup__missing_key_password_wrong">Ce mot de passe ne correspond pas à votre sauvegarde iCloud. Réessayez.</string>
+    <string name="backup__missing_key_title_all">Les clés de chiffrement de votre sauvegarde iCloud sont manquantes</string>
+    <string name="backup__missing_key_title_system">La Clé Système de votre sauvegarde iCloud est manquante</string>
+    <string name="backup__missing_key_title_user">Votre mot de passe de sauvegarde est requis</string>
+    <string name="backup__keys_import_wrong_keys">Ces clés ne peuvent pas déchiffrer votre sauvegarde iCloud – elle a été chiffrée avec d\'autres clés ou avec un mot de passe. Rien n\'a été modifié.</string>
+    <string name="backup__missing_key_create_action">Créer une nouvelle clé</string>
+    <string name="backup__missing_key_create_confirm_msg">Si un autre appareil possède encore la Clé Système actuelle, elle y sera également remplacée et cet appareil vous redemandera le mot de passe de sauvegarde. Les clés précédemment exportées dans un fichier ne fonctionneront plus.</string>
+    <string name="backup__missing_key_create_confirm_title">Créer une nouvelle Clé Système ?</string>
+    <string name="backup__missing_key_create_msg">N\'utilisez cette option que si aucun de vos autres appareils ne possède la Clé Système. Ils vous redemanderont le mot de passe de sauvegarde.</string>
+    <string name="backup__missing_key_create_title">Créer une nouvelle Clé Système</string>
+    <string name="backup__missing_key_local_system_msg">Votre sauvegarde iCloud est protégée par votre mot de passe. Sans la Clé Système, cet appareil ne peut ni exporter les clés de chiffrement ni s\'appairer avec une Apple Watch.</string>
+    <string name="backup__missing_key_title_local_system">La Clé Système de la sauvegarde iCloud est manquante sur cet appareil</string>
+    <string name="backup__encryption">Chiffrement :</string>
+    <string name="backup__encryption_password">Mot de passe personnalisé</string>
+    <string name="backup__encryption_system_key">Clé Système</string>
+    <string name="backup__keys_import_unverified_title">Impossible de vérifier ces clés</string>
+    <string name="backup__keys_import_unverified_warning">Votre sauvegarde iCloud est protégée par un mot de passe, les clés du fichier ne peuvent donc pas être vérifiées avec celle-ci. Elles remplaceront les clés de chiffrement sur tous vos appareils. S\'il ne s\'agit pas des clés de cette sauvegarde, vos autres appareils vous redemanderont le mot de passe de sauvegarde et les Apple Watch associées devront être de nouveau associées. N\'importez qu\'un fichier exporté depuis cette sauvegarde.</string>
+    <string name="backup__icloud_sync_status">État de la synchronisation iCloud</string>
+    <string name="backup__cloud_error_resolve_action">Resolve</string>
+    <string name="commons__check">Check</string>
+    <string name="autofill__add_address">Add website</string>
+    <string name="autofill__address_duplicate">This website is already linked.</string>
+    <string name="autofill__address_invalid">Enter a valid website address.</string>
+    <string name="autofill__address_placeholder">example.com</string>
+    <string name="autofill__biometry_reason">Unlock to fill the code</string>
+    <string name="autofill__blocked_description">Filling codes is blocked by your organization.</string>
+    <string name="autofill__empty_description">Add a service in 2FAS to fill its codes here.</string>
+    <string name="autofill__empty_title">No services</string>
+    <string name="autofill__enable">Fill codes from 2FAS</string>
+    <string name="autofill__enable_footer">Lets you fill verification codes directly in Safari and apps. Turn it on or off in system Settings.</string>
+    <string name="autofill__link_permanently">Always use for %s</string>
+    <string name="autofill__linked_addresses">Linked websites</string>
+    <string name="autofill__linked_addresses_footer">Codes for this service are suggested on these websites.</string>
+    <string name="autofill__managed_by_organization">Managed by your organization</string>
+    <string name="autofill__remove_address_title">Remove this website?</string>
+    <string name="autofill__select_service">Select service</string>
+    <string name="autofill__skip_pin">Fill linked services without PIN</string>
+    <string name="autofill__skip_pin_footer">Codes for services linked to a website are filled from the keyboard suggestion without asking for your PIN or biometrics.</string>
+    <string name="autofill__status_off">Off</string>
+    <string name="autofill__status_on">On</string>
+    <string name="autofill__suggested">Suggested</string>
+    <string name="autofill__title">AutoFill codes</string>
+    <string name="autofill__unavailable_description">Open 2FAS to finish updating, then try again.</string>
+    <string name="autofill__unavailable_title">2FAS needs to be opened</string>
 </resources>

@@ -1,9 +1,14 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.security.ui.lock
 
 import androidx.lifecycle.ViewModel
 import com.twofasapp.common.ktx.launchScoped
 import com.twofasapp.common.logger.Flog
-import com.twofasapp.common.time.TimeProvider
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.domain.InvalidPinStatus
 import com.twofasapp.data.session.domain.LockMethod
@@ -14,10 +19,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class LockViewModel(
     private val securityRepository: SecurityRepository,
-    private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(LockUiState())
@@ -31,11 +36,21 @@ internal class LockViewModel(
             ) { a, b, c -> Triple(a, b, c) }
                 .collect { (lockMethod, pinOptions, invalidPinStatus) ->
                     uiState.update { state ->
+                        val lockoutEnded = state.invalidPinStatus.shouldBlock && !invalidPinStatus.shouldBlock
                         state.copy(
                             lockMethod = lockMethod,
                             invalidPinStatus = invalidPinStatus,
                             digits = pinOptions.digits,
-                            pinScreenState = PinScreenState.Default,
+                            pinScreenState = if (state.pinScreenState == PinScreenState.Loading) {
+                                PinScreenState.Default
+                            } else {
+                                state.pinScreenState
+                            },
+                            errorMessage = if (lockoutEnded || invalidPinStatus.shouldBlock) {
+                                null
+                            } else {
+                                state.errorMessage
+                            },
                         )
                     }
                 }
@@ -43,6 +58,8 @@ internal class LockViewModel(
     }
 
     fun pinEntered(pin: String) {
+        if (uiState.value.invalidPinStatus.shouldBlock || uiState.value.pinScreenState == PinScreenState.Verifying) return
+
         launchScoped {
             uiState.update { it.copy(pinScreenState = PinScreenState.Verifying) }
 
@@ -51,23 +68,16 @@ internal class LockViewModel(
                 securityRepository.editInvalidPinStatus(InvalidPinStatus.Default)
                 publishEvent(LockUiEvent.Finish)
             } else {
-                delay(150)
+                delay(150.milliseconds)
 
-                // Increment attempt
-                with(securityRepository.observeInvalidPinStatus().first()) {
-                    Flog.persist(tag = "Lock", message = "Unlock with pin: invalid (attempts=${attempts + 1})")
-                    securityRepository.editInvalidPinStatus(
-                        copy(
-                            attempts = attempts + 1,
-                            lastAttemptSinceBootMs = timeProvider.systemElapsedTime(),
-                        ),
-                    )
-                }
+                val updatedStatus = securityRepository.recordInvalidPinAttempt()
+                Flog.persist(tag = "Lock", message = "Unlock with pin: invalid (attempts=${updatedStatus.attempts})")
 
                 uiState.update {
                     it.copy(
                         pinScreenState = PinScreenState.Default,
-                        errorMessage = R.string.security__pin_error_incorrect,
+                        invalidPinStatus = updatedStatus,
+                        errorMessage = if (updatedStatus.shouldBlock) null else R.string.security__pin_error_incorrect,
                     )
                 }
                 publishEvent(LockUiEvent.NotifyInvalidPin)
@@ -86,7 +96,18 @@ internal class LockViewModel(
 
     fun refreshBlockTimeLeft() {
         launchScoped {
-            uiState.update { it.copy(invalidPinStatus = securityRepository.observeInvalidPinStatus().first()) }
+            val refreshedStatus = securityRepository.observeInvalidPinStatus().first()
+            uiState.update { state ->
+                val lockoutEnded = state.invalidPinStatus.shouldBlock && !refreshedStatus.shouldBlock
+                state.copy(
+                    invalidPinStatus = refreshedStatus,
+                    errorMessage = if (lockoutEnded || refreshedStatus.shouldBlock) {
+                        null
+                    } else {
+                        state.errorMessage
+                    },
+                )
+            }
         }
     }
 

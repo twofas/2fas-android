@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.security.ui.changepin
 
 import androidx.compose.foundation.layout.Box
@@ -12,12 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.twofasapp.android.navigation.Navigator
 import com.twofasapp.android.navigation.Screen
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
 import com.twofasapp.feature.security.ui.pin.SettingsPinScreen
+import com.twofasapp.feature.security.ui.pin.formattedTimeLeft
 import com.twofasapp.feature.security.ui.pin.notifyInvalidPin
 import com.twofasapp.locale.R
 import org.koin.androidx.compose.koinViewModel
@@ -35,6 +44,10 @@ internal fun ChangePinScreen(
             navigator.popTo(Screen.Security, inclusive = false)
             navigator.open(Screen.SetupPin)
         }
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.refreshBlockTimeLeft()
     }
 
     Content(
@@ -71,8 +84,16 @@ private fun Content(
                 digits = uiState.digits.value,
                 enteredDigits = uiState.enteredPin.length,
                 message = stringResource(id = R.string.security__enter_current_pin),
-                errorMessage = uiState.errorMessage?.let { stringResource(id = it) }.orEmpty(),
-                enabled = !uiState.verifying,
+                errorMessage = when {
+                    uiState.invalidPinStatus.shouldBlock -> stringResource(
+                        id = R.string.security__too_many_attempts_try_again_after,
+                        uiState.invalidPinStatus.formattedTimeLeft(),
+                    )
+
+                    uiState.errorMessage != null -> stringResource(id = uiState.errorMessage)
+                    else -> ""
+                },
+                enabled = !uiState.verifying && !uiState.invalidPinStatus.shouldBlock,
                 loading = uiState.verifying,
                 onKeyClick = onKeyClick,
                 onBackspaceClick = onBackspaceClick,

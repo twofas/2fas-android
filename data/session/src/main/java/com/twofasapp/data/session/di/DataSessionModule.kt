@@ -1,8 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.session.di
 
 import com.twofasapp.common.di.KoinModule
 import com.twofasapp.data.session.CustomizationRepository
 import com.twofasapp.data.session.CustomizationRepositoryImpl
+import com.twofasapp.data.session.PinLockout
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.SecurityRepositoryImpl
 import com.twofasapp.data.session.SessionRepository
@@ -26,6 +33,7 @@ class DataSessionModule : KoinModule {
         singleOf(::SettingsRepositoryImpl) { bind<SettingsRepository>() }
         singleOf(::CustomizationRepositoryImpl) { bind<CustomizationRepository>() }
 
+        singleOf(::PinLockout)
         singleOf(::SecurityRepositoryImpl) { bind<SecurityRepository>() }
 
         singleOf(::DisableScreenshotsWorkDispatcher)
