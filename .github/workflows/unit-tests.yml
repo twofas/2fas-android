@@ -20,10 +20,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -50,14 +50,14 @@ jobs:
           printf '%s' "$DEBUG_SIGNING_JKS_B64" | tr -d '\r\n ' | base64 --decode > config/debug_signing.jks
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Run unit tests and aggregate report
         run: ./gradlew testDebugUnitTest allUnitTestReport --continue --stacktrace
 
       - name: Upload aggregated HTML test report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: unit-test-report
           path: build/reports/allTests/
