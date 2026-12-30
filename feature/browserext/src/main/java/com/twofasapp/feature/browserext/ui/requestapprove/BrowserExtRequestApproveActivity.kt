@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.browserext.ui.requestapprove
 
 import android.os.Bundle
@@ -31,7 +37,9 @@ class BrowserExtRequestApproveActivity : ComponentActivity(), AuthAware {
             sendBroadcast(BrowserExtRequestReceiver.createIntent(this, payload))
             finish()
         } else {
-            authTracker.onBrowserExtRequest()
+            if (savedInstanceState == null) {
+                authTracker.onBrowserExtRequest()
+            }
 
             lifecycle.addObserver(
                 AuthLifecycle(
