@@ -107,22 +107,7 @@ class ExportQrCodesViewModelTest {
     }
 
     @Test
-    fun `onSaveAuthenticated publishes LaunchSavePicker with zip filename`() = runTest {
-        val viewModel = createViewModel()
-
-        viewModel.onSaveAuthenticated()
-
-        val event = viewModel.uiState.value.events.single()
-            .shouldBeInstanceOf<ExportQrCodesUiEvent.LaunchSavePicker>()
-        event.filename shouldStartWith "QRCodes_"
-        event.filename shouldEndWith ".zip"
-    }
-
-    @Test
-    fun `saveZipToUri writes zip and publishes SaveSuccess`() = runTest {
-        val destinationUri = mockk<Uri>()
-        val output = ByteArrayOutputStream()
-        every { contentResolver.openOutputStream(destinationUri, "wt") } returns output
+    fun `onSaveAuthenticated prepares zip and publishes LaunchSavePicker`() = runTest {
         coEvery { exporter.exportToFile(any()) } answers {
             val file = firstArg<File>()
             file.parentFile?.mkdirs()
@@ -131,31 +116,73 @@ class ExportQrCodesViewModelTest {
         }
         val viewModel = createViewModel()
 
-        viewModel.saveZipToUri(destinationUri)
+        viewModel.onSaveAuthenticated()
 
         viewModel.uiState.value.isExporting shouldBe false
-        viewModel.uiState.value.events shouldBe listOf(ExportQrCodesUiEvent.SaveSuccess)
-        output.toByteArray().decodeToString() shouldBe "zipdata"
+        val event = viewModel.uiState.value.events.single()
+            .shouldBeInstanceOf<ExportQrCodesUiEvent.LaunchSavePicker>()
+        event.filename shouldStartWith "QRCodes_"
+        event.filename shouldEndWith ".zip"
     }
 
     @Test
-    fun `saveZipToUri publishes ExportError when exporter fails`() = runTest {
-        val destinationUri = mockk<Uri>()
+    fun `onSaveAuthenticated publishes ExportError when exporter fails`() = runTest {
         coEvery { exporter.exportToFile(any()) } throws IllegalStateException("boom")
         val viewModel = createViewModel()
 
-        viewModel.saveZipToUri(destinationUri)
+        viewModel.onSaveAuthenticated()
 
         viewModel.uiState.value.isExporting shouldBe false
         viewModel.uiState.value.events shouldBe listOf(ExportQrCodesUiEvent.ExportError)
     }
 
     @Test
-    fun `ignores concurrent export request while export is active`() = runTest {
+    fun `saveZipToUri copies prepared zip deletes cache file and publishes SaveSuccess`() = runTest {
         val destinationUri = mockk<Uri>()
-        val gate = CompletableDeferred<Int>()
         val output = ByteArrayOutputStream()
+        lateinit var preparedFile: File
         every { contentResolver.openOutputStream(destinationUri, "wt") } returns output
+        coEvery { exporter.exportToFile(any()) } answers {
+            preparedFile = firstArg()
+            preparedFile.parentFile?.mkdirs()
+            preparedFile.writeBytes("zipdata".toByteArray())
+            1
+        }
+        val viewModel = createViewModel()
+
+        viewModel.onSaveAuthenticated()
+        val launchEvent = viewModel.uiState.value.events.single()
+        viewModel.consumeEvent(launchEvent)
+
+        viewModel.saveZipToUri(destinationUri)
+
+        viewModel.uiState.value.isExporting shouldBe false
+        viewModel.uiState.value.events shouldBe listOf(ExportQrCodesUiEvent.SaveSuccess)
+        output.toByteArray().decodeToString() shouldBe "zipdata"
+        preparedFile.exists() shouldBe false
+    }
+
+    @Test
+    fun `onSavePickerDismissed deletes prepared temp file`() = runTest {
+        lateinit var preparedFile: File
+        coEvery { exporter.exportToFile(any()) } answers {
+            preparedFile = firstArg()
+            preparedFile.parentFile?.mkdirs()
+            preparedFile.writeBytes("zipdata".toByteArray())
+            1
+        }
+        val viewModel = createViewModel()
+
+        viewModel.onSaveAuthenticated()
+        preparedFile.exists() shouldBe true
+
+        viewModel.onSavePickerDismissed()
+        preparedFile.exists() shouldBe false
+    }
+
+    @Test
+    fun `ignores concurrent export request while export is active`() = runTest {
+        val gate = CompletableDeferred<Int>()
         coEvery { exporter.exportToFile(any()) } coAnswers {
             val file = firstArg<File>()
             file.parentFile?.mkdirs()
@@ -164,10 +191,10 @@ class ExportQrCodesViewModelTest {
         }
         val viewModel = createViewModel()
 
-        viewModel.saveZipToUri(destinationUri)
+        viewModel.onSaveAuthenticated()
         viewModel.uiState.value.isExporting shouldBe true
 
-        viewModel.saveZipToUri(destinationUri)
+        viewModel.onSaveAuthenticated()
         viewModel.uiState.value.isExporting shouldBe true
 
         gate.complete(1)
@@ -177,6 +204,12 @@ class ExportQrCodesViewModelTest {
 
     @Test
     fun `consumeEvent removes handled event`() = runTest {
+        coEvery { exporter.exportToFile(any()) } answers {
+            val file = firstArg<File>()
+            file.parentFile?.mkdirs()
+            file.writeBytes("zipdata".toByteArray())
+            1
+        }
         val viewModel = createViewModel()
         viewModel.onSaveAuthenticated()
         val event = viewModel.uiState.value.events.single()

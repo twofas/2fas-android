@@ -6,7 +6,6 @@
 
 package com.twofasapp.feature.home.ui.editservice
 
-import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,6 +51,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.twofasapp.android.ktx.shareFile
 import com.twofasapp.common.domain.Service
 import com.twofasapp.core.design.MdtIcons
 import com.twofasapp.core.design.MdtTheme
@@ -106,22 +106,21 @@ internal fun EditServiceScreen(
     }
 
     uiState.events.firstOrNull()?.let { event ->
-        viewModel.consumeEvent(event)
-        when (event) {
-            is EditServiceUiEvent.ShareQrCode -> {
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "image/png"
-                    putExtra(Intent.EXTRA_STREAM, event.uri)
-                    putExtra(Intent.EXTRA_SUBJECT, event.filename)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                context.startActivity(Intent.createChooser(shareIntent, strings.qrCodeShare))
-            }
+        LaunchedEffect(event) {
+            viewModel.consumeEvent(event)
+            when (event) {
+                is EditServiceUiEvent.ShareQrCode -> context.shareFile(
+                    uri = event.uri,
+                    mimeType = "image/png",
+                    chooserTitle = strings.qrCodeShare,
+                    subject = event.filename,
+                )
 
-            is EditServiceUiEvent.LaunchSaveQrPicker -> saveQrLauncher.launch(event.filename)
-            is EditServiceUiEvent.CopyUri -> activity.copyToClipboard(event.uri, isSensitive = true)
-            EditServiceUiEvent.SaveQrSuccess -> context.toastShort(strings.backupDownloadSuccess)
-            EditServiceUiEvent.ExportQrError -> context.toastShort(strings.exportFileCreationError)
+                is EditServiceUiEvent.LaunchSaveQrPicker -> saveQrLauncher.launch(event.filename)
+                is EditServiceUiEvent.CopyUri -> activity.copyToClipboard(event.uri, isSensitive = true)
+                EditServiceUiEvent.SaveQrSuccess -> context.toastShort(strings.backupDownloadSuccess)
+                EditServiceUiEvent.ExportQrError -> context.toastShort(strings.exportFileCreationError)
+            }
         }
     }
 

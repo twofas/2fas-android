@@ -48,6 +48,7 @@ internal class ExportQrCodesViewModel(
 
     private var exportJob: Job? = null
     private var exportToken: Long = 0L
+    private var pendingSaveFile: File? = null
 
     init {
         launchScoped {
@@ -106,43 +107,35 @@ internal class ExportQrCodesViewModel(
     }
 
     fun onSaveAuthenticated() {
-        publishEvent(ExportQrCodesUiEvent.LaunchSavePicker(qrFilenameFormatter.formatZipFilename()))
-    }
-
-    fun saveZipToUri(destinationUri: Uri) {
         if (exportJob?.isActive == true) return
         val token = ++exportToken
         uiState.update { it.copy(isExporting = true) }
 
         exportJob = launchScoped {
-            val tempFile = File(File(context.cacheDir, "export"), "tmp_${qrFilenameFormatter.formatZipFilename()}")
             try {
                 runSafely {
-                    val count = qrCodesZipExporter.exportToFile(tempFile)
                     withContext(dispatchers.io) {
-                        val outputStream = runCatching { context.contentResolver.openOutputStream(destinationUri, "wt") }.getOrNull()
-                            ?: context.contentResolver.openOutputStream(destinationUri, "w")
+                        val exportDir = File(context.cacheDir, "export")
+                        exportDir.deleteRecursively()
+                        exportDir.mkdirs()
 
-                        requireNotNull(outputStream) { "Unable to open output stream" }
-                        outputStream.use { stream ->
-                            tempFile.inputStream().use { input ->
-                                input.copyTo(stream)
-                            }
-                            (stream as? FileOutputStream)?.channel?.truncate(tempFile.length())
-                        }
+                        val filename = qrFilenameFormatter.formatZipFilename()
+                        val file = File(exportDir, filename)
+                        val count = qrCodesZipExporter.exportToFile(file)
+                        file to (filename to count)
                     }
-                    count
                 }
-                    .onSuccess { count ->
-                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP save: success count=$count")
-                        publishEvent(ExportQrCodesUiEvent.SaveSuccess)
+                    .onSuccess { (file, meta) ->
+                        val (filename, count) = meta
+                        pendingSaveFile = file
+                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP prepare save: success count=$count")
+                        publishEvent(ExportQrCodesUiEvent.LaunchSavePicker(filename))
                     }
                     .onFailure { e ->
-                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP save: failed error=${e::class.simpleName}")
+                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP prepare save: failed error=${e::class.simpleName}")
                         publishEvent(ExportQrCodesUiEvent.ExportError)
                     }
             } finally {
-                tempFile.delete()
                 if (exportToken == token) {
                     exportJob = null
                     uiState.update { it.copy(isExporting = false) }
@@ -151,11 +144,84 @@ internal class ExportQrCodesViewModel(
         }
     }
 
+    fun saveZipToUri(destinationUri: Uri) {
+        if (exportJob?.isActive == true) return
+        val token = ++exportToken
+        val preparedFile = pendingSaveFile
+        pendingSaveFile = null
+        val needsGeneration = preparedFile == null || !preparedFile.exists()
+
+        if (needsGeneration) {
+            uiState.update { it.copy(isExporting = true) }
+        }
+
+        exportJob = launchScoped {
+            try {
+                runSafely {
+                    val sourceFile = if (!needsGeneration) {
+                        preparedFile!!
+                    } else {
+                        val exportDir = File(context.cacheDir, "export")
+                        exportDir.deleteRecursively()
+                        exportDir.mkdirs()
+
+                        val file = File(exportDir, "tmp_${qrFilenameFormatter.formatZipFilename()}")
+                        qrCodesZipExporter.exportToFile(file)
+                        file
+                    }
+
+                    try {
+                        withContext(dispatchers.io) {
+                            val outputStream = runCatching { context.contentResolver.openOutputStream(destinationUri, "wt") }.getOrNull()
+                                ?: context.contentResolver.openOutputStream(destinationUri, "w")
+
+                            requireNotNull(outputStream) { "Unable to open output stream" }
+                            outputStream.use { stream ->
+                                sourceFile.inputStream().use { input ->
+                                    input.copyTo(stream)
+                                }
+                                (stream as? FileOutputStream)?.channel?.truncate(sourceFile.length())
+                            }
+                        }
+                    } finally {
+                        sourceFile.delete()
+                    }
+                }
+                    .onSuccess {
+                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP save: success")
+                        publishEvent(ExportQrCodesUiEvent.SaveSuccess)
+                    }
+                    .onFailure { e ->
+                        Flog.persist(tag = "ExportQr", message = "Export QR ZIP save: failed error=${e::class.simpleName}")
+                        publishEvent(ExportQrCodesUiEvent.ExportError)
+                    }
+            } finally {
+                if (exportToken == token) {
+                    exportJob = null
+                    uiState.update { it.copy(isExporting = false) }
+                }
+            }
+        }
+    }
+
+    fun onSavePickerDismissed() {
+        pendingSaveFile?.delete()
+        pendingSaveFile = null
+    }
+
     fun cancelExport() {
         exportToken++
         exportJob?.cancel()
         exportJob = null
+        pendingSaveFile?.delete()
+        pendingSaveFile = null
         uiState.update { it.copy(isExporting = false) }
+    }
+
+    override fun onCleared() {
+        pendingSaveFile?.delete()
+        pendingSaveFile = null
+        super.onCleared()
     }
 
     fun consumeEvent(event: ExportQrCodesUiEvent) {
