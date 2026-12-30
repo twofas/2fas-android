@@ -1,8 +1,23 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.home.ui.editservice
 
+import android.app.Application
+import android.net.Uri
+import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
+import com.twofasapp.android.qr.QrFilenameFormatter
+import com.twofasapp.android.qr.QrGenerator
+import com.twofasapp.android.qr.ServiceUriFormatter
+import com.twofasapp.common.coroutines.Dispatchers
 import com.twofasapp.common.domain.Service
+import com.twofasapp.common.environment.AppBuild
 import com.twofasapp.common.ktx.launchScoped
+import com.twofasapp.common.ktx.runSafely
 import com.twofasapp.common.logger.Flog
 import com.twofasapp.data.services.GroupsRepository
 import com.twofasapp.data.services.ServicesRepository
@@ -12,12 +27,21 @@ import com.twofasapp.data.session.domain.LockMethod
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 
 internal class EditServiceViewModel(
     private val serviceId: Long,
+    private val context: Application,
+    private val appBuild: AppBuild,
+    private val dispatchers: Dispatchers,
     private val groupsRepository: GroupsRepository,
     private val servicesRepository: ServicesRepository,
     private val securityRepository: SecurityRepository,
+    private val qrGenerator: QrGenerator,
+    private val qrFilenameFormatter: QrFilenameFormatter,
+    private val serviceUriFormatter: ServiceUriFormatter,
 ) : ViewModel() {
 
     val uiState = MutableStateFlow(EditServiceUiState())
@@ -130,6 +154,7 @@ internal class EditServiceViewModel(
                 isQrVisible = true,
             )
         }
+        loadQrCodeBitmap()
     }
 
     fun toggleSecretVisibility() {
@@ -137,7 +162,47 @@ internal class EditServiceViewModel(
     }
 
     fun toggleQrVisibility() {
-        uiState.update { it.copy(isQrVisible = uiState.value.isQrVisible.not()) }
+        val shouldShow = uiState.value.isQrVisible.not()
+        uiState.update {
+            it.copy(
+                isQrVisible = shouldShow,
+                qrCodeBitmap = if (shouldShow) it.qrCodeBitmap else null,
+            )
+        }
+        if (shouldShow) {
+            loadQrCodeBitmap()
+        }
+    }
+
+    fun onSaveQrClick() {
+        val service = uiState.value.service
+        val filename = qrFilenameFormatter.formatSinglePngFilename(service.name, service.info)
+        publishEvent(EditServiceUiEvent.LaunchSaveQrPicker(filename))
+    }
+
+    fun onCopyUriClick() {
+        val uri = serviceUriFormatter.format(uiState.value.service)
+        publishEvent(EditServiceUiEvent.CopyUri(uri))
+    }
+
+    private fun loadQrCodeBitmap() {
+        val service = uiState.value.service
+        launchScoped {
+            runSafely {
+                withContext(dispatchers.io) {
+                    qrGenerator.generateImageBitmap(serviceUriFormatter.format(service))
+                }
+            }
+                .onSuccess { bitmap ->
+                    if (uiState.value.isQrVisible) {
+                        uiState.update { it.copy(qrCodeBitmap = bitmap) }
+                    }
+                }
+                .onFailure { e ->
+                    Flog.persist(tag = "Services", message = "Generate QR bitmap: failed error=${e::class.simpleName}")
+                    publishEvent(EditServiceUiEvent.ExportQrError)
+                }
+        }
     }
 
     fun saveService() {
@@ -146,5 +211,68 @@ internal class EditServiceViewModel(
             Flog.persist(tag = "Services", message = "Edit: id=${uiState.value.service.id}")
             uiState.update { it.copy(finish = true) }
         }
+    }
+
+    fun shareServiceQrCode() {
+        val service = uiState.value.service
+        launchScoped {
+            runSafely {
+                withContext(dispatchers.io) {
+                    val bytes = qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
+                    val filename = qrFilenameFormatter.formatSinglePngFilename(service.name, service.info)
+                    val exportDir = File(context.cacheDir, "export")
+                    exportDir.deleteRecursively()
+                    exportDir.mkdirs()
+
+                    val file = File(exportDir, filename)
+                    file.writeBytes(bytes)
+                    val uri = FileProvider.getUriForFile(context, appBuild.id, file)
+                    uri to filename
+                }
+            }
+                .onSuccess { (uri, filename) ->
+                    Flog.persist(tag = "Services", message = "Export QR share: id=${service.id}")
+                    publishEvent(EditServiceUiEvent.ShareQrCode(uri = uri, filename = filename))
+                }
+                .onFailure { e ->
+                    Flog.persist(tag = "Services", message = "Export QR share: failed error=${e::class.simpleName}")
+                    publishEvent(EditServiceUiEvent.ExportQrError)
+                }
+        }
+    }
+
+    fun saveServiceQrCode(destinationUri: Uri) {
+        val service = uiState.value.service
+        launchScoped {
+            runSafely {
+                withContext(dispatchers.io) {
+                    val bytes = qrGenerator.generatePngBytes(serviceUriFormatter.format(service))
+                    val outputStream = runCatching { context.contentResolver.openOutputStream(destinationUri, "wt") }.getOrNull()
+                        ?: context.contentResolver.openOutputStream(destinationUri, "w")
+
+                    requireNotNull(outputStream) { "Unable to open output stream" }
+                    outputStream.use { stream ->
+                        stream.write(bytes)
+                        (stream as? FileOutputStream)?.channel?.truncate(bytes.size.toLong())
+                    }
+                }
+            }
+                .onSuccess {
+                    Flog.persist(tag = "Services", message = "Export QR save: id=${service.id}")
+                    publishEvent(EditServiceUiEvent.SaveQrSuccess)
+                }
+                .onFailure { e ->
+                    Flog.persist(tag = "Services", message = "Export QR save: failed error=${e::class.simpleName}")
+                    publishEvent(EditServiceUiEvent.ExportQrError)
+                }
+        }
+    }
+
+    fun consumeEvent(event: EditServiceUiEvent) {
+        uiState.update { it.copy(events = it.events.minus(event)) }
+    }
+
+    private fun publishEvent(event: EditServiceUiEvent) {
+        uiState.update { it.copy(events = it.events.plus(event).distinct()) }
     }
 }

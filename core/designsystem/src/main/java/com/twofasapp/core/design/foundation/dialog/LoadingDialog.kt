@@ -20,6 +20,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.twofasapp.core.design.foundation.preview.PreviewText
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.progress.CircularProgressIndicator
+import com.twofasapp.locale.MdtLocale
 
 @Composable
 fun LoadingDialog(
@@ -35,7 +36,7 @@ fun LoadingDialog(
             dismissOnBackPress = false,
             dismissOnClickOutside = false,
         ),
-        negative = "Cancel",
+        negative = MdtLocale.strings.commonCancel,
         onNegativeClick = onCancelClick,
     ) {
         Box(

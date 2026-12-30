@@ -28,5 +28,4 @@ dependencies {
     implementation(libs.bundles.viewModel)
     implementation(libs.bundles.playReview)
     implementation(libs.timber)
-    implementation(libs.zxing)
 }

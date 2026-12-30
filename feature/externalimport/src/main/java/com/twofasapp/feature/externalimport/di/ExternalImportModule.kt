@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.externalimport.di
 
 import com.twofasapp.common.di.KoinModule
@@ -12,12 +18,16 @@ import com.twofasapp.feature.externalimport.domain.LastPassImporter
 import com.twofasapp.feature.externalimport.domain.OnePasswordImporter
 import com.twofasapp.feature.externalimport.domain.OtpAuthFileImporter
 import com.twofasapp.feature.externalimport.domain.ProtonAuthenticatorImporter
+import com.twofasapp.feature.externalimport.domain.QrCodesZipExporter
 import com.twofasapp.feature.externalimport.domain.RaivoImporter
+import com.twofasapp.feature.externalimport.ui.exportqr.ExportQrCodesViewModel
 import com.twofasapp.feature.externalimport.ui.main.ExternalImportViewModel
 import com.twofasapp.feature.externalimport.ui.result.ExternalImportResultViewModel
 import com.twofasapp.feature.externalimport.ui.scan.ExternalImportScanViewModel
+import com.twofasapp.feature.externalimport.ui.selector.ExternalImportSelectorViewModel
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 class ExternalImportModule : KoinModule {
@@ -70,5 +80,9 @@ class ExternalImportModule : KoinModule {
         factoryOf(::OnePasswordImporter)
         factoryOf(::EnteImporter)
         factoryOf(::OtpAuthFileImporter)
+        factoryOf(::QrCodesZipExporter)
+
+        viewModelOf(::ExternalImportSelectorViewModel)
+        viewModelOf(::ExportQrCodesViewModel)
     }
 }

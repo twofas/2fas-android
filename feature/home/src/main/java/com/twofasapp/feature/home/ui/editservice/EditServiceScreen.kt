@@ -1,6 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.home.ui.editservice
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,7 +44,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -66,6 +74,7 @@ import com.twofasapp.core.design.foundation.textfield.TextField
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
 import com.twofasapp.core.design.ktx.copyToClipboard
 import com.twofasapp.core.design.ktx.currentActivity
+import com.twofasapp.core.design.ktx.toastShort
 import com.twofasapp.core.design.theme.RoundedShape12
 import com.twofasapp.core.design.theme.RoundedShape16
 import com.twofasapp.data.services.domain.Group
@@ -87,7 +96,34 @@ internal fun EditServiceScreen(
     viewModel: EditServiceViewModel,
 ) {
     val uiState = viewModel.uiState.collectAsState().value
+    val context = LocalContext.current
+    val activity = LocalContext.currentActivity
+    val strings = MdtLocale.strings
     var showUnsavedChangesDialog by remember { mutableStateOf(false) }
+
+    val saveQrLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
+        uri?.let { viewModel.saveServiceQrCode(it) }
+    }
+
+    uiState.events.firstOrNull()?.let { event ->
+        viewModel.consumeEvent(event)
+        when (event) {
+            is EditServiceUiEvent.ShareQrCode -> {
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "image/png"
+                    putExtra(Intent.EXTRA_STREAM, event.uri)
+                    putExtra(Intent.EXTRA_SUBJECT, event.filename)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                context.startActivity(Intent.createChooser(shareIntent, strings.qrCodeShare))
+            }
+
+            is EditServiceUiEvent.LaunchSaveQrPicker -> saveQrLauncher.launch(event.filename)
+            is EditServiceUiEvent.CopyUri -> activity.copyToClipboard(event.uri, isSensitive = true)
+            EditServiceUiEvent.SaveQrSuccess -> context.toastShort(strings.backupDownloadSuccess)
+            EditServiceUiEvent.ExportQrError -> context.toastShort(strings.exportFileCreationError)
+        }
+    }
 
     if (uiState.finish) {
         LaunchedEffect(Unit) {
@@ -119,6 +155,9 @@ internal fun EditServiceScreen(
         onUpdateBadge = { tint -> viewModel.updateBadge(tint) },
         onToggleSecretVisibility = { viewModel.toggleSecretVisibility() },
         onToggleQrVisibility = { viewModel.toggleQrVisibility() },
+        onShareQrClick = { viewModel.shareServiceQrCode() },
+        onSaveQrClick = { viewModel.onSaveQrClick() },
+        onCopyUriClick = { viewModel.onCopyUriClick() },
     )
 
     if (showUnsavedChangesDialog) {
@@ -148,9 +187,11 @@ private fun Content(
     onUpdateBadge: (Service.Tint) -> Unit = {},
     onToggleSecretVisibility: () -> Unit = {},
     onToggleQrVisibility: () -> Unit = {},
+    onShareQrClick: () -> Unit = {},
+    onSaveQrClick: () -> Unit = {},
+    onCopyUriClick: () -> Unit = {},
 ) {
     val service = uiState.service
-    val activity = LocalContext.currentActivity
     val isSecretVisible = uiState.isSecretVisible
     var showInfoModal by remember { mutableStateOf(false) }
     var showBadgeDialog by remember { mutableStateOf(false) }
@@ -417,23 +458,49 @@ private fun Content(
                     title = stringResource(id = R.string.tokens__show_qr_code),
                     positive = stringResource(id = R.string.commons__OK),
                     negative = stringResource(id = R.string.tokens__copy_uri),
-                    onNegativeClick = { activity.copyToClipboard(service.toUri(), isSensitive = true) },
+                    onNegativeClick = onCopyUriClick,
                 ) {
-                    Box(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center,
+                            .padding(horizontal = 24.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
-                        Image(
-                            bitmap = QrGenerator
-                                .generateBitmap(service.toUri())
-                                .asImageBitmap(),
-                            contentDescription = null,
+                        Box(
                             modifier = Modifier
                                 .size(200.dp)
                                 .clip(RoundedShape12),
-                        )
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            uiState.qrCodeBitmap?.let { bitmap ->
+                                Image(
+                                    bitmap = bitmap,
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Button(
+                                text = MdtLocale.strings.backupExportShareCta,
+                                leadingIcon = MdtIcons.Share,
+                                style = ButtonStyle.Tonal,
+                                modifier = Modifier.weight(1f),
+                                onClick = onShareQrClick,
+                            )
+                            Button(
+                                text = MdtLocale.strings.backupExportCta,
+                                leadingIcon = MdtIcons.Download,
+                                style = ButtonStyle.Tonal,
+                                modifier = Modifier.weight(1f),
+                                onClick = onSaveQrClick,
+                            )
+                        }
                     }
                 }
             }

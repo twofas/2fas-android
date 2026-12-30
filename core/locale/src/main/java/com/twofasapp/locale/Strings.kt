@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.locale
 
 import android.content.Context
@@ -428,4 +434,19 @@ class Strings(c: Context) {
     val passBannerMsg = c.getString(R.string.pass_promo_banner_msg)
     val passBannerPositiveCta = c.getString(R.string.pass_promo_banner_positive_cta)
     val passBannerNegativeCta = c.getString(R.string.pass_promo_banner_negative_cta)
+
+    val settingsTransfer = c.getString(R.string.settings__transfer)
+    val transferImportSectionTitle = c.getString(R.string.transfer__import_section_title)
+    val transferExportSectionTitle = c.getString(R.string.transfer__export_section_title)
+    val transferExportOtpQr = c.getString(R.string.transfer__export_otp_qr)
+    val transferExportOptionsFooter = c.getString(R.string.settings__export_options_footer)
+    val exportTokensTitle = c.getString(R.string.settings__export_title_tokens)
+    val exportQrTitle = c.getString(R.string.exportwarning__title_qr)
+    val exportQrDescription = c.getString(R.string.exportwarning__description_qr)
+    val exportQrToggle = c.getString(R.string.exportwarning__toggle)
+    val exportQrCta = c.getString(R.string.exportwarning__cta_qr)
+    val exportPinNeeded = c.getString(R.string.settings__export_pin_needed)
+    val exportFileCreationError = c.getString(R.string.commons__file_creation_error)
+    val exportPleaseWait = c.getString(R.string.backup__migration_subtitle)
+    val qrCodeShare = c.getString(R.string.tokens__qr_code_share)
 }

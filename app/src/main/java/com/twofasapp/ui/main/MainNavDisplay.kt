@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2026 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.ui.main
 
 import android.app.Activity
@@ -50,6 +56,7 @@ import com.twofasapp.feature.browserext.navigation.BrowserExtRoute
 import com.twofasapp.feature.browserext.navigation.BrowserExtScanRoute
 import com.twofasapp.feature.developer.navigation.DeveloperRoute
 import com.twofasapp.feature.externalimport.domain.ImportType
+import com.twofasapp.feature.externalimport.navigation.ExportQrCodesRoute
 import com.twofasapp.feature.externalimport.navigation.ExternalImportResultRoute
 import com.twofasapp.feature.externalimport.navigation.ExternalImportRoute
 import com.twofasapp.feature.externalimport.navigation.ExternalImportScanRoute
@@ -194,6 +201,12 @@ internal fun MainNavDisplay(
 
                 entry<Screen.ExternalImportSelector> {
                     ExternalImportSelectorRoute()
+                }
+
+                entry<Screen.ExportQrCodes> {
+                    ExportQrCodesRoute(
+                        openAuth = { onSuccess -> openAuth(onSuccess) },
+                    )
                 }
 
                 entry<Screen.ExternalImport> { key ->

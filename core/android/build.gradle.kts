@@ -18,4 +18,5 @@ dependencies {
     implementation(libs.kotlinCoroutines)
     implementation(libs.navigation3Runtime)
     implementation(libs.kotlinSerialization)
+    implementation(libs.zxing)
 }
