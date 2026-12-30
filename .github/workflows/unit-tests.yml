@@ -1,0 +1,65 @@
+name: Unit Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Run Debug Unit Tests
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Accept Android SDK licenses
+        run: yes | "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Decode debug config and signing files
+        env:
+          DEBUG_GOOGLE_SERVICES_JSON_B64: ${{ secrets.DEBUG_GOOGLE_SERVICES_JSON_B64 }}
+          DEBUG_CONFIG_PROPERTIES_B64: ${{ secrets.DEBUG_CONFIG_PROPERTIES_B64 }}
+          DEBUG_SIGNING_JKS_B64: ${{ secrets.DEBUG_SIGNING_JKS_B64 }}
+        run: |
+          set -euo pipefail
+          for var in DEBUG_GOOGLE_SERVICES_JSON_B64 DEBUG_CONFIG_PROPERTIES_B64 DEBUG_SIGNING_JKS_B64; do
+            if [ -z "${!var:-}" ]; then
+              echo "::error::Missing required GitHub secret: $var"
+              exit 1
+            fi
+          done
+          mkdir -p app/src/debug config
+          printf '%s' "$DEBUG_GOOGLE_SERVICES_JSON_B64" | tr -d '\r\n ' | base64 --decode > app/src/debug/google-services.json
+          printf '%s' "$DEBUG_CONFIG_PROPERTIES_B64" | tr -d '\r\n ' | base64 --decode > config/config.properties
+          printf '%s' "$DEBUG_SIGNING_JKS_B64" | tr -d '\r\n ' | base64 --decode > config/debug_signing.jks
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run unit tests and aggregate report
+        run: ./gradlew testDebugUnitTest allUnitTestReport --continue --stacktrace
+
+      - name: Upload aggregated HTML test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: unit-test-report
+          path: build/reports/allTests/
+          retention-days: 14
+          if-no-files-found: ignore

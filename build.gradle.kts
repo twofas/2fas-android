@@ -38,3 +38,30 @@ tasks.register("libs", Exec::class) {
 tasks.register("libsFormat", Exec::class) {
     commandLine = "./gradlew versionCatalogFormat".split(" ")
 }
+
+//To run and agreggate test reports run:
+//./gradlew testDebugUnitTest allUnitTestReport --continue
+val allUnitTestReport = tasks.register<TestReport>("allUnitTestReport") {
+    group = "verification"
+    description = "Aggregates debug unit test HTML reports from all modules into build/reports/allTests/index.html."
+    destinationDirectory.set(layout.buildDirectory.dir("reports/allTests"))
+    val reportIndex = destinationDirectory.file("index.html")
+    doLast {
+        val reportFile = reportIndex.get().asFile
+        if (reportFile.exists()) {
+            logger.lifecycle("Aggregated unit test report: ${reportFile.toURI()}")
+        }
+    }
+}
+subprojects {
+    val subproject = this
+    allUnitTestReport.configure {
+        testResults.from(subproject.layout.buildDirectory.dir("test-results/testDebugUnitTest/binary"))
+    }
+    tasks.withType<Test>().matching { it.name == "testDebugUnitTest" }.configureEach {
+        val testTask = this
+        allUnitTestReport.configure {
+            mustRunAfter(testTask)
+        }
+    }
+}
