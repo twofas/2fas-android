@@ -11,15 +11,16 @@ package com.twofasapp.feature.about.ui.logs
 import androidx.lifecycle.ViewModel
 import com.twofasapp.common.environment.AppBuild
 import com.twofasapp.common.ktx.launchScoped
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 import com.twofasapp.data.logs.LogsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
-import java.time.Instant
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 
 internal class LogsViewModel(
     private val logsRepository: LogsRepository,
+    private val timeFormatter: TimeFormatter,
     appBuild: AppBuild,
 ) : ViewModel() {
     val uiState = MutableStateFlow(LogsUiState(isDebuggable = appBuild.debuggable))
@@ -36,12 +37,10 @@ internal class LogsViewModel(
     }
 
     fun generateShareContent(): String {
-        val utcFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-
         return buildString {
             appendLine("timestamp,tag,message")
             uiState.value.logs.forEach { entry ->
-                val utcTime = Instant.ofEpochMilli(entry.timestamp).atZone(ZoneOffset.UTC).format(utcFormatter)
+                val utcTime = timeFormatter.format(entry.timestamp, TimeFormat.IsoUtcMillis)
                 appendLine("$utcTime,${entry.tag},${entry.message}")
             }
         }
@@ -55,8 +54,6 @@ internal class LogsViewModel(
     }
 
     fun generateFilename(): String {
-        return "2FAS_Auth_Logs_${
-            Instant.now().atZone(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
-        }.txt"
+        return "2FAS_Auth_Logs_${timeFormatter.formatNow(TimeFormat.CompactTimestamp, ZoneOffset.UTC)}.txt"
     }
 }

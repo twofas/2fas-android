@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import com.twofasapp.android.navigation.Navigator
 import com.twofasapp.android.navigation.Screen
 import com.twofasapp.feature.externalimport.domain.ImportType
+import com.twofasapp.feature.externalimport.ui.exportfile.ExportOtpAuthFileScreen
+import com.twofasapp.feature.externalimport.ui.exportfile.ExportOtpAuthFileViewModel
 import com.twofasapp.feature.externalimport.ui.exportqr.ExportQrCodesScreen
 import com.twofasapp.feature.externalimport.ui.exportqr.ExportQrCodesViewModel
 import com.twofasapp.feature.externalimport.ui.main.ExternalImportScreen
@@ -54,6 +56,22 @@ fun ExternalImportResultRoute(
         importType = importType,
         importFileUri = importFileUri,
         importFileContent = importFileContent,
+    )
+}
+
+@Composable
+fun ExportOtpAuthFileRoute(
+    openAuth: (successCallback: () -> Unit) -> Unit,
+    navigator: Navigator = koinInject(),
+) {
+    val viewModel: ExportOtpAuthFileViewModel = koinViewModel()
+
+    ExportOtpAuthFileScreen(
+        onBackClick = { navigator.back() },
+        onSecurityClick = { navigator.open(Screen.Security) },
+        onAuthenticateShareClick = { openAuth { viewModel.onShareAuthenticated() } },
+        onAuthenticateSaveClick = { openAuth { viewModel.onSaveAuthenticated() } },
+        viewModel = viewModel,
     )
 }
 

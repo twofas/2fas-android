@@ -72,6 +72,9 @@ sealed interface Screen : NavKey {
     data object ExternalImportSelector : Screen
 
     @Serializable
+    data object ExportOtpAuthFile : Screen
+
+    @Serializable
     data object ExportQrCodes : Screen
 
     @Serializable

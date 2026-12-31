@@ -6,11 +6,13 @@
 
 package com.twofasapp.android.qr
 
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 import java.util.Locale
 
-internal class QrFilenameFormatterImpl : QrFilenameFormatter {
+internal class QrFilenameFormatterImpl(
+    private val timeFormatter: TimeFormatter,
+) : QrFilenameFormatter {
 
     override fun formatSinglePngFilename(name: String, info: String?): String = "${formatBaseName(name, info)}.png"
 
@@ -31,7 +33,7 @@ internal class QrFilenameFormatterImpl : QrFilenameFormatter {
         }
     }
 
-    override fun formatZipFilename(now: LocalDateTime): String = "QRCodes_${now.format(ZIP_DATE_FORMATTER)}.zip"
+    override fun formatZipFilename(): String = "QRCodes_${timeFormatter.formatNow(TimeFormat.FileTimestamp)}.zip"
 
     private fun formatBaseName(name: String, info: String?): String {
         val parts = listOfNotNull(
@@ -58,6 +60,5 @@ internal class QrFilenameFormatterImpl : QrFilenameFormatter {
         val INVALID_CHARS_REGEX = Regex("[/\\\\:*?\"<>|\\u0000-\\u001F]")
         val WHITESPACE_REGEX = Regex("\\s+")
         val UNDERSCORES_REGEX = Regex("_+")
-        val ZIP_DATE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
     }
 }

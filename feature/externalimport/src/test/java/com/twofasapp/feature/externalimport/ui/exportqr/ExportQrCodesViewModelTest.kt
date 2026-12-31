@@ -49,7 +49,7 @@ class ExportQrCodesViewModelTest {
     }
     private val exporter = mockk<QrCodesZipExporter>()
     private val qrFilenameFormatter = mockk<QrFilenameFormatter> {
-        every { formatZipFilename(any()) } returns "QRCodes_2026-12-30_14-15-34.zip"
+        every { formatZipFilename() } returns "QRCodes_2026-12-30_14-15-34.zip"
     }
     private val exportFileStorage = mockk<ExportFileStorage>(relaxed = true)
 
