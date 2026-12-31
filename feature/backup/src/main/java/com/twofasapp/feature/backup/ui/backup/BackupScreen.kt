@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.backup
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -37,6 +43,9 @@ import com.twofasapp.core.design.feature.settings.OptionEntry
 import com.twofasapp.core.design.feature.settings.OptionHeader
 import com.twofasapp.core.design.feature.settings.OptionHeaderContentPaddingFirst
 import com.twofasapp.core.design.feature.settings.OptionSwitch
+import com.twofasapp.core.design.foundation.button.Button
+import com.twofasapp.core.design.foundation.button.ButtonHeight
+import com.twofasapp.core.design.foundation.button.ButtonStyle
 import com.twofasapp.core.design.foundation.checked.Switch
 import com.twofasapp.core.design.foundation.dialog.ConfirmDialog
 import com.twofasapp.core.design.foundation.dialog.InfoDialog
@@ -200,6 +209,17 @@ private fun ScreenContent(
                                 text = "Error code: ${uiState.error?.code}",
                                 style = MdtTheme.typo.xs.normal,
                                 color = MdtTheme.color.primary,
+                            )
+                        }
+
+                        if (uiState.error?.isAuthError == true) {
+                            Spacer(modifier = Modifier.height(12.dp))
+
+                            Button(
+                                text = strings.backupErrorReauthCta,
+                                onClick = onTurnOnSync,
+                                style = ButtonStyle.Outlined,
+                                size = ButtonHeight.Small,
                             )
                         }
                     }

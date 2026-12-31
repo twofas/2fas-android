@@ -6,25 +6,26 @@
 
 package com.twofasapp.feature.backup.ui.backupsettings
 
+import android.content.Intent
+import androidx.activity.result.ActivityResult
+import com.twofasapp.core.testing.MainDispatcherRule
+import com.twofasapp.data.cloud.googleauth.GoogleAuth
+import com.twofasapp.data.cloud.googleauth.SignInResult
 import com.twofasapp.data.services.BackupRepository
 import com.twofasapp.data.services.domain.CloudBackupStatus
 import com.twofasapp.data.services.domain.CloudSyncStatus
 import com.twofasapp.data.services.domain.CloudSyncTrigger
 import io.kotest.matchers.shouldBe
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
 import org.junit.Rule
 import org.junit.Test
-import org.junit.rules.TestWatcher
-import org.junit.runner.Description
 
 class BackupSettingsViewModelTest {
 
@@ -40,8 +41,12 @@ class BackupSettingsViewModelTest {
         every { observeCloudSyncStatus() } returns cloudSyncStatusFlow
         every { observePasswordForCloudSync() } returns passwordFlow
     }
+    private val googleAuth: GoogleAuth = mockk(relaxed = true)
 
-    private fun createViewModel() = BackupSettingsViewModel(backupRepository = backupRepository)
+    private fun createViewModel() = BackupSettingsViewModel(
+        backupRepository = backupRepository,
+        googleAuth = googleAuth,
+    )
 
     @Test
     fun `reflects backup status and sync status updates in uiState`() = runTest {
@@ -98,16 +103,79 @@ class BackupSettingsViewModelTest {
 
         verify(exactly = 0) { backupRepository.dispatchCloudSync(any(), any()) }
     }
-}
 
-class MainDispatcherRule(
-    val testDispatcher: kotlinx.coroutines.test.TestDispatcher = StandardTestDispatcher(),
-) : TestWatcher() {
-    override fun starting(description: Description) {
-        Dispatchers.setMain(testDispatcher)
+    @Test
+    fun `reauthorize publishes SignInToGoogle event with intent`() = runTest {
+        val intent: Intent = mockk()
+        coEvery { googleAuth.createSignInIntent() } returns intent
+        val viewModel = createViewModel()
+
+        viewModel.reauthorize()
+        advanceUntilIdle()
+
+        viewModel.uiState.value.events shouldBe listOf(BackupSettingsUiEvent.SignInToGoogle(intent))
     }
 
-    override fun finished(description: Description) {
-        Dispatchers.resetMain()
+    @Test
+    fun `handleSignInResult dispatches Manual without calling setCloudSyncActive on same account`() = runTest {
+        val result: ActivityResult = mockk()
+        coEvery { googleAuth.handleSignInResult(result) } returns SignInResult.Success(email = "user@example.com")
+        val viewModel = createViewModel()
+        cloudBackupStatusFlow.value = CloudBackupStatus(
+            active = true,
+            account = "user@example.com",
+            lastSyncMillis = 123_456L,
+            reference = "ref",
+        )
+        advanceUntilIdle()
+
+        viewModel.handleSignInResult(result)
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { backupRepository.setCloudSyncActive(any()) }
+        verify(exactly = 1) { backupRepository.dispatchCloudSync(CloudSyncTrigger.Manual) }
+    }
+
+    @Test
+    fun `handleSignInResult activates sync and dispatches FirstConnect on different account`() = runTest {
+        val result: ActivityResult = mockk()
+        coEvery { googleAuth.handleSignInResult(result) } returns SignInResult.Success(email = "other@example.com")
+        passwordFlow.value = "pw"
+        val viewModel = createViewModel()
+        cloudBackupStatusFlow.value = CloudBackupStatus(
+            active = true,
+            account = "user@example.com",
+            lastSyncMillis = 123_456L,
+        )
+        advanceUntilIdle()
+
+        viewModel.handleSignInResult(result)
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { backupRepository.setCloudSyncActive("other@example.com") }
+        verify(exactly = 1) { backupRepository.dispatchCloudSync(CloudSyncTrigger.FirstConnect, "pw") }
+        verify(exactly = 1) { backupRepository.setPasswordForCloudSync(null) }
+    }
+
+    @Test
+    fun `handleSignInResult maps cancel and failure results to UI events`() = runTest {
+        val permissionResult: ActivityResult = mockk()
+        val networkResult: ActivityResult = mockk()
+        val failureResult: ActivityResult = mockk()
+        coEvery { googleAuth.handleSignInResult(permissionResult) } returns SignInResult.Canceled(SignInResult.CancelReason.PermissionNotGranted)
+        coEvery { googleAuth.handleSignInResult(networkResult) } returns SignInResult.Canceled(SignInResult.CancelReason.NetworkError)
+        coEvery { googleAuth.handleSignInResult(failureResult) } returns SignInResult.Failure(IllegalStateException("boom"))
+        val viewModel = createViewModel()
+
+        viewModel.handleSignInResult(permissionResult)
+        viewModel.handleSignInResult(networkResult)
+        viewModel.handleSignInResult(failureResult)
+        advanceUntilIdle()
+
+        viewModel.uiState.value.events shouldBe listOf(
+            BackupSettingsUiEvent.SignInPermissionError,
+            BackupSettingsUiEvent.SignInNetworkError,
+            BackupSettingsUiEvent.SignInUnknownError("boom"),
+        )
     }
 }

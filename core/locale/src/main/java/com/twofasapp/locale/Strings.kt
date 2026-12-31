@@ -4,12 +4,6 @@
 // Licensed under the GNU General Public License v3.0
 // See LICENSE file for full terms
 
-// SPDX-License-Identifier: GPL-3.0-only
-//
-// Copyright © 2023 Two Factor Authentication Service, Inc.
-// Licensed under the GNU General Public License v3.0
-// See LICENSE file for full terms
-
 package com.twofasapp.locale
 
 import android.content.Context
@@ -388,11 +382,14 @@ class Strings(c: Context) {
     val backupSettingsSyncTitle = c.getString(R.string.backup_settings_sync_title)
     val backupSettingsSyncNowTitle = c.getString(R.string.backup_settings_sync_now_title)
     val backupSettingsSyncNowMsg = c.getString(R.string.backup_settings_sync_now_subtitle)
+    val backupErrorReauthCta = c.getString(R.string.backup_error_reauth_cta)
+    val backupSettingsReauthMsg = c.getString(R.string.backup_settings_reauth_subtitle)
     val backupSyncInternetErrorTitle = c.getString(R.string.gdrive_internet_title)
     val backupSyncInternetErrorMsg = c.getString(R.string.gdrive_internet_msg)
     val backupSyncStatusWaiting = c.getString(R.string.backup__sync_status_waiting)
     val backupSyncStatusSyncing = c.getString(R.string.backup__sync_status_progress)
     val backupSyncStatusError = c.getString(R.string.commons__error)
+    val backupSyncStatusAuthRequired = c.getString(R.string.backup_sync_status_auth_required)
     val backupDeleteConfirmTitle = c.getString(R.string.backup__delete_file_title)
     val backupDeleteConfirmMsg = c.getString(R.string.backup__delete_file_msg)
     val backupDeleteInternetErrorTitle = c.getString(R.string.gdrive_internet_title)

@@ -8,6 +8,8 @@ package com.twofasapp.data.services
 
 import android.app.Application
 import com.twofasapp.cipher.backup.BackupCipher
+import com.twofasapp.cipher.backup.BackupEncrypted
+import com.twofasapp.cipher.backup.DataEncrypted
 import com.twofasapp.common.coroutines.Dispatchers
 import com.twofasapp.common.environment.AppBuild
 import com.twofasapp.common.storage.DataStoreOwner
@@ -18,6 +20,7 @@ import com.twofasapp.data.cloud.googledrive.GoogleDriveResult
 import com.twofasapp.data.services.domain.CloudBackupUpdateResult
 import com.twofasapp.data.services.domain.CloudSyncError
 import com.twofasapp.data.services.local.BackupLocalSource
+import com.twofasapp.data.services.local.model.RemoteBackupKey
 import com.twofasapp.data.services.local.model.RemoteBackupStatusEntity
 import com.twofasapp.data.services.remote.CloudSyncWorkDispatcher
 import com.twofasapp.data.services.remote.WipeGoogleDriveWorkDispatcher
@@ -134,5 +137,51 @@ class BackupRepositoryImplTest {
         result shouldBe CloudBackupUpdateResult.Success
         capturedStatus?.lastSyncMillis shouldBe 2_000L
         coVerify(exactly = 1) { local.deleteRemoteBackupKey() }
+    }
+
+    @Test
+    fun `updateCloudBackup saves key, reference, and lastSyncMillis when encrypted upload succeeds`() = runTest {
+        val repository = createRepository(testScheduler)
+        var capturedStatus: RemoteBackupStatusEntity? = null
+        every {
+            backupCipher.encrypt(
+                reference = any(),
+                services = any(),
+                password = "secret",
+                keyEncoded = null,
+                saltEncoded = null,
+            )
+        } returns BackupEncrypted(
+            reference = DataEncrypted("encrypted-ref"),
+            services = DataEncrypted("encrypted-services"),
+            keyEncoded = "encoded-key",
+            saltEncoded = "encoded-salt",
+        )
+        coEvery { googleDrive.updateBackupFile(any()) } returns GoogleDriveResult.Success
+        coEvery { local.updateRemoteBackupStatus(any()) } coAnswers {
+            val action = firstArg<(RemoteBackupStatusEntity) -> RemoteBackupStatusEntity>()
+            capturedStatus = action(RemoteBackupStatusEntity(lastSyncMillis = 500L, schemaVersion = 4))
+        }
+
+        val result = repository.updateCloudBackup(
+            password = "secret",
+            keyEncoded = null,
+            saltEncoded = null,
+            firstConnect = false,
+            updatedAt = 3_000L,
+        )
+
+        result shouldBe CloudBackupUpdateResult.Success
+        coVerify(exactly = 1) {
+            local.setRemoteBackupKey(
+                RemoteBackupKey(
+                    saltEncoded = "encoded-salt",
+                    keyEncoded = "encoded-key",
+                ),
+            )
+        }
+        capturedStatus?.reference shouldBe "encrypted-ref"
+        capturedStatus?.lastSyncMillis shouldBe 3_000L
+        coVerify(exactly = 0) { local.deleteRemoteBackupKey() }
     }
 }

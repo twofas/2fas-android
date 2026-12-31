@@ -6,16 +6,21 @@
 
 package com.twofasapp.feature.backup.ui.backupsettings
 
+import androidx.activity.result.ActivityResult
 import androidx.lifecycle.ViewModel
 import com.twofasapp.common.ktx.launchScoped
+import com.twofasapp.data.cloud.googleauth.GoogleAuth
+import com.twofasapp.data.cloud.googleauth.SignInResult
 import com.twofasapp.data.services.BackupRepository
 import com.twofasapp.data.services.domain.CloudSyncStatus
 import com.twofasapp.data.services.domain.CloudSyncTrigger
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 
 internal class BackupSettingsViewModel(
     private val backupRepository: BackupRepository,
+    private val googleAuth: GoogleAuth,
 ) : ViewModel() {
 
     val uiState: MutableStateFlow<BackupSettingsUiState> = MutableStateFlow(BackupSettingsUiState())
@@ -52,6 +57,41 @@ internal class BackupSettingsViewModel(
     fun syncNow() {
         if (uiState.value.syncActive && uiState.value.syncStatus != CloudSyncStatus.Syncing) {
             backupRepository.dispatchCloudSync(CloudSyncTrigger.Manual)
+        }
+    }
+
+    fun reauthorize() {
+        launchScoped {
+            publishEvent(BackupSettingsUiEvent.SignInToGoogle(googleAuth.createSignInIntent()))
+        }
+    }
+
+    fun handleSignInResult(result: ActivityResult) {
+        launchScoped {
+            when (val signInResult = googleAuth.handleSignInResult(result)) {
+                is SignInResult.Success -> {
+                    if (uiState.value.syncActive && uiState.value.account == signInResult.email) {
+                        backupRepository.dispatchCloudSync(trigger = CloudSyncTrigger.Manual)
+                    } else {
+                        backupRepository.setCloudSyncActive(signInResult.email)
+                        backupRepository.dispatchCloudSync(
+                            trigger = CloudSyncTrigger.FirstConnect,
+                            password = backupRepository.observePasswordForCloudSync().first(),
+                        )
+                        backupRepository.setPasswordForCloudSync(null)
+                    }
+                }
+
+                is SignInResult.Canceled -> {
+                    when (signInResult.reason) {
+                        SignInResult.CancelReason.PermissionNotGranted -> publishEvent(BackupSettingsUiEvent.SignInPermissionError)
+                        SignInResult.CancelReason.NetworkError -> publishEvent(BackupSettingsUiEvent.SignInNetworkError)
+                        SignInResult.CancelReason.Canceled -> Unit
+                    }
+                }
+
+                is SignInResult.Failure -> publishEvent(BackupSettingsUiEvent.SignInUnknownError(signInResult.reason.message))
+            }
         }
     }
 

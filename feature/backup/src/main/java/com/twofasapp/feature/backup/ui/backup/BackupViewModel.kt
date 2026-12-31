@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.backup
 
 import androidx.activity.result.ActivityResult
@@ -162,12 +168,17 @@ internal class BackupViewModel(
         launchScoped {
             when (val signInResult = googleAuth.handleSignInResult(result)) {
                 is SignInResult.Success -> {
-                    backupRepository.setCloudSyncActive(signInResult.email)
-                    backupRepository.dispatchCloudSync(
-                        trigger = CloudSyncTrigger.FirstConnect,
-                        password = backupRepository.observePasswordForCloudSync().first(),
-                    )
-                    backupRepository.setPasswordForCloudSync(null)
+                    val existingStatus = uiState.value.cloudBackupStatus
+                    if (existingStatus?.active == true && existingStatus.account == signInResult.email) {
+                        backupRepository.dispatchCloudSync(trigger = CloudSyncTrigger.Manual)
+                    } else {
+                        backupRepository.setCloudSyncActive(signInResult.email)
+                        backupRepository.dispatchCloudSync(
+                            trigger = CloudSyncTrigger.FirstConnect,
+                            password = backupRepository.observePasswordForCloudSync().first(),
+                        )
+                        backupRepository.setPasswordForCloudSync(null)
+                    }
                 }
 
                 is SignInResult.Canceled -> {

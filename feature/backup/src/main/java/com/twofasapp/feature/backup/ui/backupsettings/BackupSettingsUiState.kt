@@ -6,6 +6,7 @@
 
 package com.twofasapp.feature.backup.ui.backupsettings
 
+import android.content.Intent
 import com.twofasapp.data.services.domain.CloudSyncStatus
 
 internal data class BackupSettingsUiState(
@@ -22,4 +23,8 @@ internal sealed interface BackupSettingsUiEvent {
     data object Finish : BackupSettingsUiEvent
     data object ShowWipePasswordDialogError : BackupSettingsUiEvent
     data object ShowRemovePasswordDialogError : BackupSettingsUiEvent
+    data class SignInToGoogle(val signInIntent: Intent) : BackupSettingsUiEvent
+    data object SignInPermissionError : BackupSettingsUiEvent
+    data object SignInNetworkError : BackupSettingsUiEvent
+    data class SignInUnknownError(val msg: String?) : BackupSettingsUiEvent
 }

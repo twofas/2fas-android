@@ -39,6 +39,7 @@ import com.twofasapp.data.services.remote.CloudSyncWorkDispatcher
 import com.twofasapp.data.services.remote.WipeGoogleDriveWorkDispatcher
 import com.twofasapp.parsers.LegacyTypeToId
 import com.twofasapp.parsers.ServiceIcons
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -387,10 +388,10 @@ class BackupRepositoryImpl(
                         CloudBackupUpdateResult.Failure(error = updateResult.error.asDomain())
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                e.printStackTrace()
-                Flog.persist(tag = "Backup", message = "Update cloud backup failed")
-                Flog.persist(tag = "Backup", throwable = e)
+                Flog.persist(tag = "Backup", message = "Update cloud backup failed (${e::class.simpleName})")
                 CloudBackupUpdateResult.Failure(error = CloudSyncError.EncryptUnknownFailure)
             }
         }

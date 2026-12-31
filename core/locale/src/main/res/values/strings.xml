@@ -1174,4 +1174,10 @@
     <string name="backup_settings_sync_now_title">Sync now</string>
     <!-- Synchronization settings: manual sync action subtitle when Google Drive is connected. -->
     <string name="backup_settings_sync_now_subtitle">Synchronize your Tokens with Google Drive immediately.</string>
+    <!-- Backup screen & settings: button/action to re-authorize Google Drive after an auth error. -->
+    <string name="backup_error_reauth_cta">Sign in again</string>
+    <!-- Synchronization settings: subtitle for the re-authorization action when Drive auth failed. -->
+    <string name="backup_settings_reauth_subtitle">Re-authorize your Google account to resume synchronization.</string>
+    <!-- Synchronization settings: status text shown when Google Drive requires re-authorization. -->
+    <string name="backup_sync_status_auth_required">Authorization required</string>
 </resources>
