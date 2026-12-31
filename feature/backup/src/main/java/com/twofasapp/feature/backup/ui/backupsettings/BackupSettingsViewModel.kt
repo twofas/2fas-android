@@ -1,8 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.backupsettings
 
 import androidx.lifecycle.ViewModel
 import com.twofasapp.common.ktx.launchScoped
 import com.twofasapp.data.services.BackupRepository
+import com.twofasapp.data.services.domain.CloudSyncStatus
 import com.twofasapp.data.services.domain.CloudSyncTrigger
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -39,6 +46,12 @@ internal class BackupSettingsViewModel(
             backupRepository.observePasswordForCloudSync().collect { pass ->
                 uiState.update { it.copy(pass = pass) }
             }
+        }
+    }
+
+    fun syncNow() {
+        if (uiState.value.syncActive && uiState.value.syncStatus != CloudSyncStatus.Syncing) {
+            backupRepository.dispatchCloudSync(CloudSyncTrigger.Manual)
         }
     }
 

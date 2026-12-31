@@ -1,9 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.backupsettings
 
 import com.twofasapp.data.services.domain.CloudSyncStatus
 
 internal data class BackupSettingsUiState(
-    val syncActive: Boolean = true,
+    val syncActive: Boolean = false,
     val syncStatus: CloudSyncStatus = CloudSyncStatus.Default,
     val encrypted: Boolean = false,
     val account: String = "",
