@@ -6,17 +6,24 @@
 
 package com.twofasapp.android.export
 
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 import io.kotest.matchers.shouldBe
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Test
-import java.time.LocalDateTime
 
 class OtpAuthFilenameFormatterTest {
 
-    private val formatter: OtpAuthFilenameFormatter = OtpAuthFilenameFormatterImpl()
+    private val timeFormatter = mockk<TimeFormatter> {
+        every { formatNow(TimeFormat.FileTimestamp) } returns "2026-12-30_16-34-34"
+    }
+    private val formatter: OtpAuthFilenameFormatter = OtpAuthFilenameFormatterImpl(
+        timeFormatter = timeFormatter,
+    )
 
     @Test
     fun `formats txt filename with expected timestamp pattern`() {
-        val timestamp = LocalDateTime.of(2026, 12, 30, 16, 34, 34)
-        formatter.formatTxtFilename(timestamp) shouldBe "otpauth_2026-12-30_16-34-34.txt"
+        formatter.formatTxtFilename() shouldBe "otpauth_2026-12-30_16-34-34.txt"
     }
 }

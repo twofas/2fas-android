@@ -6,14 +6,12 @@
 
 package com.twofasapp.android.export
 
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 
-internal class OtpAuthFilenameFormatterImpl : OtpAuthFilenameFormatter {
+internal class OtpAuthFilenameFormatterImpl(
+    private val timeFormatter: TimeFormatter,
+) : OtpAuthFilenameFormatter {
 
-    override fun formatTxtFilename(now: LocalDateTime): String = "otpauth_${now.format(TXT_DATE_FORMATTER)}.txt"
-
-    private companion object {
-        val TXT_DATE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss")
-    }
+    override fun formatTxtFilename(): String = "otpauth_${timeFormatter.formatNow(TimeFormat.FileTimestamp)}.txt"
 }

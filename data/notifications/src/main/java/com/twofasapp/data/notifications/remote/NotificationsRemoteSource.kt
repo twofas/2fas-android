@@ -1,16 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.notifications.remote
 
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 import com.twofasapp.data.notifications.remote.model.NotificationJson
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 internal class NotificationsRemoteSource(
     private val client: HttpClient,
+    private val timeFormatter: TimeFormatter,
 ) {
 
     suspend fun fetchNotifications(
@@ -23,16 +31,12 @@ internal class NotificationsRemoteSource(
             parameter("lang", Locale.getDefault().toString())
 
             appInstallTime?.let {
-                parameter("published_after", it.asIsoTimestamp())
+                parameter("published_after", timeFormatter.format(it, TimeFormat.IsoInstant))
             }
 
             noCompanionAppFromTime?.let {
-                parameter("no_companion_app_from", it.asIsoTimestamp())
+                parameter("no_companion_app_from", timeFormatter.format(it, TimeFormat.IsoInstant))
             }
         }.body()
-    }
-
-    private fun Instant.asIsoTimestamp(): String {
-        return DateTimeFormatter.ISO_INSTANT.format(this)
     }
 }

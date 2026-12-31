@@ -45,7 +45,7 @@ class ExportOtpAuthFileViewModelTest {
     }
     private val exporter = mockk<OtpAuthFileExporter>()
     private val filenameFormatter = mockk<OtpAuthFilenameFormatter> {
-        every { formatTxtFilename(any()) } returns "otpauth_2026-12-30_16-34-34.txt"
+        every { formatTxtFilename() } returns "otpauth_2026-12-30_16-34-34.txt"
     }
     private val exportFileStorage = mockk<ExportFileStorage>(relaxed = true)
 

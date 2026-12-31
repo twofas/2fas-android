@@ -6,10 +6,8 @@
 
 package com.twofasapp.android.qr
 
-import java.time.LocalDateTime
-
 interface QrFilenameFormatter {
     fun formatSinglePngFilename(name: String, info: String?): String
     fun formatUniquePngFilenames(entries: List<Pair<String, String?>>): List<String>
-    fun formatZipFilename(now: LocalDateTime = LocalDateTime.now()): String
+    fun formatZipFilename(): String
 }

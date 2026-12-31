@@ -6,8 +6,6 @@
 
 package com.twofasapp.android.export
 
-import java.time.LocalDateTime
-
 interface OtpAuthFilenameFormatter {
-    fun formatTxtFilename(now: LocalDateTime = LocalDateTime.now()): String
+    fun formatTxtFilename(): String
 }
