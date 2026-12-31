@@ -8,8 +8,11 @@ import com.twofasapp.parsers.SupportedServices
 
 object ServiceParser {
 
+    private val emailAddress = Regex("""[^\s:@]+@[^\s:@]+\.[^\s:@]+""")
+
     fun parseService(link: OtpAuthLink): Service {
-        val supportedService = SupportedServices.list.firstOrNull { it.isMatching(link.issuer, link.label) }
+        val labelToMatch = labelToMatch(link.issuer, link.label)
+        val supportedService = SupportedServices.list.firstOrNull { it.isMatching(link.issuer, labelToMatch) }
         val issuer = link.issuer
 
         var name = supportedService?.name ?: ""
@@ -88,6 +91,14 @@ object ServiceParser {
             backupSyncStatus = BackupSyncStatus.NOT_SYNCED,
 
         )
+    }
+
+    /**
+     * When the issuer is known, an email address in the label only tells whose account it is, not which service it is for.
+     * Without this, "Example:jane@protonmail.com" is recognized as "OnMail".
+     */
+    private fun labelToMatch(issuer: String?, label: String): String {
+        return if (issuer.isNullOrBlank()) label else label.replace(emailAddress, "")
     }
 
     private fun parseAccount(issuer: String?, label: String): String? {
