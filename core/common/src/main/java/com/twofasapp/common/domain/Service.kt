@@ -1,6 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.common.domain
 
-import android.net.Uri
+import java.net.URI
+import java.net.URLEncoder
 
 data class Service(
     val id: Long,
@@ -128,40 +135,44 @@ data class Service(
     }
 
     fun toUri(): String {
-        return Uri.Builder()
-            .apply {
-                scheme("otpauth")
+        val encodedName = encodePathSegment(name)
+        val path = if (info.isNullOrBlank().not()) {
+            "$encodedName:${encodePathSegment(info)}"
+        } else {
+            encodedName
+        }
 
-                authority(authType.name.lowercase())
+        val queryParams = buildList {
+            add("secret=${encodeQueryValue(secret)}")
 
-                if (info.isNullOrBlank().not()) {
-                    appendEncodedPath("$name:$info")
-                } else {
-                    appendEncodedPath(name)
-                }
-
-                appendQueryParameter("secret", secret)
-
-                if (issuer.isNullOrBlank().not()) {
-                    appendQueryParameter("issuer", issuer)
-                }
-
-                if (digits != null && digits != DefaultDigits) {
-                    appendQueryParameter("digits", digits.toString())
-                }
-
-                if (period != null && period != DefaultPeriod) {
-                    appendQueryParameter("period", period.toString())
-                }
-
-                if (hotpCounter != null && authType == AuthType.HOTP) {
-                    appendQueryParameter("counter", hotpCounter.toString())
-                }
-
-                if (algorithm != null && algorithm != DefaultAlgorithm) {
-                    appendQueryParameter("algorithm", algorithm.name)
-                }
+            if (issuer.isNullOrBlank().not()) {
+                add("issuer=${encodeQueryValue(issuer)}")
             }
-            .toString()
+
+            if (digits != null && digits != DefaultDigits) {
+                add("digits=$digits")
+            }
+
+            if (period != null && period != DefaultPeriod) {
+                add("period=$period")
+            }
+
+            if (hotpCounter != null && authType == AuthType.HOTP) {
+                add("counter=$hotpCounter")
+            }
+
+            if (algorithm != null && algorithm != DefaultAlgorithm) {
+                add("algorithm=${algorithm.name}")
+            }
+        }
+
+        return URI.create("otpauth://${authType.name.lowercase()}/$path?${queryParams.joinToString("&")}")
+            .toASCIIString()
     }
+
+    private fun encodePathSegment(value: String): String =
+        encodeQueryValue(value).replace("%40", "@")
+
+    private fun encodeQueryValue(value: String): String =
+        URLEncoder.encode(value, Charsets.UTF_8.name()).replace("+", "%20")
 }

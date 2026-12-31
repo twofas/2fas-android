@@ -6,13 +6,21 @@
 
 package com.twofasapp.android.qr
 
+import com.twofasapp.common.time.TimeFormat
+import com.twofasapp.common.time.TimeFormatter
 import io.kotest.matchers.shouldBe
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Test
-import java.time.LocalDateTime
 
 class QrFilenameFormatterTest {
 
-    private val formatter: QrFilenameFormatter = QrFilenameFormatterImpl()
+    private val timeFormatter = mockk<TimeFormatter> {
+        every { formatNow(TimeFormat.FileTimestamp) } returns "2026-12-30_14-15-34"
+    }
+    private val formatter: QrFilenameFormatter = QrFilenameFormatterImpl(
+        timeFormatter = timeFormatter,
+    )
 
     @Test
     fun `formats single filename with name only`() {
@@ -71,7 +79,6 @@ class QrFilenameFormatterTest {
 
     @Test
     fun `formats zip filename with expected timestamp pattern`() {
-        val timestamp = LocalDateTime.of(2026, 12, 30, 14, 15, 34)
-        formatter.formatZipFilename(timestamp) shouldBe "QRCodes_2026-12-30_14-15-34.zip"
+        formatter.formatZipFilename() shouldBe "QRCodes_2026-12-30_14-15-34.zip"
     }
 }
