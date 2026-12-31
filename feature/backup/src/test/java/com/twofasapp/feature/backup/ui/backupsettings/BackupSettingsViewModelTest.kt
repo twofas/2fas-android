@@ -178,4 +178,46 @@ class BackupSettingsViewModelTest {
             BackupSettingsUiEvent.SignInUnknownError("boom"),
         )
     }
+
+    @Test
+    fun `emits ShowSyncSuccess when user-initiated syncNow completes`() = runTest {
+        val viewModel = createViewModel()
+        cloudBackupStatusFlow.value = CloudBackupStatus(active = true, account = "user@example.com")
+        advanceUntilIdle()
+
+        viewModel.syncNow()
+        cloudSyncStatusFlow.value = CloudSyncStatus.Syncing
+        cloudSyncStatusFlow.value = CloudSyncStatus.Synced(CloudSyncTrigger.Manual)
+        advanceUntilIdle()
+
+        viewModel.uiState.value.events shouldBe listOf(BackupSettingsUiEvent.ShowSyncSuccess)
+    }
+
+    @Test
+    fun `does not emit ShowSyncSuccess for background or uninitiated sync`() = runTest {
+        val viewModel = createViewModel()
+        cloudBackupStatusFlow.value = CloudBackupStatus(active = true, account = "user@example.com")
+        advanceUntilIdle()
+
+        cloudSyncStatusFlow.value = CloudSyncStatus.Synced(CloudSyncTrigger.AppStart)
+        cloudSyncStatusFlow.value = CloudSyncStatus.Synced(CloudSyncTrigger.Manual)
+        advanceUntilIdle()
+
+        viewModel.uiState.value.events shouldBe emptyList()
+    }
+
+    @Test
+    fun `enterDecryptPassword dispatches Manual sync on valid password and shows error on invalid password`() = runTest {
+        val viewModel = createViewModel()
+        coEvery { backupRepository.checkCloudBackupPassword("good") } returns true
+        coEvery { backupRepository.checkCloudBackupPassword("bad") } returns false
+
+        viewModel.enterDecryptPassword("good")
+        advanceUntilIdle()
+        verify(exactly = 1) { backupRepository.dispatchCloudSync(CloudSyncTrigger.Manual, "good") }
+
+        viewModel.enterDecryptPassword("bad")
+        advanceUntilIdle()
+        viewModel.uiState.value.events shouldBe listOf(BackupSettingsUiEvent.ShowDecryptPasswordDialogError)
+    }
 }

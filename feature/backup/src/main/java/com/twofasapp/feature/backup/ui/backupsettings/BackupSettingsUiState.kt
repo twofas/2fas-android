@@ -21,6 +21,8 @@ internal data class BackupSettingsUiState(
 
 internal sealed interface BackupSettingsUiEvent {
     data object Finish : BackupSettingsUiEvent
+    data object ShowSyncSuccess : BackupSettingsUiEvent
+    data object ShowDecryptPasswordDialogError : BackupSettingsUiEvent
     data object ShowWipePasswordDialogError : BackupSettingsUiEvent
     data object ShowRemovePasswordDialogError : BackupSettingsUiEvent
     data class SignInToGoogle(val signInIntent: Intent) : BackupSettingsUiEvent

@@ -9,28 +9,37 @@ package com.twofasapp.feature.backup.ui.backupsettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.twofasapp.android.navigation.Navigator
 import com.twofasapp.core.design.MdtIcons
+import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.feature.settings.OptionEntry
 import com.twofasapp.core.design.feature.settings.OptionHeader
+import com.twofasapp.core.design.feature.settings.OptionHeaderContentPaddingFirst
 import com.twofasapp.core.design.foundation.dialog.ConfirmDialog
 import com.twofasapp.core.design.foundation.dialog.InfoDialog
 import com.twofasapp.core.design.foundation.dialog.PasswordDialog
@@ -41,8 +50,10 @@ import com.twofasapp.core.design.ktx.currentConnectivityState
 import com.twofasapp.data.services.domain.CloudSyncError
 import com.twofasapp.data.services.domain.CloudSyncStatus
 import com.twofasapp.data.services.domain.CloudSyncTrigger
+import com.twofasapp.feature.backup.ui.component.CloudSyncErrorBanner
 import com.twofasapp.locale.MdtLocale
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -60,6 +71,7 @@ internal fun BackupSettingsScreen(
         onSyncNow = { viewModel.syncNow() },
         onReauthorize = { viewModel.reauthorize() },
         onSignInResult = { viewModel.handleSignInResult(it) },
+        onEnterDecryptPassword = { viewModel.enterDecryptPassword(it) },
         onSetPassword = { viewModel.setPassword(it) },
         onRemovePassword = { viewModel.removePassword(it) },
         onDeleteBackup = { viewModel.deleteBackup(it) },
@@ -74,6 +86,7 @@ private fun BackupSettingsScreenContent(
     onSyncNow: () -> Unit = {},
     onReauthorize: () -> Unit = {},
     onSignInResult: (ActivityResult) -> Unit = {},
+    onEnterDecryptPassword: (String) -> Unit = {},
     onSetPassword: (String) -> Unit = {},
     onRemovePassword: (String) -> Unit = {},
     onDeleteBackup: (String?) -> Unit = {},
@@ -82,8 +95,11 @@ private fun BackupSettingsScreenContent(
 ) {
     val context = LocalContext.current
     val strings = MdtLocale.strings
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     var showConfirmDeleteDialog by remember { mutableStateOf(false) }
     var infoDialog by remember { mutableStateOf<InfoDialogState?>(null) }
+    var showDecryptPasswordDialog by remember { mutableStateOf(false) }
     var showSetPasswordDialog by remember { mutableStateOf(false) }
     var showRemovePasswordDialog by remember { mutableStateOf(false) }
     var showWipePasswordDialog by remember { mutableStateOf(false) }
@@ -91,12 +107,29 @@ private fun BackupSettingsScreenContent(
 
     val signInLauncher = rememberLauncherForActivityResult(StartActivityForResult()) { onSignInResult(it) }
 
+    val runIfOnline: (() -> Unit) -> Unit = { action ->
+        when (context.currentConnectivityState) {
+            ConnectionState.Available -> action()
+            ConnectionState.Unavailable -> {
+                scope.launch {
+                    snackbarHostState.showSnackbar(strings.backupSyncInternetErrorMsg)
+                }
+            }
+        }
+    }
+
     uiState.events.firstOrNull()?.let { event ->
         LaunchedEffect(event) {
             onEventConsumed(event)
 
             when (event) {
                 BackupSettingsUiEvent.Finish -> onFinish()
+                BackupSettingsUiEvent.ShowSyncSuccess -> snackbarHostState.showSnackbar(strings.backupSynced)
+                BackupSettingsUiEvent.ShowDecryptPasswordDialogError -> {
+                    showDecryptPasswordDialog = true
+                    showPasswordError = true
+                }
+
                 BackupSettingsUiEvent.ShowWipePasswordDialogError -> {
                     showWipePasswordDialog = true
                     showPasswordError = true
@@ -116,10 +149,7 @@ private fun BackupSettingsScreenContent(
                 }
 
                 BackupSettingsUiEvent.SignInNetworkError -> {
-                    infoDialog = InfoDialogState(
-                        title = strings.backupSignInInternetErrorTitle,
-                        body = strings.backupSignInInternetErrorMsg,
-                    )
+                    snackbarHostState.showSnackbar(strings.backupSignInInternetErrorMsg)
                 }
 
                 is BackupSettingsUiEvent.SignInUnknownError -> {
@@ -132,72 +162,36 @@ private fun BackupSettingsScreenContent(
         }
     }
 
+    val isSyncing = uiState.syncStatus == CloudSyncStatus.Syncing
+    val errorStatus = (uiState.syncStatus as? CloudSyncStatus.Error)?.takeIf { it.shouldShowError() }
+
     Scaffold(
         topBar = { TopAppBar(title = strings.backupSettingsTitle) },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { padding ->
         LazyColumn(
             modifier = Modifier.padding(padding),
         ) {
             if (uiState.syncActive) {
-                val isAuthError = (uiState.syncStatus as? CloudSyncStatus.Error)?.error?.isAuthError == true
-
-                item {
-                    OptionEntry(
-                        title = if (isAuthError) strings.backupErrorReauthCta else strings.backupSettingsSyncNowTitle,
-                        subtitle = if (isAuthError) strings.backupSettingsReauthMsg else strings.backupSettingsSyncNowMsg,
-                        icon = MdtIcons.Refresh,
-                        modifier = Modifier.testTag("backup_settings_sync_now"),
-                        enabled = uiState.syncStatus != CloudSyncStatus.Syncing,
-                        onClick = {
-                            when (context.currentConnectivityState) {
-                                ConnectionState.Available -> if (isAuthError) onReauthorize() else onSyncNow()
-                                ConnectionState.Unavailable -> {
-                                    infoDialog = InfoDialogState(
-                                        title = strings.backupSyncInternetErrorTitle,
-                                        body = strings.backupSyncInternetErrorMsg,
-                                    )
-                                }
-                            }
-                        },
-                    )
-                }
-            }
-
-            if (uiState.encrypted || uiState.pass.isNullOrBlank().not()) {
-                item {
-                    OptionEntry(
-                        title = strings.backupSettingsRemovePasswordTitle,
-                        subtitle = strings.backupSettingsRemovePasswordMsg,
-                        icon = MdtIcons.LockOpen,
-                        enabled = uiState.syncStatus != CloudSyncStatus.Syncing,
-                        onClick = { showRemovePasswordDialog = true },
-                    )
-                }
-            } else {
-                item {
-                    OptionEntry(
-                        title = strings.backupSettingsSetPasswordTitle,
-                        subtitle = strings.backupSettingsSetPasswordMsg,
-                        icon = MdtIcons.Lock,
-                        enabled = uiState.syncStatus != CloudSyncStatus.Syncing,
-                        onClick = { showSetPasswordDialog = true },
-                    )
-                }
-            }
-
-            if (uiState.syncActive) {
-                item {
-                    OptionEntry(
-                        title = strings.backupSettingsDeleteBackupTitle,
-                        subtitle = strings.backupSettingsDeleteBackupMsg,
-                        icon = MdtIcons.Delete,
-                        enabled = uiState.syncStatus != CloudSyncStatus.Syncing,
-                        onClick = { showConfirmDeleteDialog = true },
-                    )
+                if (errorStatus != null) {
+                    item {
+                        CloudSyncErrorBanner(
+                            error = errorStatus.error,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
+                            onReauthorize = { runIfOnline(onReauthorize) },
+                            onEnterPassword = { showDecryptPasswordDialog = true },
+                            onRetry = { runIfOnline(onSyncNow) },
+                        )
+                    }
                 }
 
                 item {
-                    OptionHeader(text = strings.commonInfo)
+                    OptionHeader(
+                        text = strings.backupDriveHeader,
+                        contentPadding = OptionHeaderContentPaddingFirst,
+                    )
                 }
 
                 item {
@@ -214,6 +208,66 @@ private fun BackupSettingsScreenContent(
                         lastSyncMillis = uiState.lastSyncMillis,
                     )
                 }
+
+                item {
+                    OptionEntry(
+                        title = strings.backupSettingsSyncNowTitle,
+                        subtitle = strings.backupSettingsSyncNowMsg,
+                        icon = MdtIcons.Refresh,
+                        modifier = Modifier.testTag("backup_settings_sync_now"),
+                        enabled = !isSyncing,
+                        content = if (isSyncing) {
+                            {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(20.dp),
+                                    color = MdtTheme.color.primary,
+                                    strokeWidth = 2.dp,
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                        onClick = { runIfOnline(onSyncNow) },
+                    )
+                }
+
+                item {
+                    OptionHeader(text = strings.settingsSecurity)
+                }
+            }
+
+            if (uiState.encrypted || uiState.pass.isNullOrBlank().not()) {
+                item {
+                    OptionEntry(
+                        title = strings.backupSettingsRemovePasswordTitle,
+                        subtitle = strings.backupSettingsRemovePasswordMsg,
+                        icon = MdtIcons.LockOpen,
+                        enabled = !isSyncing,
+                        onClick = { showRemovePasswordDialog = true },
+                    )
+                }
+            } else {
+                item {
+                    OptionEntry(
+                        title = strings.backupSettingsSetPasswordTitle,
+                        subtitle = strings.backupSettingsSetPasswordMsg,
+                        icon = MdtIcons.Lock,
+                        enabled = !isSyncing,
+                        onClick = { showSetPasswordDialog = true },
+                    )
+                }
+            }
+
+            if (uiState.syncActive) {
+                item {
+                    OptionEntry(
+                        title = strings.backupSettingsDeleteBackupTitle,
+                        subtitle = strings.backupSettingsDeleteBackupMsg,
+                        icon = MdtIcons.Delete,
+                        enabled = !isSyncing,
+                        onClick = { showConfirmDeleteDialog = true },
+                    )
+                }
             }
         }
 
@@ -221,6 +275,7 @@ private fun BackupSettingsScreenContent(
             encrypted = uiState.encrypted,
             showConfirmDeleteDialog = showConfirmDeleteDialog,
             infoDialog = infoDialog,
+            showDecryptPasswordDialog = showDecryptPasswordDialog,
             showSetPasswordDialog = showSetPasswordDialog,
             showRemovePasswordDialog = showRemovePasswordDialog,
             showWipePasswordDialog = showWipePasswordDialog,
@@ -245,6 +300,11 @@ private fun BackupSettingsScreenContent(
                 }
             },
             onDismissInfoDialog = { infoDialog = null },
+            onDismissDecryptPassword = {
+                showDecryptPasswordDialog = false
+                showPasswordError = false
+            },
+            onEnterDecryptPassword = onEnterDecryptPassword,
             onDismissSetPassword = {
                 showSetPasswordDialog = false
                 showPasswordError = false
@@ -340,6 +400,7 @@ private fun BackupSettingsDialogs(
     encrypted: Boolean,
     showConfirmDeleteDialog: Boolean,
     infoDialog: InfoDialogState?,
+    showDecryptPasswordDialog: Boolean,
     showSetPasswordDialog: Boolean,
     showRemovePasswordDialog: Boolean,
     showWipePasswordDialog: Boolean,
@@ -347,6 +408,8 @@ private fun BackupSettingsDialogs(
     onDismissConfirmDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
     onDismissInfoDialog: () -> Unit,
+    onDismissDecryptPassword: () -> Unit,
+    onEnterDecryptPassword: (String) -> Unit,
     onDismissSetPassword: () -> Unit,
     onSetPassword: (String) -> Unit,
     onDismissRemovePassword: () -> Unit,
@@ -373,6 +436,18 @@ private fun BackupSettingsDialogs(
             onDismissRequest = onDismissInfoDialog,
             title = infoDialog.title,
             body = infoDialog.body,
+        )
+    }
+
+    if (showDecryptPasswordDialog) {
+        PasswordDialog(
+            onDismissRequest = onDismissDecryptPassword,
+            confirmRequired = false,
+            title = strings.backupEnterCloudPasswordTitle,
+            body = strings.backupEnterCloudPasswordMsg1,
+            positive = strings.commonContinue,
+            error = if (showPasswordError) strings.backupIncorrectPassword else null,
+            onPositive = onEnterDecryptPassword,
         )
     }
 
@@ -442,11 +517,16 @@ private fun PreviewSyncing() {
 
 @Preview
 @Composable
-private fun PreviewInactive() {
+private fun PreviewAuthError() {
     PreviewTheme {
         BackupSettingsScreenContent(
             uiState = BackupSettingsUiState(
-                syncActive = false,
+                account = "mail@test.com",
+                syncActive = true,
+                syncStatus = CloudSyncStatus.Error(
+                    trigger = CloudSyncTrigger.Manual,
+                    error = CloudSyncError.GoogleAuthFailure,
+                ),
             ),
         )
     }
@@ -454,7 +534,7 @@ private fun PreviewInactive() {
 
 @Preview
 @Composable
-private fun PreviewError() {
+private fun PreviewNetworkError() {
     PreviewTheme {
         BackupSettingsScreenContent(
             uiState = BackupSettingsUiState(
@@ -462,8 +542,20 @@ private fun PreviewError() {
                 syncActive = true,
                 syncStatus = CloudSyncStatus.Error(
                     trigger = CloudSyncTrigger.AppBackground,
-                    error = CloudSyncError.Unknown,
+                    error = CloudSyncError.NetworkUnavailable,
                 ),
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun PreviewInactive() {
+    PreviewTheme {
+        BackupSettingsScreenContent(
+            uiState = BackupSettingsUiState(
+                syncActive = false,
             ),
         )
     }

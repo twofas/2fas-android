@@ -124,6 +124,12 @@ internal class BackupViewModel(
         }
     }
 
+    fun retrySync() {
+        if (uiState.value.cloudBackupStatus?.active == true && uiState.value.cloudSyncStatus !is CloudSyncStatus.Syncing) {
+            backupRepository.dispatchCloudSync(trigger = CloudSyncTrigger.Manual)
+        }
+    }
+
     fun turnOffSync() {
         launchScoped {
             googleAuth.signOut()

@@ -24,6 +24,7 @@ internal class BackupSettingsViewModel(
 ) : ViewModel() {
 
     val uiState: MutableStateFlow<BackupSettingsUiState> = MutableStateFlow(BackupSettingsUiState())
+    private var manualSyncInProgress = false
 
     init {
         launchScoped {
@@ -41,6 +42,13 @@ internal class BackupSettingsViewModel(
 
         launchScoped {
             backupRepository.observeCloudSyncStatus().collect { syncStatus ->
+                if (syncStatus is CloudSyncStatus.Synced && syncStatus.trigger == CloudSyncTrigger.Manual && manualSyncInProgress) {
+                    manualSyncInProgress = false
+                    publishEvent(BackupSettingsUiEvent.ShowSyncSuccess)
+                } else if (syncStatus is CloudSyncStatus.Error) {
+                    manualSyncInProgress = false
+                }
+
                 uiState.update {
                     it.copy(syncStatus = syncStatus)
                 }
@@ -56,7 +64,21 @@ internal class BackupSettingsViewModel(
 
     fun syncNow() {
         if (uiState.value.syncActive && uiState.value.syncStatus != CloudSyncStatus.Syncing) {
+            manualSyncInProgress = true
             backupRepository.dispatchCloudSync(CloudSyncTrigger.Manual)
+        }
+    }
+
+    fun enterDecryptPassword(password: String) {
+        launchScoped {
+            val isCorrect = backupRepository.checkCloudBackupPassword(password)
+
+            if (isCorrect) {
+                manualSyncInProgress = true
+                backupRepository.dispatchCloudSync(trigger = CloudSyncTrigger.Manual, password = password)
+            } else {
+                publishEvent(BackupSettingsUiEvent.ShowDecryptPasswordDialogError)
+            }
         }
     }
 
@@ -71,6 +93,7 @@ internal class BackupSettingsViewModel(
             when (val signInResult = googleAuth.handleSignInResult(result)) {
                 is SignInResult.Success -> {
                     if (uiState.value.syncActive && uiState.value.account == signInResult.email) {
+                        manualSyncInProgress = true
                         backupRepository.dispatchCloudSync(trigger = CloudSyncTrigger.Manual)
                     } else {
                         backupRepository.setCloudSyncActive(signInResult.email)
