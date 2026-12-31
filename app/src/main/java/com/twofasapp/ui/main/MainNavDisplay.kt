@@ -56,6 +56,7 @@ import com.twofasapp.feature.browserext.navigation.BrowserExtRoute
 import com.twofasapp.feature.browserext.navigation.BrowserExtScanRoute
 import com.twofasapp.feature.developer.navigation.DeveloperRoute
 import com.twofasapp.feature.externalimport.domain.ImportType
+import com.twofasapp.feature.externalimport.navigation.ExportOtpAuthFileRoute
 import com.twofasapp.feature.externalimport.navigation.ExportQrCodesRoute
 import com.twofasapp.feature.externalimport.navigation.ExternalImportResultRoute
 import com.twofasapp.feature.externalimport.navigation.ExternalImportRoute
@@ -201,6 +202,12 @@ internal fun MainNavDisplay(
 
                 entry<Screen.ExternalImportSelector> {
                     ExternalImportSelectorRoute()
+                }
+
+                entry<Screen.ExportOtpAuthFile> {
+                    ExportOtpAuthFileRoute(
+                        openAuth = { onSuccess -> openAuth(onSuccess) },
+                    )
                 }
 
                 entry<Screen.ExportQrCodes> {

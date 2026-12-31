@@ -16,10 +16,12 @@ import com.twofasapp.feature.externalimport.domain.GoogleAuthenticatorImporter
 import com.twofasapp.feature.externalimport.domain.ImportType
 import com.twofasapp.feature.externalimport.domain.LastPassImporter
 import com.twofasapp.feature.externalimport.domain.OnePasswordImporter
+import com.twofasapp.feature.externalimport.domain.OtpAuthFileExporter
 import com.twofasapp.feature.externalimport.domain.OtpAuthFileImporter
 import com.twofasapp.feature.externalimport.domain.ProtonAuthenticatorImporter
 import com.twofasapp.feature.externalimport.domain.QrCodesZipExporter
 import com.twofasapp.feature.externalimport.domain.RaivoImporter
+import com.twofasapp.feature.externalimport.ui.exportfile.ExportOtpAuthFileViewModel
 import com.twofasapp.feature.externalimport.ui.exportqr.ExportQrCodesViewModel
 import com.twofasapp.feature.externalimport.ui.main.ExternalImportViewModel
 import com.twofasapp.feature.externalimport.ui.result.ExternalImportResultViewModel
@@ -79,10 +81,12 @@ class ExternalImportModule : KoinModule {
         factoryOf(::ProtonAuthenticatorImporter)
         factoryOf(::OnePasswordImporter)
         factoryOf(::EnteImporter)
+        factoryOf(::OtpAuthFileExporter)
         factoryOf(::OtpAuthFileImporter)
         factoryOf(::QrCodesZipExporter)
 
         viewModelOf(::ExternalImportSelectorViewModel)
+        viewModelOf(::ExportOtpAuthFileViewModel)
         viewModelOf(::ExportQrCodesViewModel)
     }
 }

@@ -42,6 +42,7 @@ internal fun ExternalImportSelectorScreen(
     Content(
         uiState = uiState,
         onImportTypeSelected = { navigator.open(Screen.ExternalImport(importType = it.name)) },
+        onExportOtpAuthFileClick = { navigator.open(Screen.ExportOtpAuthFile) },
         onExportQrCodesClick = { navigator.open(Screen.ExportQrCodes) },
     )
 }
@@ -50,6 +51,7 @@ internal fun ExternalImportSelectorScreen(
 private fun Content(
     uiState: ExternalImportSelectorUiState = ExternalImportSelectorUiState(hasServices = true),
     onImportTypeSelected: (ImportType) -> Unit = {},
+    onExportOtpAuthFileClick: () -> Unit = {},
     onExportQrCodesClick: () -> Unit = {},
 ) {
     Scaffold(
@@ -171,8 +173,16 @@ private fun Content(
 
             item {
                 OptionEntry(
+                    title = MdtLocale.strings.transferExportOtpFile,
+                    icon = MdtIcons.Document,
+                    enabled = uiState.hasServices,
+                    onClick = onExportOtpAuthFileClick,
+                )
+            }
+
+            item {
+                OptionEntry(
                     title = MdtLocale.strings.transferExportOtpQr,
-                    subtitle = MdtLocale.strings.transferExportOptionsFooter,
                     icon = MdtIcons.Qr,
                     enabled = uiState.hasServices,
                     onClick = onExportQrCodesClick,

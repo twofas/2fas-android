@@ -8,6 +8,8 @@ package com.twofasapp.android.di
 
 import com.twofasapp.android.export.ExportFileStorage
 import com.twofasapp.android.export.ExportFileStorageImpl
+import com.twofasapp.android.export.OtpAuthFilenameFormatter
+import com.twofasapp.android.export.OtpAuthFilenameFormatterImpl
 import com.twofasapp.android.qr.QrFilenameFormatter
 import com.twofasapp.android.qr.QrFilenameFormatterImpl
 import com.twofasapp.android.qr.QrGenerator
@@ -24,6 +26,7 @@ class AndroidModule : KoinModule {
     override fun provide() = module {
         singleOf(::QrGeneratorImpl) { bind<QrGenerator>() }
         singleOf(::QrFilenameFormatterImpl) { bind<QrFilenameFormatter>() }
+        singleOf(::OtpAuthFilenameFormatterImpl) { bind<OtpAuthFilenameFormatter>() }
         singleOf(::ServiceUriFormatterImpl) { bind<ServiceUriFormatter>() }
         single<ExportFileStorage> {
             ExportFileStorageImpl(
