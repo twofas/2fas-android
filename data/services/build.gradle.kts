@@ -21,4 +21,6 @@ dependencies {
     implementation(libs.kotlinSerialization)
     implementation(libs.timber)
     implementation(libs.workManager)
+
+    testImplementation(libs.bouncyCastle)
 }

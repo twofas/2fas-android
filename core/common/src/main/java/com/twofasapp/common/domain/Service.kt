@@ -48,7 +48,7 @@ data class Service(
     )
 
     enum class AuthType { TOTP, HOTP, STEAM }
-    enum class Algorithm { SHA1, SHA224, SHA256, SHA384, SHA512 }
+    enum class Algorithm { SHA1, SHA224, SHA256, SHA384, SHA512, MD5 }
     enum class ImageType { IconCollection, Label }
     enum class Source { Link, Manual }
     enum class Tint {

@@ -8,6 +8,7 @@ package com.twofasapp.locale
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -28,7 +29,7 @@ object MdtLocale {
         nowMillis: Long = System.currentTimeMillis(),
     ): String {
         val (quantity, unit) = resolveDuration(millis = millis, nowMillis = nowMillis)
-        return LocalContext.current.resources.getQuantityString(
+        return LocalResources.current.getQuantityString(
             unit.pastStringRes,
             quantity,
             quantity,

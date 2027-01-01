@@ -28,8 +28,10 @@ aboutLibrariesCompose = { module = "com.mikepenz:aboutlibraries-compose-m3", ver
 aboutLibrariesCore = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
 apacheCommonsCodec = "commons-codec:commons-codec:1.22.1"
 appcompat = "androidx.appcompat:appcompat:1.8.0"
+argon2kt = "com.lambdapioneer.argon2kt:argon2kt:1.6.0"
 barcodeScanning = "com.google.mlkit:barcode-scanning:17.3.0"
 biometric = "androidx.biometric:biometric:1.4.0-alpha07"
+bouncyCastle = "org.bouncycastle:bcprov-jdk18on:1.83"
 camera2 = { module = "androidx.camera:camera-camera2", version.ref = "cameraX" }
 camera2Lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "cameraX" }
 camera2View = { module = "androidx.camera:camera-view", version.ref = "cameraX" }

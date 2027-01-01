@@ -443,6 +443,8 @@ private fun BackupSettingsDialogs(
         PasswordDialog(
             onDismissRequest = onDismissDecryptPassword,
             confirmRequired = false,
+            trimPassword = false,
+            minLength = 1,
             title = strings.backupEnterCloudPasswordTitle,
             body = strings.backupEnterCloudPasswordMsg1,
             positive = strings.commonContinue,
@@ -455,6 +457,8 @@ private fun BackupSettingsDialogs(
         PasswordDialog(
             onDismissRequest = onDismissWipePassword,
             confirmRequired = false,
+            trimPassword = false,
+            minLength = 1,
             title = strings.backupDeleteEnterPasswordTitle,
             body = strings.backupDeleteEnterPasswordMsg,
             positive = strings.commonContinue,
@@ -466,6 +470,7 @@ private fun BackupSettingsDialogs(
     if (showSetPasswordDialog) {
         PasswordDialog(
             onDismissRequest = onDismissSetPassword,
+            trimPassword = false,
             title = strings.backupSetCloudPasswordTitle,
             body = strings.backupSetCloudPasswordMsg,
             positive = strings.commonContinue,
@@ -477,6 +482,8 @@ private fun BackupSettingsDialogs(
         PasswordDialog(
             onDismissRequest = onDismissRemovePassword,
             confirmRequired = false,
+            trimPassword = false,
+            minLength = 1,
             title = strings.backupRemoveCloudPasswordTitle,
             body = strings.backupRemoveCloudPasswordMsg,
             positive = strings.commonContinue,

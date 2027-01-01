@@ -11,6 +11,9 @@ android {
 dependencies {
     implementation(project(":core:common"))
 
+    implementation(libs.argon2kt)
     implementation(libs.kotlinCoroutines)
     implementation(libs.kotlinSerialization)
+
+    testImplementation(libs.bouncyCastle)
 }

@@ -38,11 +38,12 @@ internal fun CloudSyncErrorBanner(
 ) {
     val strings = MdtLocale.strings
     val isPasswordError = error == CloudSyncError.DecryptNoPassword || error == CloudSyncError.DecryptWrongPassword
+    val isUnsupportedSchema = error == CloudSyncError.UnsupportedSchemaVersion
 
     val actionLabelAndCallback: Pair<String, () -> Unit>? = when {
         error.isAuthError && onReauthorize != null -> strings.backupErrorReauthCta to onReauthorize
         isPasswordError && onEnterPassword != null -> strings.backupEnterPassword to onEnterPassword
-        !error.isAuthError && !isPasswordError && onRetry != null -> strings.commonTryAgain to onRetry
+        !error.isAuthError && !isPasswordError && !isUnsupportedSchema && onRetry != null -> strings.commonTryAgain to onRetry
         else -> null
     }
 
@@ -101,12 +102,14 @@ private fun formatCloudSyncErrorMsg(type: CloudSyncError): Int =
         CloudSyncError.DecryptNoPassword -> R.string.backup_error_no_password
         CloudSyncError.DecryptWrongPassword -> R.string.backup_error_wrong_password
         CloudSyncError.DecryptUnknownFailure -> R.string.backup_error_decrypt_unknown
+        CloudSyncError.UnsupportedSchemaVersion -> R.string.backup_error_unsupported_schema
     }
 
 private fun shouldShowCloudSyncErrorCode(type: CloudSyncError) =
     when (type) {
         CloudSyncError.DecryptWrongPassword,
         CloudSyncError.DecryptNoPassword,
+        CloudSyncError.UnsupportedSchemaVersion,
         -> false
 
         else -> true

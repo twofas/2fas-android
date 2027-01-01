@@ -23,6 +23,7 @@ enum class CloudSyncError(val code: Int) {
     DecryptNoPassword(12),
     DecryptWrongPassword(13),
     DecryptUnknownFailure(14),
+    UnsupportedSchemaVersion(15),
     ;
 
     val isAuthError: Boolean

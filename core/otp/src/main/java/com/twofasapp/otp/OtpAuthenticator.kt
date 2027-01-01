@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.otp
 
 import org.apache.commons.codec.binary.Base32
@@ -32,6 +38,7 @@ class OtpAuthenticator {
         private const val HmacSha256 = "HmacSHA256"
         private const val HmacSha384 = "HmacSHA384"
         private const val HmacSha512 = "HmacSHA512"
+        private const val HmacMd5 = "HmacMD5"
         private val keyModulus = mapOf(
             5 to 10.0.pow(5.toDouble()).toLong(),
             6 to 10.0.pow(6.toDouble()).toLong(),
@@ -51,6 +58,7 @@ class OtpAuthenticator {
                 OtpData.Algorithm.SHA256 -> HmacSha256
                 OtpData.Algorithm.SHA384 -> HmacSha384
                 OtpData.Algorithm.SHA512 -> HmacSha512
+                OtpData.Algorithm.MD5 -> HmacMd5
             },
             calculateModule = otpData.calculateModule,
         )
@@ -94,7 +102,10 @@ class OtpAuthenticator {
             val hash = mac.doFinal(bigEndianTimestamp)
 
             // Building the validation code performing dynamic truncation (RFC4226, 5.3. Generating an HOTP value)
-            val offset = hash[hash.size - 1] and 0xF
+            val rawOffset = (hash[hash.size - 1] and 0xF).toInt()
+            // HmacMD5 produces a 16-byte hash, so offsets 13..15 would read past the end of the array.
+            val maxOffset = hash.size - 4
+            val offset = if (rawOffset > maxOffset) rawOffset % (maxOffset + 1) else rawOffset
 
             // We are using a long because Java hasn't got an unsigned integer type and we need 32 unsigned bits).
             var truncatedHash: Long = 0

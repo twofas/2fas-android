@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services.local
 
 import com.twofasapp.common.domain.BackupSyncStatus
@@ -9,6 +15,7 @@ import com.twofasapp.data.services.local.model.GroupEntity
 import com.twofasapp.data.services.local.model.GroupsEntity
 import kotlinx.coroutines.flow.Flow
 import java.util.Collections
+import java.util.Locale
 import java.util.UUID
 
 internal class GroupsLocalSource(
@@ -54,17 +61,17 @@ internal class GroupsLocalSource(
                         id = group.id,
                         name = group.name.orEmpty(),
                         isExpanded = group.isExpanded,
-                        updatedAt = timeProvider.systemCurrentTime(),
+                        updatedAt = if (group.updatedAt > 0L) group.updatedAt else timeProvider.systemCurrentTime(),
                         backupSyncStatus = BackupSyncStatus.NOT_SYNCED,
                     ),
-                ).distinctBy { it.id },
+                ).distinctBy { it.id?.lowercase(Locale.US) },
             )
         }
     }
 
     suspend fun deleteGroup(id: String) {
         updateGroups { local ->
-            val newList = local.list.filterNot { it.id == id }
+            val newList = local.list.filterNot { it.id.equals(id, ignoreCase = true) }
 
             local.copy(
                 list = newList,
@@ -77,7 +84,7 @@ internal class GroupsLocalSource(
         updateGroups { local ->
             local.copy(
                 list = local.list.map { group ->
-                    if (group.id == id) {
+                    if (group.id.equals(id, ignoreCase = true)) {
                         group.copy(
                             name = name,
                             updatedAt = timeProvider.systemCurrentTime(),
@@ -101,9 +108,9 @@ internal class GroupsLocalSource(
         updateGroups { local ->
             local.copy(
                 list = local.list.map { groupEntity ->
-                    if (groupEntity.id == newGroup.id) {
+                    if (groupEntity.id.equals(newGroup.id, ignoreCase = true)) {
                         GroupEntity(
-                            id = newGroup.id,
+                            id = groupEntity.id,
                             name = newGroup.name.orEmpty(),
                             isExpanded = newGroup.isExpanded,
                             updatedAt = newGroup.updatedAt,

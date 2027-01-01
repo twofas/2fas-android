@@ -41,6 +41,7 @@ internal class GoogleDriveImpl(
 
     companion object {
         private val backupVersions = listOf(
+            "2fas-backup-v5.json",
             "2fas-backup-v4.json",
             "2fas-backup-v3.json",
             "2fas-backup-v2.json",
@@ -59,32 +60,28 @@ internal class GoogleDriveImpl(
 
                 executeWithSilentReauth(credentials) { activeCredentials ->
                     val drive = getDrive(activeCredentials)
-                    val backupFile = getFiles(drive)
-                        ?.filter { backupVersions.contains(it.name) }
-                        ?.firstOrNull()
+                    val files = getFiles(drive).orEmpty()
+                    val backupFile = backupVersions.firstNotNullOfOrNull { name ->
+                        files.firstOrNull { it.name == name }
+                    }
 
                     val backupFileId = backupFile?.id
 
                     if (backupFileId != null) {
-                        val fileContent = drive.files()[backupFileId]?.executeMediaAsInputStream()?.use { inputStream ->
-                            BufferedReader(InputStreamReader(inputStream)).use { reader ->
-                                reader.readText()
-                            }
-                        }
-                        Timber.d("GetFile <- ${backupFile.name}")
-                        Timber.d("GetFile <- \"$fileContent\"")
+                        val fileContent = downloadFileContent(drive, backupFileId)
+                        Timber.d("GetFile <- ${backupFile.name} (length=${fileContent.length})")
                         Timber.d("GetFile <- Success")
 
-                        GoogleDriveFileResult.Success(fileContent.orEmpty())
+                        GoogleDriveFileResult.Success(fileContent)
                     } else {
-                        Timber.d("GetFile <- Success")
+                        Timber.d("GetFile <- NotFound")
                         GoogleDriveFileResult.Failure(error = GoogleDriveError.FileNotFound)
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Timber.d("GetFile <- Error: $e")
+                Timber.d("GetFile <- Error: ${e::class.simpleName}")
                 persistError("GetFile", e)
                 GoogleDriveFileResult.Failure(error = mapExceptionToErrorType(e))
             }
@@ -92,45 +89,43 @@ internal class GoogleDriveImpl(
     }
 
     override suspend fun updateBackupFile(backupContent: String): GoogleDriveResult {
+        val fileName = backupVersions.first()
         return withContext(dispatchers.io) {
             try {
-                Timber.d("UpdateFile -> Starting...")
+                Timber.d("UpdateFile($fileName) -> Starting...")
                 val credentials = resolveCredentials()
                     ?: return@withContext GoogleDriveResult.Failure(error = GoogleDriveError.CredentialsNotFound)
                         .also { persistCredentialsNotFound("UpdateFile") }
 
                 executeWithSilentReauth(credentials) { activeCredentials ->
                     val drive = getDrive(activeCredentials)
-                    val backupFileId = getFiles(drive)?.firstOrNull { it.name == backupVersions.first() }?.id
+                    val backupFileId = getFiles(drive)?.firstOrNull { it.name == fileName }?.id
+                    val contentStream = ByteArrayContent.fromString("application/json", backupContent)
 
                     if (backupFileId.isNullOrBlank().not()) {
                         drive.files().update(
                             backupFileId,
-                            File().setName(backupVersions.first()),
-                            ByteArrayContent.fromString("text/plain", backupContent),
+                            File().setName(fileName),
+                            contentStream,
                         ).execute()
-                        Timber.d("UpdateFile <- $backupContent")
-                        Timber.d("UpdateFile <- Success")
+                        Timber.d("UpdateFile($fileName) <- Success (length=${backupContent.length})")
                         GoogleDriveResult.Success
                     } else {
                         val metadata = File()
                             .setParents(listOf("appDataFolder"))
                             .setMimeType("application/json")
-                            .setName(backupVersions.first())
-                        val contentStream = ByteArrayContent.fromString("text/plain", backupContent)
+                            .setName(fileName)
 
                         drive.files().create(metadata, contentStream)?.execute()
 
-                        Timber.d("CreateFile <- \"$backupContent\"")
-                        Timber.d("CreateFile <- Success")
-
+                        Timber.d("CreateFile($fileName) <- Success (length=${backupContent.length})")
                         GoogleDriveResult.Success
                     }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Timber.d("UpdateFile <- Error: $e")
+                Timber.d("UpdateFile($fileName) <- Error: ${e::class.simpleName}")
                 persistError("UpdateFile", e)
                 GoogleDriveResult.Failure(
                     error = mapExceptionToErrorType(e),
@@ -219,6 +214,14 @@ internal class GoogleDriveImpl(
             is IOException -> GoogleDriveError.NetworkUnavailable
             else -> GoogleDriveError.Unknown
         }
+    }
+
+    private fun downloadFileContent(drive: Drive, fileId: String): String {
+        return drive.files()[fileId]?.executeMediaAsInputStream()?.use { inputStream ->
+            BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8)).use { reader ->
+                reader.readText()
+            }
+        }.orEmpty()
     }
 
     private fun getFiles(drive: Drive): List<File>? {

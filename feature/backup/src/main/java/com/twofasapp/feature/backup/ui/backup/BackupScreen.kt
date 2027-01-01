@@ -289,6 +289,8 @@ private fun ScreenContent(
                     showPasswordError = false
                 },
                 confirmRequired = false,
+                trimPassword = false,
+                minLength = 1,
                 title = strings.backupEnterCloudPasswordTitle,
                 bodyAnnotated = passText,
                 onBodyClick = { offset ->
