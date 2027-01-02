@@ -18,15 +18,9 @@ internal object BackupSecretNormalizer {
      * 2. convert to uppercase
      * No other character is removed.
      */
-    fun normalizeSecret(secret: String): String {
-        val sb = StringBuilder(secret.length)
-        for (ch in secret) {
-            if (!ch.isWhitespace() && ch != '=' && ch != '-' && ch != '\\') {
-                sb.append(ch)
-            }
-        }
-        return sb.toString().uppercase(Locale.US)
-    }
+    fun normalizeSecret(secret: String): String = secret
+        .filterNot { it.isWhitespace() || it == '=' || it == '-' || it == '\\' }
+        .uppercase(Locale.US)
 
     /**
      * Spec section 5.3:
@@ -37,17 +31,6 @@ internal object BackupSecretNormalizer {
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update(ServiceIdPrefix)
         digest.update(normalized.toByteArray(Charsets.UTF_8))
-        return digest.digest().toHexLower()
-    }
-
-    private fun ByteArray.toHexLower(): String {
-        val chars = "0123456789abcdef"
-        val out = CharArray(size * 2)
-        for (i in indices) {
-            val v = this[i].toInt() and 0xFF
-            out[i * 2] = chars[v ushr 4]
-            out[i * 2 + 1] = chars[v and 0x0F]
-        }
-        return String(out)
+        return digest.digest().toHexString()
     }
 }

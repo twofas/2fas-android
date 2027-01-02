@@ -24,8 +24,12 @@ data class DeletionRecordEntity(
     @SerialName("deletedAt")
     val deletedAt: Long,
 ) {
+    @Serializable
     enum class Type {
+        @SerialName("Service")
         Service,
+
+        @SerialName("Group")
         Group,
     }
 }

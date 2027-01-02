@@ -535,9 +535,8 @@ class BackupRepositoryImpl internal constructor(
 
                 when (val updateResult = googleDrive.updateBackupFile(encoded.serialized)) {
                     is GoogleDriveResult.Success -> {
-                        if (encoded.isEncrypted) {
-                            val kdf = encoded.kdfParams!!
-
+                        val kdf = encoded.kdfParams
+                        if (encoded.isEncrypted && kdf != null) {
                             local.setRemoteBackupKey(
                                 RemoteBackupKey(
                                     v5KeyEncoded = encoded.keyEncoded.orEmpty(),

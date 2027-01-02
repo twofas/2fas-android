@@ -12,6 +12,11 @@ import com.twofasapp.common.domain.BackupSyncStatus
 import com.twofasapp.common.domain.Service
 import com.twofasapp.common.environment.AppBuild
 import com.twofasapp.common.ktx.enumValueIgnoreCaseOrNull
+import com.twofasapp.data.services.backup.model.BackupFile
+import com.twofasapp.data.services.backup.model.BackupFileDeletedItem
+import com.twofasapp.data.services.backup.model.BackupFileGroup
+import com.twofasapp.data.services.backup.model.BackupFileHeader
+import com.twofasapp.data.services.backup.model.BackupFileService
 import com.twofasapp.data.services.domain.BackupDeletionRecord
 import com.twofasapp.data.services.domain.BackupSnapshot
 import com.twofasapp.data.services.domain.Group
@@ -69,8 +74,10 @@ internal class BackupCodec(
         saltBase64: String? = null,
         kdfParams: Argon2KdfParams = Argon2KdfParams(),
     ): EncodedBackupResult {
-        val validGroups = groups.filter { !it.id.isNullOrBlank() }
-        val groupIdsLower = validGroups.map { it.id!!.lowercase(Locale.US) }.toSet()
+        val validGroups = groups.mapNotNull { group ->
+            group.id?.takeIf { it.isNotBlank() }?.let { id -> id to group }
+        }
+        val groupIdsLower = validGroups.map { (id, _) -> id.lowercase(Locale.US) }.toSet()
 
         val activeServices = services.filter { !it.isDeleted }
         val positionByGroup = mutableMapOf<String?, Int>()
@@ -85,8 +92,8 @@ internal class BackupCodec(
                 name = s.name,
                 secret = BackupSecretNormalizer.normalizeSecret(s.secret),
                 serviceTypeId = s.serviceTypeId?.takeIf { it.isNotBlank() },
-                order = BackupFileOrder(position = position),
-                otp = BackupFileOtp(
+                order = BackupFileService.Order(position = position),
+                otp = BackupFileService.Otp(
                     account = s.info?.takeIf { it.isNotBlank() },
                     issuer = s.issuer?.takeIf { it.isNotBlank() },
                     digits = s.digits,
@@ -98,19 +105,19 @@ internal class BackupCodec(
                     link = s.link?.takeIf { it.isNotBlank() },
                 ),
                 updatedAt = s.updatedAt,
-                badge = s.badgeColor?.let { BackupFileBadge(color = it.name) },
-                icon = BackupFileIcon(
+                badge = s.badgeColor?.let { BackupFileService.Badge(color = it.name) },
+                icon = BackupFileService.Icon(
                     selected = when (s.imageType) {
                         Service.ImageType.IconCollection -> "IconCollection"
                         Service.ImageType.Label -> "Label"
                     },
                     label = s.labelText?.takeIf { it.isNotBlank() }?.let { labelText ->
-                        BackupFileLabel(
+                        BackupFileService.Label(
                             text = labelText,
                             backgroundColor = s.labelColor?.name ?: Tint.LightBlue.name,
                         )
                     },
-                    iconCollection = BackupFileIconCollection(
+                    iconCollection = BackupFileService.IconCollection(
                         id = s.iconCollectionId.ifBlank { ServiceIcons.defaultCollectionId },
                     ),
                 ),
@@ -118,9 +125,9 @@ internal class BackupCodec(
             )
         }
 
-        val dtoGroups = validGroups.map { g ->
+        val dtoGroups = validGroups.map { (id, g) ->
             BackupFileGroup(
-                id = g.id!!,
+                id = id,
                 name = g.name.orEmpty(),
                 isExpanded = g.isExpanded,
                 updatedAt = g.updatedAt,
@@ -138,13 +145,13 @@ internal class BackupCodec(
             )
         }
 
-        val data = BackupFileData(
+        val data = BackupFile.Data(
             services = dtoServices,
             groups = dtoGroups,
             deleted = dtoDeleted,
         )
 
-        val baseMetadata = BackupFileMetadata(
+        val baseMetadata = BackupFile.Metadata(
             schemaVersion = BackupSnapshot.CurrentSchema,
             appOrigin = "android",
             appVersionCode = appBuild.versionCode,
@@ -178,9 +185,9 @@ internal class BackupCodec(
 
         val file = BackupFile(
             metadata = baseMetadata.copy(
-                encryption = BackupFileEncryption(
+                encryption = BackupFile.Encryption(
                     cipher = encrypted.cipher,
-                    kdf = BackupFileKdf(
+                    kdf = BackupFile.Kdf(
                         algorithm = encrypted.kdfParams.algorithm,
                         version = encrypted.kdfParams.version,
                         iterations = encrypted.kdfParams.iterations,
@@ -209,7 +216,8 @@ internal class BackupCodec(
         val file = parseAndValidateEnvelope(rawJson)
         val meta = file.metadata
 
-        return if (file.encryptedData != null) {
+        val data = file.data
+        return if (data == null) {
             BackupSnapshot(
                 schemaVersion = meta.schemaVersion,
                 appVersionCode = meta.appVersionCode,
@@ -218,7 +226,6 @@ internal class BackupCodec(
                 rawEncryptedContent = rawJson,
             )
         } else {
-            val data = file.data!!
             mapDataToSnapshot(
                 meta = meta,
                 data = data,
@@ -262,7 +269,7 @@ internal class BackupCodec(
             throw DecryptWrongPassword()
         }
 
-        val data = json.decodeFromString<BackupFileData>(decrypted.plaintext)
+        val data = json.decodeFromString<BackupFile.Data>(decrypted.plaintext)
         val snapshot = mapDataToSnapshot(
             meta = meta,
             data = data,
@@ -312,8 +319,8 @@ internal class BackupCodec(
     }
 
     private fun mapDataToSnapshot(
-        meta: BackupFileMetadata,
-        data: BackupFileData,
+        meta: BackupFile.Metadata,
+        data: BackupFile.Data,
         nowMillis: Long,
     ): BackupSnapshot {
         val groups = data.groups.map { g ->
@@ -325,25 +332,23 @@ internal class BackupCodec(
             )
         }
 
-        val groupsByIdLower = groups.associateBy { it.id!!.lowercase(Locale.US) }
-        val groupOrderIndex = groups.mapIndexed { index, group ->
-            group.id!!.lowercase(Locale.US) to (index + 1)
+        val groupIdByLower = data.groups.associate { it.id.lowercase(Locale.US) to it.id }
+        val groupOrderIndex = data.groups.mapIndexed { index, group ->
+            group.id.lowercase(Locale.US) to (index + 1)
         }.toMap()
 
         val sortedServices = data.services.sortedWith(
             compareBy(
                 { s ->
                     val gid = s.groupId?.lowercase(Locale.US)
-                    if (gid != null && gid in groupsByIdLower) groupOrderIndex[gid] ?: Int.MAX_VALUE else 0
+                    if (gid != null && gid in groupIdByLower) groupOrderIndex[gid] ?: Int.MAX_VALUE else 0
                 },
                 { it.order.position },
             ),
         )
 
         val services = sortedServices.map { s ->
-            val resolvedGroupId = s.groupId?.lowercase(Locale.US)?.let { gidLower ->
-                groupsByIdLower[gidLower]?.id
-            }
+            val resolvedGroupId = s.groupId?.lowercase(Locale.US)?.let { groupIdByLower[it] }
             val authType = enumValueIgnoreCaseOrNull<Service.AuthType>(s.otp.tokenType) ?: Service.AuthType.TOTP
             val serviceTypeId = s.serviceTypeId?.takeIf { it.isNotBlank() }?.lowercase(Locale.US)
             val iconCollectionId = s.icon.iconCollection.id

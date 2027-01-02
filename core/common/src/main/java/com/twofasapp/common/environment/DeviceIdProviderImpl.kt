@@ -22,21 +22,12 @@ internal class DeviceIdProviderImpl(
 
     override suspend fun getDeviceId(): String = mutex.withLock {
         val existing = deviceIdPref.get()
-        if (existing != null && existing.isCanonicalUuid()) {
+        if (!existing.isNullOrBlank()) {
             return@withLock existing
         }
 
         val generated = UUID.randomUUID().toString().uppercase(Locale.US)
         deviceIdPref.set(generated)
         generated
-    }
-
-    private fun String.isCanonicalUuid(): Boolean {
-        if (!UuidRegex.matches(this)) return false
-        return runCatching { UUID.fromString(this) }.isSuccess
-    }
-
-    private companion object {
-        val UuidRegex = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
     }
 }
