@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services.local.model
 
 import kotlinx.serialization.SerialName
@@ -17,6 +23,8 @@ data class RemoteBackupStatusEntity(
     val schemaVersion: Int?,
     @SerialName("reference")
     val reference: String? = null,
+    @SerialName("isEncrypted")
+    val isEncrypted: Boolean = false,
 ) {
     enum class SyncProvider {
         GOOGLE_DRIVE,

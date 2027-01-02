@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services
 
 import com.twofasapp.common.coroutines.Dispatchers
@@ -124,7 +130,9 @@ internal class ServicesRepositoryImpl(
 
     override suspend fun deleteService(id: Long) {
         withContext(dispatchers.io) {
+            val service = runCatching { local.getService(id) }.getOrNull()
             local.deleteService(id)
+            service?.let { backupLocalSource.recordServiceDeletion(it.secret, timeProvider.systemCurrentTime()) }
             Flog.persist(tag = "Services", message = "Delete: id=$id")
 
             if (backupLocalSource.getRemoteBackupStatus().state == RemoteBackupStatusEntity.State.ACTIVE) {
@@ -137,7 +145,11 @@ internal class ServicesRepositoryImpl(
         withContext(dispatchers.io) {
             if (ids.isEmpty()) return@withContext
 
+            val now = timeProvider.systemCurrentTime()
+            val idsSet = ids.toSet()
+            val targets = local.getServicesIncludingDeleted().filter { it.id in idsSet }
             local.deleteServices(ids)
+            targets.forEach { backupLocalSource.recordServiceDeletion(it.secret, now) }
             Flog.persist(tag = "Services", message = "Delete: ids=$ids")
 
             if (backupLocalSource.getRemoteBackupStatus().state == RemoteBackupStatusEntity.State.ACTIVE) {
@@ -201,7 +213,10 @@ internal class ServicesRepositoryImpl(
             )
 
             local.deleteServicesFromOrder(localServices.map { it.id })
-            localServices.forEach { widgetCallbacks.onServiceDeleted(it.id) }
+            localServices.forEach {
+                widgetCallbacks.onServiceDeleted(it.id)
+                backupLocalSource.recordServiceDeletion(it.secret, now)
+            }
 
             // Changes made by cloud sync (triggerSync = false) are logged as a summary in CloudSync
             if (triggerSync) {
@@ -245,6 +260,7 @@ internal class ServicesRepositoryImpl(
             )
 
             local.addServiceToOrder(id)
+            backupLocalSource.removeServiceDeletion(localService.secret)
             widgetCallbacks.onServiceChanged()
 
             Flog.persist(tag = "Services", message = "Restore: id=$id")
@@ -298,6 +314,7 @@ internal class ServicesRepositoryImpl(
                 otpAlgorithm.equals("SHA256", ignoreCase = true) -> Service.Algorithm.SHA256
                 otpAlgorithm.equals("SHA384", ignoreCase = true) -> Service.Algorithm.SHA384
                 otpAlgorithm.equals("SHA512", ignoreCase = true) -> Service.Algorithm.SHA512
+                otpAlgorithm.equals("MD5", ignoreCase = true) -> Service.Algorithm.MD5
                 else -> return false
             }
 
@@ -357,6 +374,7 @@ internal class ServicesRepositoryImpl(
             // Insert
             val id = local.insertService(service)
             local.addServiceToOrder(id)
+            backupLocalSource.removeServiceDeletion(service.secret)
 
             // Changes made by cloud sync (triggerSync = false) are logged as a summary in CloudSync
             if (triggerSync) {
@@ -393,6 +411,7 @@ internal class ServicesRepositoryImpl(
             // Insert
             val ids = local.insertServices(newServices)
             local.addServicesToOrder(ids)
+            newServices.forEach { backupLocalSource.removeServiceDeletion(it.secret) }
 
             Flog.persist(tag = "Services", message = "Add: count=${ids.size} replacedDuplicates=${duplicates.size}")
 

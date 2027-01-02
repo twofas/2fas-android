@@ -1,7 +1,14 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services
 
 import com.twofasapp.common.coroutines.Dispatchers
 import com.twofasapp.common.logger.Flog
+import com.twofasapp.common.time.TimeProvider
 import com.twofasapp.data.services.domain.CloudSyncTrigger
 import com.twofasapp.data.services.domain.Group
 import com.twofasapp.data.services.local.BackupLocalSource
@@ -17,6 +24,7 @@ import kotlinx.coroutines.withContext
 
 internal class GroupsRepositoryImpl(
     private val dispatchers: Dispatchers,
+    private val timeProvider: TimeProvider,
     private val local: GroupsLocalSource,
     private val localServices: ServicesLocalSource,
     private val cloudSyncWorkDispatcher: CloudSyncWorkDispatcher,
@@ -59,6 +67,7 @@ internal class GroupsRepositoryImpl(
     override suspend fun addGroup(group: Group) {
         withContext(dispatchers.io) {
             local.addGroup(group)
+            group.id?.let { backupLocalSource.removeGroupDeletion(it) }
             localServices.cleanUpGroups(local.getGroups().ids)
         }
     }
@@ -67,6 +76,7 @@ internal class GroupsRepositoryImpl(
         withContext(dispatchers.io) {
             local.deleteGroup(id)
             localServices.cleanUpGroups(local.getGroups().ids)
+            backupLocalSource.recordGroupDeletion(id, timeProvider.systemCurrentTime())
         }
 
         Flog.persist(tag = "Groups", message = "Delete: id=$id")

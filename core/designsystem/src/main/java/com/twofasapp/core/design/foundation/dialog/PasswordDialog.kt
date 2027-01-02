@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.core.design.foundation.dialog
 
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +52,7 @@ fun PasswordDialog(
     minLength: Int = 3,
     maxLength: Int = Int.MAX_VALUE,
     confirmRequired: Boolean = true,
+    trimPassword: Boolean = true,
     properties: DialogProperties = DialogProperties(),
 ) {
     var password by remember { mutableStateOf("") }
@@ -55,8 +62,9 @@ fun PasswordDialog(
 
     val positiveEnabledState by remember {
         derivedStateOf {
+            val candidate = if (trimPassword) password.trim() else password
             when {
-                password.trim().length !in minLength..maxLength -> false
+                candidate.length !in minLength..maxLength -> false
                 confirmRequired && password != passwordConfirm -> false
                 else -> validation?.invoke(password) ?: true
             }
@@ -72,7 +80,7 @@ fun PasswordDialog(
         positive = positive,
         negative = negative,
         onBodyClick = onBodyClick,
-        onPositiveClick = { onPositive?.invoke(password.trim()) },
+        onPositiveClick = { onPositive?.invoke(if (trimPassword) password.trim() else password) },
         onNegativeClick = onNegative,
         positiveEnabled = positiveEnabledState,
         negativeEnabled = true,

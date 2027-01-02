@@ -10,29 +10,38 @@ import android.app.Application
 import android.net.Uri
 import com.twofasapp.cipher.backup.BackupCipher
 import com.twofasapp.cipher.backup.DataEncrypted
+import com.twofasapp.cipher.backup.argon2.Argon2BackupCipher
 import com.twofasapp.common.coroutines.Dispatchers
+import com.twofasapp.common.domain.Service
 import com.twofasapp.common.environment.AppBuild
+import com.twofasapp.common.environment.DeviceIdProvider
 import com.twofasapp.common.logger.Flog
 import com.twofasapp.common.storage.DataStoreOwner
 import com.twofasapp.common.time.TimeProvider
 import com.twofasapp.data.cloud.googledrive.GoogleDrive
 import com.twofasapp.data.cloud.googledrive.GoogleDriveFileResult
 import com.twofasapp.data.cloud.googledrive.GoogleDriveResult
+import com.twofasapp.data.services.backup.BackupCodec
+import com.twofasapp.data.services.backup.BackupSecretNormalizer
+import com.twofasapp.data.services.backup.legacy.LegacyBackupCodec
 import com.twofasapp.data.services.domain.BackupContent
 import com.twofasapp.data.services.domain.BackupContentCreateResult
+import com.twofasapp.data.services.domain.BackupFormat
+import com.twofasapp.data.services.domain.BackupSnapshot
 import com.twofasapp.data.services.domain.CloudBackupGetResult
 import com.twofasapp.data.services.domain.CloudBackupStatus
 import com.twofasapp.data.services.domain.CloudBackupUpdateResult
 import com.twofasapp.data.services.domain.CloudSyncError
 import com.twofasapp.data.services.domain.CloudSyncStatus
 import com.twofasapp.data.services.domain.CloudSyncTrigger
+import com.twofasapp.data.services.domain.Group
 import com.twofasapp.data.services.domain.asDomain
 import com.twofasapp.data.services.exceptions.DecryptWrongPassword
 import com.twofasapp.data.services.exceptions.FileTooBigException
+import com.twofasapp.data.services.exceptions.UnsupportedBackupSchemaException
 import com.twofasapp.data.services.local.BackupLocalSource
 import com.twofasapp.data.services.local.model.RemoteBackupKey
 import com.twofasapp.data.services.local.model.RemoteBackupStatusEntity
-import com.twofasapp.data.services.local.model.isSet
 import com.twofasapp.data.services.mapper.asBackup
 import com.twofasapp.data.services.mapper.asDomain
 import com.twofasapp.data.services.remote.CloudSyncWorkDispatcher
@@ -48,17 +57,22 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
+import java.util.Locale
 import javax.crypto.AEADBadTagException
 
-class BackupRepositoryImpl(
+class BackupRepositoryImpl internal constructor(
     dataStoreOwner: DataStoreOwner,
     private val context: Application,
     private val dispatchers: Dispatchers,
     private val appBuild: AppBuild,
+    private val deviceIdProvider: DeviceIdProvider,
     private val timeProvider: TimeProvider,
     private val servicesRepository: ServicesRepository,
     private val groupsRepository: GroupsRepository,
     private val backupCipher: BackupCipher,
+    private val argon2BackupCipher: Argon2BackupCipher,
+    private val backupCodec: BackupCodec,
+    private val legacyBackupCodec: LegacyBackupCodec,
     private val cloudSyncWorkDispatcher: CloudSyncWorkDispatcher,
     private val local: BackupLocalSource,
     private val wipeGoogleDriveWorkDispatcher: WipeGoogleDriveWorkDispatcher,
@@ -79,10 +93,113 @@ class BackupRepositoryImpl(
         Flog.persist(tag = "Backup", message = "Wipe cloud data dispatched")
 
         GlobalScope.launch {
-            local.setRemoteBackupStatus(RemoteBackupStatusEntity(schemaVersion = BackupContent.CurrentSchema))
+            local.setRemoteBackupStatus(RemoteBackupStatusEntity(schemaVersion = BackupSnapshot.CurrentSchema))
             local.deleteRemoteBackupStatus()
             local.deleteRemoteBackupKey()
+            local.clearDeletionRecords()
             wipeGoogleDriveWorkDispatcher.dispatch()
+        }
+    }
+
+    override suspend fun createBackupFileSerialized(
+        password: String?,
+    ): String {
+        return withContext(dispatchers.io) {
+            val groups = groupsRepository.observeGroups().first()
+            val services = servicesRepository.observeServices().first()
+            val now = timeProvider.systemCurrentTime()
+            val deviceId = runCatching { deviceIdProvider.getDeviceId() }.getOrNull()
+
+            backupCodec.encode(
+                services = services,
+                groups = groups,
+                deleted = null, // Spec 5.3: absent in local backups
+                updatedAt = now,
+                deviceId = deviceId,
+                deviceName = appBuild.deviceName,
+                password = password,
+            ).serialized
+        }
+    }
+
+    override suspend fun readBackupFile(fileUri: Uri): BackupSnapshot {
+        return withContext(dispatchers.io) {
+            val size = context.contentResolver.openAssetFileDescriptor(fileUri, "r")!!.use { it.length }
+
+            if (size > MaxBackupFileSizeBytes) {
+                throw FileTooBigException()
+            }
+
+            val contentSerialized = try {
+                context.contentResolver.openInputStream(fileUri)!!.use {
+                    it.bufferedReader(Charsets.UTF_8).use(BufferedReader::readText)
+                }
+            } catch (_: OutOfMemoryError) {
+                throw FileTooBigException()
+            }
+
+            decodeBackupJson(contentSerialized, timeProvider.systemCurrentTime())
+        }
+    }
+
+    internal fun decodeBackupJson(rawJson: String, nowMillis: Long): BackupSnapshot {
+        return if (backupCodec.isCurrentFormatJson(rawJson)) {
+            backupCodec.decode(rawJson, nowMillis)
+        } else {
+            legacyBackupCodec.decode(rawJson)
+        }
+    }
+
+    override suspend fun decryptBackupFile(
+        snapshot: BackupSnapshot,
+        password: String,
+    ): BackupSnapshot {
+        return withContext(dispatchers.io) {
+            val raw = snapshot.rawEncryptedContent ?: throw IllegalArgumentException("Snapshot has no encrypted payload")
+
+            when (snapshot.format) {
+                BackupFormat.Current -> backupCodec.decrypt(
+                    rawJson = raw,
+                    nowMillis = timeProvider.systemCurrentTime(),
+                    password = password,
+                ).snapshot
+
+                BackupFormat.Legacy -> legacyBackupCodec.decrypt(
+                    rawJson = raw,
+                    password = password,
+                ).snapshot
+            }
+        }
+    }
+
+    override suspend fun import(snapshot: BackupSnapshot) {
+        withContext(dispatchers.io) {
+            // Import groups (skip default null group)
+            snapshot.groups.filter { !it.id.isNullOrBlank() }.forEach { group ->
+                groupsRepository.addGroup(group)
+                group.id?.let { local.removeGroupDeletion(it) }
+            }
+
+            val localKeys = servicesRepository.getServices()
+                .map { serviceKey(it.secret, snapshot.format) }
+                .toSet()
+
+            val servicesToImport = snapshot.services
+                .filter { serviceKey(it.secret, snapshot.format) !in localKeys }
+
+            servicesToImport.forEach { service ->
+                servicesRepository.checkServiceValid(service)
+            }
+
+            servicesRepository.addServices(servicesToImport)
+            servicesToImport.forEach { local.removeServiceDeletion(it.secret) }
+
+            // Spec 5.3: local file import MUST ignore deletion records (`deleted`).
+            Flog.persist(
+                tag = "Backup",
+                message = "Imported: services=${servicesToImport.size}/${snapshot.services.size}" +
+                    " groups=${snapshot.groups.size} schema=${snapshot.schemaVersion} format=${snapshot.format}",
+            )
         }
     }
 
@@ -135,7 +252,7 @@ class BackupRepositoryImpl(
         saltEncoded: String?,
         account: String?,
     ): String {
-        return serializeBackupContent(createBackupContent(password, keyEncoded, saltEncoded, account).backupContent)
+        return json.encodeToString(createBackupContent(password, keyEncoded, saltEncoded, account).backupContent)
     }
 
     override suspend fun readBackupContent(
@@ -144,12 +261,10 @@ class BackupRepositoryImpl(
         return withContext(dispatchers.io) {
             val size = context.contentResolver.openAssetFileDescriptor(fileUri, "r")!!.use { it.length }
 
-            // Ignore too big files
-            if (size > 100 * 1024 * 1024) {
+            if (size > MaxBackupFileSizeBytes) {
                 throw FileTooBigException()
             }
 
-            // Deserialize content from file
             try {
                 context.contentResolver.openInputStream(fileUri)!!.use {
                     val contentSerialized = it.bufferedReader(Charsets.UTF_8).use(BufferedReader::readText)
@@ -168,7 +283,6 @@ class BackupRepositoryImpl(
     ): BackupContent {
         return withContext(dispatchers.io) {
             try {
-                // Decrypt reference and services
                 val decryptedContent = backupCipher.decrypt(
                     reference = DataEncrypted(backupContent.reference!!),
                     services = DataEncrypted(backupContent.servicesEncrypted!!),
@@ -176,7 +290,6 @@ class BackupRepositoryImpl(
                     keyEncoded = keyEncoded,
                 )
 
-                // If success return backup content with replaced services to decrypted ones
                 backupContent.copy(
                     services = json.decodeFromString(decryptedContent.services),
                     servicesEncrypted = null,
@@ -194,12 +307,10 @@ class BackupRepositoryImpl(
 
     override suspend fun import(backupContent: BackupContent) {
         withContext(dispatchers.io) {
-            // Import groups
             backupContent.groups.forEach { group ->
                 groupsRepository.addGroup(group.asDomain())
             }
 
-            // Import services
             val localSecrets = servicesRepository.getServices().map { it.secret.lowercase() }
 
             val servicesToImport = backupContent.services
@@ -230,8 +341,6 @@ class BackupRepositoryImpl(
                 }
 
             servicesToImport.forEach { service ->
-                // Check if it's valid in order not to break the local db
-                // Throw if one of the services is invalid
                 servicesRepository.checkServiceValid(service)
             }
 
@@ -252,7 +361,7 @@ class BackupRepositoryImpl(
                 syncProvider = RemoteBackupStatusEntity.SyncProvider.GOOGLE_DRIVE,
                 state = RemoteBackupStatusEntity.State.ACTIVE,
                 account = email,
-                schemaVersion = BackupContent.CurrentSchema,
+                schemaVersion = BackupSnapshot.CurrentSchema,
             ),
         )
     }
@@ -260,122 +369,200 @@ class BackupRepositoryImpl(
     override suspend fun setCloudSyncNotConfigured() {
         Flog.persist(tag = "Backup", message = "Cloud sync turned off")
         local.updateRemoteBackupStatus {
-            it.copy(state = RemoteBackupStatusEntity.State.NOT_CONFIGURED, reference = null)
+            it.copy(
+                state = RemoteBackupStatusEntity.State.NOT_CONFIGURED,
+                reference = null,
+                isEncrypted = false,
+            )
         }
         local.deleteRemoteBackupKey()
     }
 
     override suspend fun getCloudBackup(password: String?): CloudBackupGetResult {
-        return when (val result = googleDrive.getBackupFile()) {
+        return when (val fileResult = googleDrive.getBackupFile()) {
             is GoogleDriveFileResult.Success -> {
-                // File does not exists - create a new one
-                if (result.fileContent.isBlank()) {
-                    return CloudBackupGetResult.Success(BackupContent.Empty)
+                val raw = fileResult.fileContent
+                if (raw.isBlank()) {
+                    return CloudBackupGetResult.Success(BackupSnapshot.Empty)
                 }
 
+                val now = timeProvider.systemCurrentTime()
                 try {
-                    val backupContent = json.decodeFromString<BackupContent>(result.fileContent)
-                    local.updateRemoteBackupStatus {
-                        it.copy(reference = backupContent.reference)
-                    }
+                    val remoteKey = local.getRemoteBackupKey()
 
-                    // Decrypt backup
-                    if (backupContent.isEncrypted) {
-                        if (password.isNullOrEmpty() && local.getRemoteBackupKey().isSet().not()) {
-                            // No password provided
-                            CloudBackupGetResult.Failure(CloudSyncError.DecryptNoPassword)
-                        } else {
+                    if (backupCodec.isCurrentFormatJson(raw)) {
+                        val envelope = backupCodec.decode(raw, now)
+                        val snapshot = if (envelope.isEncrypted) {
+                            if (password.isNullOrEmpty() && !remoteKey.hasKey()) {
+                                local.updateRemoteBackupStatus {
+                                    it.copy(reference = null, isEncrypted = true)
+                                }
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptNoPassword)
+                            }
                             try {
-                                CloudBackupGetResult.Success(
-                                    decryptBackupContent(
-                                        backupContent = backupContent,
-                                        password = password,
-                                        keyEncoded = local.getRemoteBackupKey().keyEncoded,
+                                val decrypted = backupCodec.decrypt(
+                                    rawJson = raw,
+                                    nowMillis = now,
+                                    password = password,
+                                    keyEncoded = if (password.isNullOrEmpty()) remoteKey.keyEncoded else null,
+                                )
+                                local.setRemoteBackupKey(
+                                    RemoteBackupKey(
+                                        keyEncoded = decrypted.keyEncoded,
+                                        saltEncoded = decrypted.saltBase64,
+                                        kdfVersion = decrypted.kdfParams.version,
+                                        kdfIterations = decrypted.kdfParams.iterations,
+                                        kdfMemoryKiB = decrypted.kdfParams.memoryKiB,
+                                        kdfParallelism = decrypted.kdfParams.parallelism,
+                                        kdfKeyLength = decrypted.kdfParams.keyLength,
                                     ),
                                 )
-                            } catch (e: Exception) {
-                                // Handle decrypt error
-                                when (e) {
-                                    is DecryptWrongPassword -> CloudBackupGetResult.Failure(CloudSyncError.DecryptWrongPassword)
-                                    else -> {
-                                        Flog.persist(tag = "Backup", message = "Decrypt cloud backup failed (${e::class.simpleName})")
-                                        CloudBackupGetResult.Failure(CloudSyncError.DecryptUnknownFailure)
-                                    }
+                                local.updateRemoteBackupStatus {
+                                    it.copy(reference = null, isEncrypted = true)
                                 }
+                                decrypted.snapshot
+                            } catch (_: DecryptWrongPassword) {
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptWrongPassword)
+                            } catch (e: Exception) {
+                                Flog.persist(tag = "Backup", message = "Decrypt cloud v5 failed (${e::class.simpleName})")
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptUnknownFailure)
                             }
+                        } else {
+                            local.deleteRemoteBackupKey()
+                            local.updateRemoteBackupStatus {
+                                it.copy(reference = null, isEncrypted = false)
+                            }
+                            envelope
                         }
+
+                        CloudBackupGetResult.Success(
+                            snapshot = snapshot,
+                            sourceSchemaVersion = BackupSnapshot.CurrentSchema,
+                        )
                     } else {
-                        local.deleteRemoteBackupKey()
-                        CloudBackupGetResult.Success(backupContent)
+                        val envelope = legacyBackupCodec.decode(raw)
+                        val legacyEncryptedRef = legacyBackupCodec.extractReference(raw)
+                        val snapshot = if (envelope.isEncrypted) {
+                            if (password.isNullOrEmpty()) {
+                                local.updateRemoteBackupStatus {
+                                    it.copy(reference = legacyEncryptedRef, isEncrypted = true)
+                                }
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptNoPassword)
+                            }
+                            try {
+                                val decrypted = legacyBackupCodec.decrypt(
+                                    rawJson = raw,
+                                    password = password,
+                                )
+                                local.updateRemoteBackupStatus {
+                                    it.copy(reference = legacyEncryptedRef, isEncrypted = true)
+                                }
+                                decrypted.snapshot
+                            } catch (_: DecryptWrongPassword) {
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptWrongPassword)
+                            } catch (e: Exception) {
+                                Flog.persist(tag = "Backup", message = "Decrypt legacy cloud failed (${e::class.simpleName})")
+                                return CloudBackupGetResult.Failure(CloudSyncError.DecryptUnknownFailure)
+                            }
+                        } else {
+                            local.deleteRemoteBackupKey()
+                            local.updateRemoteBackupStatus {
+                                it.copy(reference = null, isEncrypted = false)
+                            }
+                            envelope
+                        }
+
+                        CloudBackupGetResult.Success(
+                            snapshot = snapshot,
+                            sourceSchemaVersion = snapshot.schemaVersion,
+                        )
                     }
+                } catch (e: UnsupportedBackupSchemaException) {
+                    Flog.persist(tag = "Backup", message = "Cloud backup unsupported schema=${e.fileSchemaVersion}")
+                    CloudBackupGetResult.Failure(CloudSyncError.UnsupportedSchemaVersion)
                 } catch (e: Exception) {
-                    // Handle other errors (most likely serialization ones)
-                    // Exception details are not persisted as they may contain backup content
                     Flog.persist(tag = "Backup", message = "Get cloud backup failed (${e::class.simpleName})")
                     CloudBackupGetResult.Failure(CloudSyncError.JsonParsingFailure)
                 }
             }
 
             is GoogleDriveFileResult.Failure -> {
-                CloudBackupGetResult.Failure(
-                    result.error.asDomain(),
-                )
+                CloudBackupGetResult.Failure(fileResult.error.asDomain())
             }
         }
     }
 
     override suspend fun updateCloudBackup(
         password: String?,
-        keyEncoded: String?,
-        saltEncoded: String?,
         firstConnect: Boolean,
         updatedAt: Long,
+        removeEncryption: Boolean,
     ): CloudBackupUpdateResult {
         return withContext(dispatchers.io) {
             try {
-                val backupContentCreateResult = createBackupContent(
-                    password = password,
-                    keyEncoded = keyEncoded,
-                    saltEncoded = saltEncoded,
-                    account = local.getRemoteBackupStatus().account,
-                )
-
-                val backupContent = if (firstConnect) {
-                    backupContentCreateResult.backupContent.copy(
-                        services = backupContentCreateResult.backupContent.services.map { service -> service.copy(updatedAt = updatedAt) },
-                    )
+                val existingKey = local.getRemoteBackupKey()
+                val groups = groupsRepository.observeGroups().first()
+                val orderedServices = servicesRepository.observeServices().first()
+                val services = if (firstConnect) {
+                    orderedServices.map { it.copy(updatedAt = updatedAt) }
                 } else {
-                    backupContentCreateResult.backupContent
+                    orderedServices
                 }
 
-                when (
-                    val updateResult = googleDrive.updateBackupFile(
-                        serializeBackupContent(
-                            backupContent.copy(
-                                updatedAt = updatedAt,
-                            ),
-                        ),
-                    )
-                ) {
+                val activeServiceIds = services.map { BackupSecretNormalizer.computeServiceId(it.secret) }.toSet()
+                val activeGroupIdsLower = groups.mapNotNull { it.id?.lowercase(Locale.US) }.toSet()
+                val tombstones = local.getActiveDeletionRecords(
+                    nowMillis = updatedAt,
+                    activeServiceIds = activeServiceIds,
+                    activeGroupIdsLower = activeGroupIdsLower,
+                )
+
+                val useCachedKey = !removeEncryption && password == null && existingKey.hasKey()
+                val deviceId = runCatching { deviceIdProvider.getDeviceId() }.getOrNull()
+
+                val encoded = backupCodec.encode(
+                    services = services,
+                    groups = groups,
+                    deleted = tombstones,
+                    updatedAt = updatedAt,
+                    deviceId = deviceId,
+                    deviceName = appBuild.deviceName,
+                    password = password,
+                    keyEncoded = if (useCachedKey) existingKey.keyEncoded else null,
+                    saltBase64 = if (useCachedKey) existingKey.saltEncoded else null,
+                    kdfParams = existingKey.toKdfParams(),
+                )
+
+                when (val updateResult = googleDrive.updateBackupFile(encoded.serialized)) {
                     is GoogleDriveResult.Success -> {
-                        if (backupContent.isEncrypted) {
+                        val kdf = encoded.kdfParams
+                        if (encoded.isEncrypted && kdf != null) {
                             local.setRemoteBackupKey(
                                 RemoteBackupKey(
-                                    saltEncoded = backupContentCreateResult.saltEncoded.orEmpty(),
-                                    keyEncoded = backupContentCreateResult.keyEncoded.orEmpty(),
+                                    keyEncoded = encoded.keyEncoded.orEmpty(),
+                                    saltEncoded = encoded.saltBase64.orEmpty(),
+                                    kdfVersion = kdf.version,
+                                    kdfIterations = kdf.iterations,
+                                    kdfMemoryKiB = kdf.memoryKiB,
+                                    kdfParallelism = kdf.parallelism,
+                                    kdfKeyLength = kdf.keyLength,
                                 ),
                             )
                             local.updateRemoteBackupStatus {
                                 it.copy(
-                                    reference = backupContentCreateResult.backupContent.reference,
+                                    reference = null,
+                                    isEncrypted = true,
                                     lastSyncMillis = updatedAt,
+                                    schemaVersion = BackupSnapshot.CurrentSchema,
                                 )
                             }
                         } else {
                             local.updateRemoteBackupStatus {
                                 it.copy(
                                     reference = null,
+                                    isEncrypted = false,
                                     lastSyncMillis = updatedAt,
+                                    schemaVersion = BackupSnapshot.CurrentSchema,
                                 )
                             }
                             local.deleteRemoteBackupKey()
@@ -398,33 +585,59 @@ class BackupRepositoryImpl(
     }
 
     override suspend fun checkCloudBackupPassword(password: String?): Boolean {
-        return try {
-            val referenceEncrypted = local.getRemoteBackupStatus().reference!!
-            val result = backupCipher.decrypt(
-                dataEncrypted = DataEncrypted(referenceEncrypted),
-                password = password,
-                keyEncoded = null,
-            )
-            val isCorrect = result.data == BackupContent.Reference
+        if (password == null) return false
 
-            if (isCorrect) {
-                local.setRemoteBackupKey(
-                    RemoteBackupKey(
-                        saltEncoded = result.saltEncoded,
-                        keyEncoded = result.keyEncoded,
-                    ),
+        return try {
+            val remoteKey = local.getRemoteBackupKey()
+
+            // Fast constant-time local check for cached Argon2id key (works offline too!)
+            if (remoteKey.hasKey()) {
+                val isCorrect = argon2BackupCipher.verifyPasswordAgainstCachedKey(
+                    password = password,
+                    saltBase64 = remoteKey.saltEncoded,
+                    kdfParams = remoteKey.toKdfParams(),
+                    expectedKeyEncoded = remoteKey.keyEncoded,
                 )
-            } else {
-                local.deleteRemoteBackupKey()
+                Flog.persist(tag = "Backup", message = "Check cloud backup password (cached): correct=$isCorrect")
+                return isCorrect
             }
 
-            Flog.persist(tag = "Backup", message = "Check cloud backup password: correct=$isCorrect")
+            // Remote backup without cached key yet (e.g. FirstConnect / DecryptNoPassword / legacy migration)
+            val fileResult = googleDrive.getBackupFile()
+            if (fileResult is GoogleDriveFileResult.Success && fileResult.fileContent.isNotBlank()) {
+                val raw = fileResult.fileContent
+                if (backupCodec.isCurrentFormatJson(raw)) {
+                    val decrypted = backupCodec.decrypt(
+                        rawJson = raw,
+                        nowMillis = timeProvider.systemCurrentTime(),
+                        password = password,
+                    )
+                    local.setRemoteBackupKey(
+                        RemoteBackupKey(
+                            keyEncoded = decrypted.keyEncoded,
+                            saltEncoded = decrypted.saltBase64,
+                            kdfVersion = decrypted.kdfParams.version,
+                            kdfIterations = decrypted.kdfParams.iterations,
+                            kdfMemoryKiB = decrypted.kdfParams.memoryKiB,
+                            kdfParallelism = decrypted.kdfParams.parallelism,
+                            kdfKeyLength = decrypted.kdfParams.keyLength,
+                        ),
+                    )
+                } else {
+                    legacyBackupCodec.decrypt(rawJson = raw, password = password)
+                }
+                Flog.persist(tag = "Backup", message = "Check cloud backup password (remote): correct=true")
+                return true
+            }
 
-            return isCorrect
+            false
+        } catch (_: DecryptWrongPassword) {
+            Flog.persist(tag = "Backup", message = "Check cloud backup password: correct=false")
+            false
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            e.printStackTrace()
-            Flog.persist(tag = "Backup", message = "Check cloud backup password failed")
-            Flog.persist(tag = "Backup", throwable = e)
+            Flog.persist(tag = "Backup", message = "Check cloud backup password failed (${e::class.simpleName})")
             false
         }
     }
@@ -436,6 +649,7 @@ class BackupRepositoryImpl(
                 account = it.account,
                 lastSyncMillis = it.lastSyncMillis,
                 reference = it.reference,
+                isEncrypted = it.isEncrypted,
             )
         }
     }
@@ -470,7 +684,14 @@ class BackupRepositoryImpl(
         local.deleteRemoteBackupKey()
     }
 
-    private fun serializeBackupContent(backupContent: BackupContent): String {
-        return json.encodeToString(backupContent)
+    private fun serviceKey(secret: String, format: BackupFormat): String {
+        return when (format) {
+            BackupFormat.Current -> BackupSecretNormalizer.normalizeSecret(secret)
+            BackupFormat.Legacy -> secret.lowercase(Locale.US)
+        }
+    }
+
+    private companion object {
+        const val MaxBackupFileSizeBytes = 100 * 1024 * 1024L
     }
 }

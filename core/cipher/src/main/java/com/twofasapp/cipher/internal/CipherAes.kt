@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.cipher.internal
 
 import java.security.Key
@@ -29,5 +35,21 @@ internal class CipherAes {
         val decrypted = cipher.doFinal(data)
 
         return CipherDecryptData(data = decrypted)
+    }
+
+    fun encryptWithNonceAndAad(key: Key, nonce: ByteArray, data: ByteArray, aad: ByteArray): ByteArray {
+        val cipher = Cipher.getInstance(TRANSFORMATION)
+        val spec = GCMParameterSpec(128, nonce)
+        cipher.init(Cipher.ENCRYPT_MODE, key, spec)
+        cipher.updateAAD(aad)
+        return cipher.doFinal(data)
+    }
+
+    fun decryptWithAad(key: Key, nonce: ByteArray, data: ByteArray, aad: ByteArray): ByteArray {
+        val cipher = Cipher.getInstance(TRANSFORMATION)
+        val spec = GCMParameterSpec(128, nonce)
+        cipher.init(Cipher.DECRYPT_MODE, key, spec)
+        cipher.updateAAD(aad)
+        return cipher.doFinal(data)
     }
 }

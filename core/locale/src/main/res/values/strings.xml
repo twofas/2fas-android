@@ -1178,4 +1178,10 @@
     <string name="backup_error_reauth_cta">Sign in again</string>
     <!-- Synchronization settings: status text shown when Google Drive requires re-authorization. -->
     <string name="backup_sync_status_auth_required">Authorization required</string>
+    <!-- Backup import: error title when a file uses a newer schema version than supported. -->
+    <string name="backup_import_unsupported_version_title">Update required</string>
+    <!-- Backup import: error body when a file uses a newer schema version than supported. -->
+    <string name="backup_import_unsupported_version_msg">This backup file uses format version %d, which is newer than this app supports. Please update 2FAS to import it.</string>
+    <!-- Cloud sync error banner when the remote backup uses an unsupported newer schema version. -->
+    <string name="backup_error_unsupported_schema">Your Google Drive backup uses a newer format version. Please update 2FAS to continue syncing.</string>
 </resources>

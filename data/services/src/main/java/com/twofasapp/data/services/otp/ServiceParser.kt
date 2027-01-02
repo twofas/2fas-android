@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services.otp
 
 import com.twofasapp.common.domain.BackupSyncStatus
@@ -117,6 +123,7 @@ object ServiceParser {
             otpAlgorithm.equals("SHA256", ignoreCase = true) -> Service.Algorithm.SHA256
             otpAlgorithm.equals("SHA384", ignoreCase = true) -> Service.Algorithm.SHA384
             otpAlgorithm.equals("SHA512", ignoreCase = true) -> Service.Algorithm.SHA512
+            otpAlgorithm.equals("MD5", ignoreCase = true) -> Service.Algorithm.MD5
             else -> null
         }
 }

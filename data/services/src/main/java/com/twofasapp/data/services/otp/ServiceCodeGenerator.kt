@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services.otp
 
 import com.twofasapp.common.domain.Service
@@ -44,6 +50,7 @@ class ServiceCodeGenerator(
                         Service.Algorithm.SHA256 -> OtpData.Algorithm.SHA256
                         Service.Algorithm.SHA384 -> OtpData.Algorithm.SHA384
                         Service.Algorithm.SHA512 -> OtpData.Algorithm.SHA512
+                        Service.Algorithm.MD5 -> OtpData.Algorithm.MD5
                     },
                     calculateModule = true,
                 ),
@@ -65,6 +72,7 @@ class ServiceCodeGenerator(
             Service.Algorithm.SHA256 -> OtpData.Algorithm.SHA256
             Service.Algorithm.SHA384 -> OtpData.Algorithm.SHA384
             Service.Algorithm.SHA512 -> OtpData.Algorithm.SHA512
+            Service.Algorithm.MD5 -> OtpData.Algorithm.MD5
             null -> OtpData.Algorithm.SHA1
         }
 

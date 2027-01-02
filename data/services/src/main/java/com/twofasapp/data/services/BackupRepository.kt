@@ -1,8 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services
 
 import android.net.Uri
 import com.twofasapp.data.services.domain.BackupContent
 import com.twofasapp.data.services.domain.BackupContentCreateResult
+import com.twofasapp.data.services.domain.BackupSnapshot
 import com.twofasapp.data.services.domain.CloudBackupGetResult
 import com.twofasapp.data.services.domain.CloudBackupStatus
 import com.twofasapp.data.services.domain.CloudBackupUpdateResult
@@ -24,8 +31,39 @@ interface BackupRepository {
     fun dispatchWipeData()
 
     /**
-     * Create BackupContent from local database.
-     * @return plain or encrypted content (depends on provided params)
+     * Create a local backup file serialized in the latest format.
+     * Local backups never contain deletion records (`deleted`) or trashed services.
+     */
+    suspend fun createBackupFileSerialized(
+        password: String? = null,
+    ): String
+
+    /**
+     * Read a local backup file with automatic v5 / legacy v1–v4 format detection.
+     * @exception com.twofasapp.data.services.exceptions.FileTooBigException
+     * @exception com.twofasapp.data.services.exceptions.UnsupportedBackupSchemaException
+     */
+    suspend fun readBackupFile(
+        fileUri: Uri,
+    ): BackupSnapshot
+
+    /**
+     * Decrypt a local backup snapshot using [password].
+     * @exception DecryptWrongPassword
+     */
+    suspend fun decryptBackupFile(
+        snapshot: BackupSnapshot,
+        password: String,
+    ): BackupSnapshot
+
+    /**
+     * Import a decrypted backup snapshot into the local database.
+     * Always ignores deletion records (`deleted`).
+     */
+    suspend fun import(snapshot: BackupSnapshot)
+
+    /**
+     * Legacy v4 backup content creation (kept for backwards compatibility).
      */
     suspend fun createBackupContent(
         password: String? = null,
@@ -35,8 +73,7 @@ interface BackupRepository {
     ): BackupContentCreateResult
 
     /**
-     * Create BackupContent from local database.
-     * @return plain or encrypted content (depends on provided params) serialized to JSON string
+     * Legacy v4 backup content serialization.
      */
     suspend fun createBackupContentSerialized(
         password: String? = null,
@@ -46,7 +83,7 @@ interface BackupRepository {
     ): String
 
     /**
-     * Read BackupContent from a file.
+     * Read legacy v4 BackupContent from a file.
      * @return plain or encrypted content
      * @exception FileTooBigException
      */
@@ -55,7 +92,7 @@ interface BackupRepository {
     ): BackupContent
 
     /**
-     * Decrypt BackupContent using password or provided encryption key.
+     * Decrypt legacy v4 BackupContent using password or provided encryption key.
      * @return plain content
      * @exception DecryptWrongPassword
      */
@@ -66,7 +103,7 @@ interface BackupRepository {
     ): BackupContent
 
     /**
-     * Import BackupContent into local database.
+     * Import legacy v4 BackupContent into local database.
      * If service/group already exists on local storage it will be skipped.
      */
     suspend fun import(backupContent: BackupContent)
@@ -82,25 +119,24 @@ interface BackupRepository {
     suspend fun setCloudSyncNotConfigured()
 
     /**
-     * Get BackupContent from cloud provider.
-     * @return Success or Failure. Handle CloudBackupError.
+     * Get BackupSnapshot from cloud provider (reads latest format first, falls back to legacy once).
+     * @return Success or Failure. Handle CloudSyncError.
      */
     suspend fun getCloudBackup(password: String? = null): CloudBackupGetResult
 
     /**
-     * Update BackupContent to cloud provider.
-     * @return Success or Failure. Handle CloudBackupError.
+     * Update cloud backup in the latest format.
+     * @return Success or Failure. Handle CloudSyncError.
      */
     suspend fun updateCloudBackup(
         password: String? = null,
-        keyEncoded: String? = null,
-        saltEncoded: String? = null,
         firstConnect: Boolean,
         updatedAt: Long,
+        removeEncryption: Boolean = false,
     ): CloudBackupUpdateResult
 
     /**
-     * Check if cloud backup password is correct.
+     * Check if cloud backup password is correct (supports cached Argon2id key, remote v5, and legacy v4).
      * @return true if correct
      */
     suspend fun checkCloudBackupPassword(password: String?): Boolean

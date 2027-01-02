@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.import
 
 import androidx.compose.animation.animateContentSize
@@ -80,7 +86,8 @@ private fun ScreenContent(
     var errorDialogMessage by remember { mutableStateOf("") }
 
     uiState.events.firstOrNull()?.let { event ->
-        LaunchedEffect(Unit) {
+        LaunchedEffect(event) {
+            onEventConsumed(event)
             when (event) {
                 BackupImportUiEvent.ShowFilePicker -> onShowFilePicker()
                 BackupImportUiEvent.WrongPassword -> {
@@ -98,167 +105,42 @@ private fun ScreenContent(
                     onGoBack()
                 }
 
-                is BackupImportUiEvent.InvalidSchemaError -> {
-                    showErrorDialog = true
-                    errorDialogMessage = strings.backupImportErrorInvalidSchema.format(event.currentVersion, event.importingVersion)
-                }
-
                 is BackupImportUiEvent.ImportError -> {
                     showErrorDialog = true
                     errorDialogMessage = event.msg.orEmpty()
                 }
             }
         }
-
-        onEventConsumed(event)
     }
+
+    val isBusy = uiState.importing || uiState.decrypting
 
     Scaffold(
         topBar = { TopAppBar(title = strings.backupImportFile) },
     ) { padding ->
-
-        if (uiState.screenState != null) {
+        val screenState = uiState.screenState
+        if (screenState != null) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding),
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .padding(24.dp)
-                        .animateContentSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
-                ) {
-                    Image(
-                        painter = when (uiState.screenState) {
-                            is ScreenState.BackupRead,
-                            is ScreenState.BackupReadEncrypted,
-                            -> painterResource(id = R.drawable.illustration_2fas_import)
+                BackupImportBody(
+                    screenState = screenState,
+                    isBusy = isBusy,
+                    modifier = Modifier.weight(1f),
+                )
 
-                            is ScreenState.ErrorInvalidFile,
-                            is ScreenState.ErrorInvalidFileSize,
-                            -> painterResource(id = R.drawable.illustration_file_error)
-                        },
-                        contentDescription = null,
-                        modifier = Modifier.height(124.dp),
-                    )
-
-                    Text(
-                        text = when (uiState.screenState) {
-                            is ScreenState.BackupRead -> strings.backupImportHeader
-                            is ScreenState.BackupReadEncrypted -> strings.backupImportHeader
-                            is ScreenState.ErrorInvalidFile -> strings.backupImportErrorHeader
-                            is ScreenState.ErrorInvalidFileSize -> strings.backupImportErrorHeader
-                        },
-                        textAlign = TextAlign.Center,
-                        color = MdtTheme.color.onSurface,
-                        style = MdtTheme.typo.xl.normal,
-                    )
-
-                    Text(
-                        text = when (uiState.screenState) {
-                            is ScreenState.BackupRead -> strings.backupImportMsg1
-                            is ScreenState.BackupReadEncrypted -> strings.backupImportMsg1Encrypted
-                            is ScreenState.ErrorInvalidFile -> strings.backupImportErrorMsg
-                            is ScreenState.ErrorInvalidFileSize -> strings.backupImportErrorMsgSize
-                        },
-                        textAlign = TextAlign.Center,
-                        color = MdtTheme.color.onSurface,
-                        style = MdtTheme.typo.sm.normal,
-                    )
-
-                    when (uiState.screenState) {
-                        is ScreenState.BackupRead -> {
-                            Text(
-                                text = uiState.screenState.servicesToImport.toString(),
-                                textAlign = TextAlign.Center,
-                                color = MdtTheme.color.onSurface,
-                                style = MdtTheme.typo.xl.normal,
-                            )
-                        }
-
-                        is ScreenState.BackupReadEncrypted -> Unit
-                        is ScreenState.ErrorInvalidFile -> Unit
-                        is ScreenState.ErrorInvalidFileSize -> Unit
-                    }
-
-                    when (uiState.screenState) {
-                        is ScreenState.BackupRead,
-                        is ScreenState.BackupReadEncrypted,
-                        -> {
-                            Text(
-                                text = strings.backupImportMsg2,
-                                textAlign = TextAlign.Center,
-                                color = MdtTheme.color.onSurface,
-                                style = MdtTheme.typo.sm.normal,
-                            )
-                        }
-
-                        is ScreenState.ErrorInvalidFile -> {
-                            StackTraceDetails(
-                                title = strings.showErrorDetails,
-                                content = uiState.screenState.reason,
-                            )
-                        }
-
-                        is ScreenState.ErrorInvalidFileSize -> Unit
-                    }
-
-                    if (uiState.importing) {
-                        CircularProgressIndicator()
-                    }
-                }
-
-                when (uiState.screenState) {
-                    is ScreenState.BackupRead -> {
-                        Button(
-                            text = strings.backupImportCta,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .align(Alignment.CenterHorizontally),
-                            onClick = { onImportClick() },
-                            enabled = uiState.importing.not(),
-                        )
-                    }
-
-                    is ScreenState.BackupReadEncrypted -> {
-                        Button(
-                            text = strings.backupImportCta,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .align(Alignment.CenterHorizontally),
-                            onClick = { showPasswordDialog = true },
-                        )
-                    }
-
-                    is ScreenState.ErrorInvalidFile,
-                    is ScreenState.ErrorInvalidFileSize,
-                    -> {
-                        Button(
-                            text = strings.backupImportChooseAnotherFileCta,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp)
-                                .align(Alignment.CenterHorizontally),
-                            onClick = onShowFilePicker,
-                        )
-                    }
-                }
-
-                Button(
-                    text = strings.commonCancel,
-                    style = ButtonStyle.Text,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .padding(top = 8.dp, bottom = 16.dp)
-                        .align(Alignment.CenterHorizontally),
-                    onClick = onGoBack,
+                BackupImportActions(
+                    screenState = screenState,
+                    isBusy = isBusy,
+                    onImportClick = onImportClick,
+                    onEncryptedImportClick = {
+                        passwordDialogMessage = ""
+                        showPasswordDialog = true
+                    },
+                    onChooseAnotherFileClick = onShowFilePicker,
+                    onCancelClick = onGoBack,
                 )
             }
         }
@@ -271,8 +153,13 @@ private fun ScreenContent(
             body = strings.backupEnterPasswordDescription,
             positive = strings.commonContinue,
             error = passwordDialogMessage,
+            minLength = 1,
             confirmRequired = false,
-            onPositive = { onPasswordConfirm(it) },
+            trimPassword = false,
+            onPositive = {
+                showPasswordDialog = false
+                onPasswordConfirm(it)
+            },
         )
     }
 
@@ -285,6 +172,166 @@ private fun ScreenContent(
     }
 }
 
+@Composable
+private fun BackupImportBody(
+    screenState: ScreenState,
+    isBusy: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val strings = LocalContext.strings
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .animateContentSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+    ) {
+        Image(
+            painter = when (screenState) {
+                is ScreenState.BackupRead,
+                is ScreenState.BackupReadEncrypted,
+                -> painterResource(id = R.drawable.illustration_2fas_import)
+
+                is ScreenState.ErrorInvalidFile,
+                is ScreenState.ErrorUnsupportedVersion,
+                is ScreenState.ErrorInvalidFileSize,
+                -> painterResource(id = R.drawable.illustration_file_error)
+            },
+            contentDescription = null,
+            modifier = Modifier.height(124.dp),
+        )
+
+        Text(
+            text = when (screenState) {
+                is ScreenState.BackupRead,
+                is ScreenState.BackupReadEncrypted,
+                -> strings.backupImportHeader
+
+                is ScreenState.ErrorUnsupportedVersion -> strings.backupImportUnsupportedVersionTitle
+                is ScreenState.ErrorInvalidFile,
+                is ScreenState.ErrorInvalidFileSize,
+                -> strings.backupImportErrorHeader
+            },
+            textAlign = TextAlign.Center,
+            color = MdtTheme.color.onSurface,
+            style = MdtTheme.typo.xl.normal,
+        )
+
+        Text(
+            text = when (screenState) {
+                is ScreenState.BackupRead -> strings.backupImportMsg1
+                is ScreenState.BackupReadEncrypted -> strings.backupImportMsg1Encrypted
+                is ScreenState.ErrorUnsupportedVersion -> strings.backupImportUnsupportedVersionMsg.format(screenState.fileVersion)
+                is ScreenState.ErrorInvalidFile -> strings.backupImportErrorMsg
+                is ScreenState.ErrorInvalidFileSize -> strings.backupImportErrorMsgSize
+            },
+            textAlign = TextAlign.Center,
+            color = MdtTheme.color.onSurface,
+            style = MdtTheme.typo.sm.normal,
+        )
+
+        if (screenState is ScreenState.BackupRead) {
+            Text(
+                text = screenState.servicesToImport.toString(),
+                textAlign = TextAlign.Center,
+                color = MdtTheme.color.onSurface,
+                style = MdtTheme.typo.xl.normal,
+            )
+        }
+
+        when (screenState) {
+            is ScreenState.BackupRead,
+            is ScreenState.BackupReadEncrypted,
+            -> {
+                Text(
+                    text = strings.backupImportMsg2,
+                    textAlign = TextAlign.Center,
+                    color = MdtTheme.color.onSurface,
+                    style = MdtTheme.typo.sm.normal,
+                )
+            }
+
+            is ScreenState.ErrorInvalidFile -> {
+                StackTraceDetails(
+                    title = strings.showErrorDetails,
+                    content = screenState.reason,
+                )
+            }
+
+            is ScreenState.ErrorUnsupportedVersion,
+            is ScreenState.ErrorInvalidFileSize,
+            -> Unit
+        }
+
+        if (isBusy) {
+            CircularProgressIndicator()
+        }
+    }
+}
+
+@Composable
+private fun BackupImportActions(
+    screenState: ScreenState,
+    isBusy: Boolean,
+    onImportClick: () -> Unit,
+    onEncryptedImportClick: () -> Unit,
+    onChooseAnotherFileClick: () -> Unit,
+    onCancelClick: () -> Unit,
+) {
+    val strings = LocalContext.strings
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        when (screenState) {
+            is ScreenState.BackupRead -> {
+                Button(
+                    text = strings.backupImportCta,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    onClick = onImportClick,
+                    enabled = !isBusy,
+                )
+            }
+
+            is ScreenState.BackupReadEncrypted -> {
+                Button(
+                    text = strings.backupImportCta,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    onClick = onEncryptedImportClick,
+                    enabled = !isBusy,
+                )
+            }
+
+            is ScreenState.ErrorInvalidFile,
+            is ScreenState.ErrorUnsupportedVersion,
+            is ScreenState.ErrorInvalidFileSize,
+            -> {
+                Button(
+                    text = strings.backupImportChooseAnotherFileCta,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    onClick = onChooseAnotherFileClick,
+                )
+            }
+        }
+
+        Button(
+            text = strings.commonCancel,
+            style = ButtonStyle.Text,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .padding(top = 8.dp, bottom = 16.dp),
+            onClick = onCancelClick,
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun Preview() {
@@ -292,6 +339,18 @@ private fun Preview() {
         ScreenContent(
             uiState = BackupImportUiState(
                 screenState = ScreenState.BackupRead(servicesToImport = 42),
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun PreviewUnsupportedVersion() {
+    PreviewTheme {
+        ScreenContent(
+            uiState = BackupImportUiState(
+                screenState = ScreenState.ErrorUnsupportedVersion(fileVersion = 6),
             ),
         )
     }

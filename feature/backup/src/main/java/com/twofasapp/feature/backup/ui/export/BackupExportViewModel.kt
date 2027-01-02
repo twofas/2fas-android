@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.export
 
 import android.app.Application
@@ -26,19 +32,33 @@ internal class BackupExportViewModel(
         uiState.update { it.copy(passwordChecked = it.passwordChecked.not()) }
     }
 
+    fun setPendingExportMethod(method: ExportMethod?) {
+        uiState.update { it.copy(pendingExportMethod = method) }
+    }
+
     fun updatePassword(password: String) {
         uiState.update { it.copy(password = password) }
     }
 
-    fun shareBackup() {
+    fun shareBackup(passwordOverride: String? = null) {
+        val state = uiState.value
+        if (state.isExporting) return
+
+        val effectivePassword = if (state.passwordChecked) (passwordOverride ?: state.password) else null
+        uiState.update { it.copy(isExporting = true, pendingExportMethod = null) }
+
         launchScoped {
             runSafely {
-                backupRepository.createBackupContentSerialized(
-                    password = if (uiState.value.passwordChecked) uiState.value.password else null,
+                backupRepository.createBackupFileSerialized(
+                    password = effectivePassword,
                 )
             }
                 .onSuccess { content ->
-                    Flog.persist(tag = "Backup", message = "Export share: success encrypted=${uiState.value.passwordChecked}")
+                    Flog.persist(
+                        tag = "Backup",
+                        message = "Export share: success encrypted=${state.passwordChecked}",
+                    )
+                    uiState.update { it.copy(isExporting = false) }
                     publishEvent(
                         BackupExportUiEvent.ShowSharePicker(
                             appId = appBuild.id,
@@ -47,25 +67,40 @@ internal class BackupExportViewModel(
                     )
                 }
                 .onFailure { e ->
-                    Flog.persist(tag = "Backup", message = "Export share: failed")
-                    Flog.persist(tag = "Backup", throwable = e)
+                    Flog.persist(tag = "Backup", message = "Export share: failed (${e::class.simpleName})")
+                    uiState.update { it.copy(isExporting = false) }
                     publishEvent(BackupExportUiEvent.ShareError)
                 }
         }
     }
 
+    fun startDownload(passwordOverride: String? = null) {
+        val state = uiState.value
+        if (state.isExporting) return
+
+        if (passwordOverride != null) {
+            uiState.update { it.copy(password = passwordOverride, pendingExportMethod = null) }
+        } else {
+            uiState.update { it.copy(pendingExportMethod = null) }
+        }
+        publishEvent(BackupExportUiEvent.LaunchDownloadPicker)
+    }
+
     fun downloadBackup(fileUri: Uri) {
+        val state = uiState.value
+        if (state.isExporting) return
+
+        val effectivePassword = if (state.passwordChecked) state.password else null
+        uiState.update { it.copy(isExporting = true) }
+
         launchScoped {
             runSafely {
-                val content = backupRepository.createBackupContentSerialized(
-                    password = if (uiState.value.passwordChecked) uiState.value.password else null,
+                val content = backupRepository.createBackupFileSerialized(
+                    password = effectivePassword,
                 )
 
                 val bytes = content.toByteArray(Charsets.UTF_8)
 
-                // Open with explicit truncation ("wt"). Some document providers (e.g. cloud storage)
-                // do not truncate on plain "w", leaving a tail of the previous, longer file.
-                // Fall back to "w" for providers that reject "wt" and truncate manually when possible.
                 val outputStream = runCatching { context.contentResolver.openOutputStream(fileUri, "wt") }.getOrNull()
                     ?: context.contentResolver.openOutputStream(fileUri, "w")
 
@@ -75,12 +110,16 @@ internal class BackupExportViewModel(
                 }
             }
                 .onSuccess {
-                    Flog.persist(tag = "Backup", message = "Export download: success encrypted=${uiState.value.passwordChecked}")
+                    Flog.persist(
+                        tag = "Backup",
+                        message = "Export download: success encrypted=${state.passwordChecked}",
+                    )
+                    uiState.update { it.copy(isExporting = false) }
                     publishEvent(BackupExportUiEvent.DownloadSuccess)
                 }
                 .onFailure { e ->
-                    Flog.persist(tag = "Backup", message = "Export download: failed")
-                    Flog.persist(tag = "Backup", throwable = e)
+                    Flog.persist(tag = "Backup", message = "Export download: failed (${e::class.simpleName})")
+                    uiState.update { it.copy(isExporting = false) }
                     publishEvent(BackupExportUiEvent.DownloadError)
                 }
         }
