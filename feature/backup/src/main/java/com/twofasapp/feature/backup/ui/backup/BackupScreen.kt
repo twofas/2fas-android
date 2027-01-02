@@ -1,17 +1,18 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.backup.ui.backup
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -47,8 +47,8 @@ import com.twofasapp.core.design.ktx.currentActivity
 import com.twofasapp.core.design.ktx.openSafely
 import com.twofasapp.core.design.ktx.strings
 import com.twofasapp.core.design.ktx.toastLong
-import com.twofasapp.core.design.theme.RoundedShape12
 import com.twofasapp.data.services.domain.CloudSyncError
+import com.twofasapp.feature.backup.ui.component.CloudSyncErrorBanner
 import com.twofasapp.locale.R
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -64,6 +64,7 @@ internal fun BackupScreen(
         uiState = uiState,
         onTurnOnSync = { viewModel.turnOnSync() },
         onTurnOffSync = { viewModel.turnOffSync() },
+        onRetrySync = { viewModel.retrySync() },
         onEnterPassword = { viewModel.enterPassword(it) },
         onShowBackupNoticeToggle = { viewModel.toggleShowBackupNotice() },
         onSettingsClick = { navigator.open(Screen.BackupSettings) },
@@ -80,6 +81,7 @@ private fun ScreenContent(
     uiState: BackupUiState,
     onTurnOnSync: () -> Unit = {},
     onTurnOffSync: () -> Unit = {},
+    onRetrySync: () -> Unit = {},
     onEnterPassword: (String) -> Unit = {},
     onShowBackupNoticeToggle: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
@@ -179,30 +181,15 @@ private fun ScreenContent(
 
             if (uiState.showError) {
                 item {
-                    Column(
+                    CloudSyncErrorBanner(
+                        error = uiState.error ?: CloudSyncError.Unknown,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 56.dp, end = 16.dp, bottom = 16.dp, top = 8.dp)
-                            .border(1.dp, MdtTheme.color.primary, RoundedShape12)
-                            .padding(16.dp),
-
-                    ) {
-                        Text(
-                            text = stringResource(id = formatErrorMsg(uiState.error ?: CloudSyncError.Unknown)),
-                            style = MdtTheme.typo.sm.normal,
-                            color = MdtTheme.color.primary,
-                        )
-
-                        if (formatShouldShowErrorCode(uiState.error ?: CloudSyncError.Unknown)) {
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            Text(
-                                text = "Error code: ${uiState.error?.code}",
-                                style = MdtTheme.typo.xs.normal,
-                                color = MdtTheme.color.primary,
-                            )
-                        }
-                    }
+                            .padding(start = 56.dp, end = 16.dp, bottom = 16.dp, top = 8.dp),
+                        onReauthorize = onTurnOnSync,
+                        onEnterPassword = { showPasswordDialog = true },
+                        onRetry = onRetrySync,
+                    )
                 }
             }
 
@@ -319,38 +306,6 @@ private fun ScreenContent(
         }
     }
 }
-
-private fun formatErrorMsg(type: CloudSyncError): Int =
-    when (type) {
-        CloudSyncError.GooglePlayServicesUnavailable,
-        CloudSyncError.JsonParsingFailure,
-        CloudSyncError.SyncFailure,
-        CloudSyncError.HttpApiFailure,
-        CloudSyncError.FileNotFound,
-        CloudSyncError.Unknown,
-        -> R.string.backup_error_unknown
-
-        CloudSyncError.NetworkUnavailable -> R.string.backup_error_network
-
-        CloudSyncError.GoogleUserPermissionDenied,
-        CloudSyncError.CredentialsNotFound,
-        CloudSyncError.GoogleAuthFailure,
-        -> R.string.backup_error_auth
-
-        CloudSyncError.EncryptUnknownFailure -> R.string.backup_error_encrypt_unknown
-        CloudSyncError.DecryptNoPassword -> R.string.backup_error_no_password
-        CloudSyncError.DecryptWrongPassword -> R.string.backup_error_wrong_password
-        CloudSyncError.DecryptUnknownFailure -> R.string.backup_error_decrypt_unknown
-    }
-
-private fun formatShouldShowErrorCode(type: CloudSyncError) =
-    when (type) {
-        CloudSyncError.DecryptWrongPassword,
-        CloudSyncError.DecryptNoPassword,
-        -> false
-
-        else -> true
-    }
 
 @Preview
 @Composable

@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.data.services
 
 import android.app.Application
@@ -33,6 +39,7 @@ import com.twofasapp.data.services.remote.CloudSyncWorkDispatcher
 import com.twofasapp.data.services.remote.WipeGoogleDriveWorkDispatcher
 import com.twofasapp.parsers.LegacyTypeToId
 import com.twofasapp.parsers.ServiceIcons
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -341,24 +348,6 @@ class BackupRepositoryImpl(
                     backupContentCreateResult.backupContent
                 }
 
-                if (backupContent.isEncrypted) {
-                    local.setRemoteBackupKey(
-                        RemoteBackupKey(
-                            saltEncoded = backupContentCreateResult.saltEncoded.orEmpty(),
-                            keyEncoded = backupContentCreateResult.keyEncoded.orEmpty(),
-                        ),
-                    )
-                    local.updateRemoteBackupStatus {
-                        it.copy(
-                            reference = backupContentCreateResult.backupContent.reference,
-                            lastSyncMillis = backupContent.updatedAt,
-                        )
-                    }
-                } else {
-                    local.updateRemoteBackupStatus { it.copy(reference = null, lastSyncMillis = backupContent.updatedAt) }
-                    local.deleteRemoteBackupKey()
-                }
-
                 when (
                     val updateResult = googleDrive.updateBackupFile(
                         serializeBackupContent(
@@ -369,6 +358,29 @@ class BackupRepositoryImpl(
                     )
                 ) {
                     is GoogleDriveResult.Success -> {
+                        if (backupContent.isEncrypted) {
+                            local.setRemoteBackupKey(
+                                RemoteBackupKey(
+                                    saltEncoded = backupContentCreateResult.saltEncoded.orEmpty(),
+                                    keyEncoded = backupContentCreateResult.keyEncoded.orEmpty(),
+                                ),
+                            )
+                            local.updateRemoteBackupStatus {
+                                it.copy(
+                                    reference = backupContentCreateResult.backupContent.reference,
+                                    lastSyncMillis = updatedAt,
+                                )
+                            }
+                        } else {
+                            local.updateRemoteBackupStatus {
+                                it.copy(
+                                    reference = null,
+                                    lastSyncMillis = updatedAt,
+                                )
+                            }
+                            local.deleteRemoteBackupKey()
+                        }
+
                         CloudBackupUpdateResult.Success
                     }
 
@@ -376,10 +388,10 @@ class BackupRepositoryImpl(
                         CloudBackupUpdateResult.Failure(error = updateResult.error.asDomain())
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                e.printStackTrace()
-                Flog.persist(tag = "Backup", message = "Update cloud backup failed")
-                Flog.persist(tag = "Backup", throwable = e)
+                Flog.persist(tag = "Backup", message = "Update cloud backup failed (${e::class.simpleName})")
                 CloudBackupUpdateResult.Failure(error = CloudSyncError.EncryptUnknownFailure)
             }
         }

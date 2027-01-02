@@ -7,8 +7,8 @@
 package com.twofasapp.feature.externalimport.ui.selector
 
 import com.twofasapp.common.domain.Service
+import com.twofasapp.core.testing.MainDispatcherRule
 import com.twofasapp.data.services.ServicesRepository
-import com.twofasapp.feature.externalimport.testutil.MainDispatcherRule
 import io.kotest.matchers.shouldBe
 import io.mockk.every
 import io.mockk.mockk

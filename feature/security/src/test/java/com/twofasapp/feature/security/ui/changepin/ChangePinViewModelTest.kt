@@ -6,13 +6,13 @@
 
 package com.twofasapp.feature.security.ui.changepin
 
+import com.twofasapp.core.testing.MainDispatcherRule
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.domain.InvalidPinStatus
 import com.twofasapp.data.session.domain.PinDigits
 import com.twofasapp.data.session.domain.PinOptions
 import com.twofasapp.data.session.domain.PinTimeout
 import com.twofasapp.data.session.domain.PinTrials
-import com.twofasapp.feature.security.testutil.MainDispatcherRule
 import com.twofasapp.locale.R
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery

@@ -9,12 +9,12 @@ package com.twofasapp.feature.externalimport.ui.exportfile
 import com.twofasapp.android.export.ExportFileStorage
 import com.twofasapp.android.export.OtpAuthFilenameFormatter
 import com.twofasapp.common.domain.Service
+import com.twofasapp.core.testing.MainDispatcherRule
 import com.twofasapp.data.services.ServicesRepository
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.domain.LockMethod
 import com.twofasapp.feature.externalimport.domain.ExportedOtpAuthFile
 import com.twofasapp.feature.externalimport.domain.OtpAuthFileExporter
-import com.twofasapp.feature.externalimport.testutil.MainDispatcherRule
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldEndWith
 import io.kotest.matchers.string.shouldStartWith

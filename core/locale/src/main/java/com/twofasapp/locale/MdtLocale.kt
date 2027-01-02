@@ -1,14 +1,17 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.locale
 
-import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import kotlin.math.abs
-import kotlin.math.sign
 
 object MdtLocale {
     private val timeUnits = TimeUnit.entries.reversed()
@@ -20,26 +23,40 @@ object MdtLocale {
     val links: Links = Links()
 
     @Composable
-    fun formatDuration(millis: Long): String {
-        val diff = System.currentTimeMillis() - millis
-        val diffSign = diff.sign
-        val diffAbs = abs(diff)
+    fun formatDuration(
+        millis: Long,
+        nowMillis: Long = System.currentTimeMillis(),
+    ): String {
+        val (quantity, unit) = resolveDuration(millis = millis, nowMillis = nowMillis)
+        return LocalContext.current.resources.getQuantityString(
+            unit.pastStringRes,
+            quantity,
+            quantity,
+        )
+    }
 
-        timeUnits.forEach { timeUnit ->
-            val diffInUnit = diffAbs / timeUnit.millis
-            val diffInUnitModulo = diffAbs % timeUnit.millis
+    internal fun resolveDuration(
+        millis: Long,
+        nowMillis: Long,
+    ): Pair<Int, TimeUnit> {
+        val diff = (nowMillis - millis).coerceAtLeast(0L)
+
+        timeUnits.forEachIndexed { index, timeUnit ->
+            val diffInUnit = diff / timeUnit.millis
+            val diffInUnitModulo = diff % timeUnit.millis
             val timeUnitHalf = timeUnit.millis / 2
 
-            if (diffInUnit >= 1 && diffInUnitModulo >= timeUnitHalf) {
-                return format(LocalContext.current, diffInUnit + 1, diffSign, timeUnit)
-            }
+            if (diffInUnit >= 1) {
+                val rounded = if (diffInUnitModulo >= timeUnitHalf) diffInUnit + 1 else diffInUnit
+                if (index > 0 && rounded * timeUnit.millis >= timeUnits[index - 1].millis) {
+                    return 1 to timeUnits[index - 1]
+                }
 
-            if (diffInUnit >= 1 && diffInUnitModulo < timeUnitHalf) {
-                return format(LocalContext.current, diffInUnit, diffSign, timeUnit)
+                return rounded.coerceAtMost(Int.MAX_VALUE.toLong()).toInt() to timeUnit
             }
         }
 
-        return format(LocalContext.current, diff, diffSign, timeUnits.last())
+        return 1 to TimeUnit.Second
     }
 
     fun formatDate(instant: Instant): String {
@@ -52,15 +69,7 @@ object MdtLocale {
             .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
     }
 
-    private fun format(context: Context, quantity: Long, sign: Int, timeUnit: TimeUnit): String {
-        return context.resources.getQuantityString(
-            if (sign > 0) timeUnit.pastStringRes else timeUnit.pastStringRes, // Handle future values-pl-rPL-pl-rPL
-            quantity.toInt(),
-            quantity.toInt(),
-        )
-    }
-
-    private enum class TimeUnit(val millis: Long, val pastStringRes: Int) {
+    internal enum class TimeUnit(val millis: Long, val pastStringRes: Int) {
         Second(1_000L, R.plurals.past_duration_seconds),
         Minute(60 * 1_000L, R.plurals.past_duration_minutes),
         Hour(60 * 60 * 1_000L, R.plurals.past_duration_hours),

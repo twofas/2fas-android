@@ -6,6 +6,7 @@
 
 package com.twofasapp.feature.security.ui.security
 
+import com.twofasapp.core.testing.MainDispatcherRule
 import com.twofasapp.data.session.SecurityRepository
 import com.twofasapp.data.session.SettingsRepository
 import com.twofasapp.data.session.domain.AppSettings
@@ -18,7 +19,6 @@ import com.twofasapp.data.session.work.DisableScreenshotsWorkDispatcher
 import com.twofasapp.feature.security.biometric.BiometricAvailability
 import com.twofasapp.feature.security.biometric.BiometricKeyProvider
 import com.twofasapp.feature.security.biometric.BiometricKeyState
-import com.twofasapp.feature.security.testutil.MainDispatcherRule
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
