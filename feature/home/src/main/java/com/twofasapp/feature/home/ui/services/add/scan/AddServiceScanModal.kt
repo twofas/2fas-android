@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Copyright © 2023 Two Factor Authentication Service, Inc.
+// Licensed under the GNU General Public License v3.0
+// See LICENSE file for full terms
+
 package com.twofasapp.feature.home.ui.services.add.scan
 
 import android.Manifest
@@ -6,9 +12,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,9 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,7 +51,6 @@ import com.twofasapp.core.design.theme.RoundedShape24
 import com.twofasapp.data.services.domain.RecentlyAddedService
 import com.twofasapp.feature.home.ui.services.add.success.AddServiceSuccessContent
 import com.twofasapp.feature.permissions.PermissionStatus
-import com.twofasapp.feature.permissions.RequestPermission
 import com.twofasapp.feature.permissions.rememberPermissionState
 import com.twofasapp.feature.qrscan.QrScan
 import com.twofasapp.locale.MdtLocale
@@ -112,12 +116,17 @@ private fun AddServiceScanContent(
     onServiceExistsConfirm: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    var cameraAskForPermission by remember { mutableStateOf(true) }
     val cameraPermissionState = rememberPermissionState(Manifest.permission.CAMERA)
     val singlePhotoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
         onResult = { uri -> uri?.let { onLoadFromGallery(it) } },
     )
+
+    LaunchedEffect(Unit) {
+        if (cameraPermissionState.status is PermissionStatus.Denied) {
+            cameraPermissionState.launchPermissionRequest()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -148,50 +157,12 @@ private fun AddServiceScanContent(
                 .padding(horizontal = 16.dp),
         )
 
-        Box(
-            modifier = Modifier
-                .padding(16.dp),
-        ) {
-            QrScan(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(250.dp)
-                    .clip(RoundedShape24),
-                onScanned = {
-                    if (uiState.enabled) {
-                        onScanned(it)
-                    }
-                },
-            )
-
-            if (cameraPermissionState.status is PermissionStatus.Denied) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.Center)
-                        .padding(horizontal = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Space(8.dp)
-
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = MdtLocale.strings.permissionCameraBody,
-                        style = MdtTheme.typo.xs.normal,
-                        color = Color.White.copy(alpha = 0.5f),
-                        textAlign = TextAlign.Center,
-                    )
-
-                    Space(8.dp)
-
-                    Button(
-                        text = MdtLocale.strings.settingsSettings,
-                        style = ButtonStyle.Text,
-                        onClick = { context.startActivity(context.settingsIntent) },
-                    )
-                }
-            }
-        }
+        CameraPreviewSection(
+            hasCameraPermission = cameraPermissionState.status == PermissionStatus.Granted,
+            enabled = uiState.enabled,
+            onScanned = onScanned,
+            onOpenSettings = { context.startActivity(context.settingsIntent) },
+        )
 
         Space(8.dp)
 
@@ -277,14 +248,59 @@ private fun AddServiceScanContent(
             },
         )
     }
+}
 
-    if (cameraAskForPermission) {
-        RequestPermission(
-            permission = Manifest.permission.CAMERA,
-            rationaleEnabled = false,
-            onGranted = { cameraAskForPermission = false },
-            onDismissRequest = { cameraAskForPermission = false },
-        )
+@Composable
+private fun CameraPreviewSection(
+    hasCameraPermission: Boolean,
+    enabled: Boolean,
+    onScanned: (String) -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxWidth()
+            .height(250.dp)
+            .clip(RoundedShape24)
+            .background(Color.Black),
+    ) {
+        if (hasCameraPermission) {
+            QrScan(
+                modifier = Modifier.fillMaxSize(),
+                onScanned = {
+                    if (enabled) {
+                        onScanned(it)
+                    }
+                },
+            )
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.Center)
+                    .padding(horizontal = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Space(8.dp)
+
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = MdtLocale.strings.permissionCameraBody,
+                    style = MdtTheme.typo.xs.normal,
+                    color = Color.White.copy(alpha = 0.5f),
+                    textAlign = TextAlign.Center,
+                )
+
+                Space(8.dp)
+
+                Button(
+                    text = MdtLocale.strings.settingsSettings,
+                    style = ButtonStyle.Text,
+                    onClick = onOpenSettings,
+                )
+            }
+        }
     }
 }
 
