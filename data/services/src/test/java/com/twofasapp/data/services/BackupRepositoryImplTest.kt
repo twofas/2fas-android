@@ -177,7 +177,7 @@ class BackupRepositoryImplTest {
             sourceSchemaVersion = 5,
         )
         coVerify(exactly = 1) {
-            local.setRemoteBackupKey(match { it.v5KeyEncoded == "v5-key" && it.v5SaltEncoded == "v5-salt" })
+            local.setRemoteBackupKey(match { it.keyEncoded == "v5-key" && it.saltEncoded == "v5-salt" })
         }
     }
 
@@ -214,7 +214,7 @@ class BackupRepositoryImplTest {
         capturedStatus?.schemaVersion shouldBe BackupSnapshot.CurrentSchema
         coVerify(exactly = 1) { googleDrive.updateBackupFile(encodedJson) }
         coVerify(exactly = 1) {
-            local.setRemoteBackupKey(match { it.v5KeyEncoded == "v5-key" && it.v5SaltEncoded == "v5-salt" })
+            local.setRemoteBackupKey(match { it.keyEncoded == "v5-key" && it.saltEncoded == "v5-salt" })
         }
     }
 
@@ -222,8 +222,8 @@ class BackupRepositoryImplTest {
     fun `checkCloudBackupPassword uses cached v5 key offline`() = runTest {
         val repository = createRepository(testScheduler)
         coEvery { local.getRemoteBackupKey() } returns RemoteBackupKey(
-            v5KeyEncoded = "v5-key",
-            v5SaltEncoded = "v5-salt",
+            keyEncoded = "v5-key",
+            saltEncoded = "v5-salt",
         )
         every {
             argon2BackupCipher.verifyPasswordAgainstCachedKey("pass", "v5-salt", any(), "v5-key")
@@ -237,10 +237,8 @@ class BackupRepositoryImplTest {
     fun `updateCloudBackup with removeEncryption true ignores cached v5 key and deletes it after success`() = runTest {
         val repository = createRepository(testScheduler)
         coEvery { local.getRemoteBackupKey() } returns RemoteBackupKey(
-            saltEncoded = "v4-salt",
-            keyEncoded = "v4-key",
-            v5KeyEncoded = "v5-key",
-            v5SaltEncoded = "v5-salt",
+            keyEncoded = "v5-key",
+            saltEncoded = "v5-salt",
         )
         coEvery {
             backupCodec.encode(any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
@@ -280,5 +278,15 @@ class BackupRepositoryImplTest {
             )
         }
         coVerify(exactly = 1) { local.deleteRemoteBackupKey() }
+    }
+
+    @Test
+    fun `legacy PBKDF2 RemoteBackupKey JSON is ignored when deserialized`() {
+        val legacyJson = """{"saltEncoded":"old-salt","keyEncoded":"old-key"}"""
+        val decoded = json.decodeFromString<RemoteBackupKey>(legacyJson)
+
+        decoded.hasKey() shouldBe false
+        decoded.keyEncoded shouldBe ""
+        decoded.saltEncoded shouldBe ""
     }
 }

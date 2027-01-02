@@ -393,7 +393,7 @@ class BackupRepositoryImpl internal constructor(
                     if (backupCodec.isCurrentFormatJson(raw)) {
                         val envelope = backupCodec.decode(raw, now)
                         val snapshot = if (envelope.isEncrypted) {
-                            if (password.isNullOrEmpty() && !remoteKey.hasV5Key()) {
+                            if (password.isNullOrEmpty() && !remoteKey.hasKey()) {
                                 local.updateRemoteBackupStatus {
                                     it.copy(reference = null, isEncrypted = true)
                                 }
@@ -404,17 +404,17 @@ class BackupRepositoryImpl internal constructor(
                                     rawJson = raw,
                                     nowMillis = now,
                                     password = password,
-                                    keyEncoded = if (password.isNullOrEmpty()) remoteKey.v5KeyEncoded else null,
+                                    keyEncoded = if (password.isNullOrEmpty()) remoteKey.keyEncoded else null,
                                 )
                                 local.setRemoteBackupKey(
                                     RemoteBackupKey(
-                                        v5KeyEncoded = decrypted.keyEncoded,
-                                        v5SaltEncoded = decrypted.saltBase64,
-                                        v5KdfVersion = decrypted.kdfParams.version,
-                                        v5KdfIterations = decrypted.kdfParams.iterations,
-                                        v5KdfMemoryKiB = decrypted.kdfParams.memoryKiB,
-                                        v5KdfParallelism = decrypted.kdfParams.parallelism,
-                                        v5KdfKeyLength = decrypted.kdfParams.keyLength,
+                                        keyEncoded = decrypted.keyEncoded,
+                                        saltEncoded = decrypted.saltBase64,
+                                        kdfVersion = decrypted.kdfParams.version,
+                                        kdfIterations = decrypted.kdfParams.iterations,
+                                        kdfMemoryKiB = decrypted.kdfParams.memoryKiB,
+                                        kdfParallelism = decrypted.kdfParams.parallelism,
+                                        kdfKeyLength = decrypted.kdfParams.keyLength,
                                     ),
                                 )
                                 local.updateRemoteBackupStatus {
@@ -517,7 +517,7 @@ class BackupRepositoryImpl internal constructor(
                     activeGroupIdsLower = activeGroupIdsLower,
                 )
 
-                val useV5CachedKey = !removeEncryption && password == null && existingKey.hasV5Key()
+                val useCachedKey = !removeEncryption && password == null && existingKey.hasKey()
                 val deviceId = runCatching { deviceIdProvider.getDeviceId() }.getOrNull()
 
                 val encoded = backupCodec.encode(
@@ -528,9 +528,9 @@ class BackupRepositoryImpl internal constructor(
                     deviceId = deviceId,
                     deviceName = appBuild.deviceName,
                     password = password,
-                    keyEncoded = if (useV5CachedKey) existingKey.v5KeyEncoded else null,
-                    saltBase64 = if (useV5CachedKey) existingKey.v5SaltEncoded else null,
-                    kdfParams = existingKey.toV5KdfParams(),
+                    keyEncoded = if (useCachedKey) existingKey.keyEncoded else null,
+                    saltBase64 = if (useCachedKey) existingKey.saltEncoded else null,
+                    kdfParams = existingKey.toKdfParams(),
                 )
 
                 when (val updateResult = googleDrive.updateBackupFile(encoded.serialized)) {
@@ -539,13 +539,13 @@ class BackupRepositoryImpl internal constructor(
                         if (encoded.isEncrypted && kdf != null) {
                             local.setRemoteBackupKey(
                                 RemoteBackupKey(
-                                    v5KeyEncoded = encoded.keyEncoded.orEmpty(),
-                                    v5SaltEncoded = encoded.saltBase64.orEmpty(),
-                                    v5KdfVersion = kdf.version,
-                                    v5KdfIterations = kdf.iterations,
-                                    v5KdfMemoryKiB = kdf.memoryKiB,
-                                    v5KdfParallelism = kdf.parallelism,
-                                    v5KdfKeyLength = kdf.keyLength,
+                                    keyEncoded = encoded.keyEncoded.orEmpty(),
+                                    saltEncoded = encoded.saltBase64.orEmpty(),
+                                    kdfVersion = kdf.version,
+                                    kdfIterations = kdf.iterations,
+                                    kdfMemoryKiB = kdf.memoryKiB,
+                                    kdfParallelism = kdf.parallelism,
+                                    kdfKeyLength = kdf.keyLength,
                                 ),
                             )
                             local.updateRemoteBackupStatus {
@@ -591,12 +591,12 @@ class BackupRepositoryImpl internal constructor(
             val remoteKey = local.getRemoteBackupKey()
 
             // Fast constant-time local check for cached Argon2id key (works offline too!)
-            if (remoteKey.hasV5Key()) {
+            if (remoteKey.hasKey()) {
                 val isCorrect = argon2BackupCipher.verifyPasswordAgainstCachedKey(
                     password = password,
-                    saltBase64 = remoteKey.v5SaltEncoded,
-                    kdfParams = remoteKey.toV5KdfParams(),
-                    expectedKeyEncoded = remoteKey.v5KeyEncoded,
+                    saltBase64 = remoteKey.saltEncoded,
+                    kdfParams = remoteKey.toKdfParams(),
+                    expectedKeyEncoded = remoteKey.keyEncoded,
                 )
                 Flog.persist(tag = "Backup", message = "Check cloud backup password (cached): correct=$isCorrect")
                 return isCorrect
@@ -614,13 +614,13 @@ class BackupRepositoryImpl internal constructor(
                     )
                     local.setRemoteBackupKey(
                         RemoteBackupKey(
-                            v5KeyEncoded = decrypted.keyEncoded,
-                            v5SaltEncoded = decrypted.saltBase64,
-                            v5KdfVersion = decrypted.kdfParams.version,
-                            v5KdfIterations = decrypted.kdfParams.iterations,
-                            v5KdfMemoryKiB = decrypted.kdfParams.memoryKiB,
-                            v5KdfParallelism = decrypted.kdfParams.parallelism,
-                            v5KdfKeyLength = decrypted.kdfParams.keyLength,
+                            keyEncoded = decrypted.keyEncoded,
+                            saltEncoded = decrypted.saltBase64,
+                            kdfVersion = decrypted.kdfParams.version,
+                            kdfIterations = decrypted.kdfParams.iterations,
+                            kdfMemoryKiB = decrypted.kdfParams.memoryKiB,
+                            kdfParallelism = decrypted.kdfParams.parallelism,
+                            kdfKeyLength = decrypted.kdfParams.keyLength,
                         ),
                     )
                 } else {

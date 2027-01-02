@@ -12,36 +12,31 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class RemoteBackupKey(
-    @SerialName("saltEncoded")
-    val saltEncoded: String = "",
-    @SerialName("keyEncoded")
+    @SerialName("argon2KeyEncoded")
     val keyEncoded: String = "",
-    @SerialName("v5KeyEncoded")
-    val v5KeyEncoded: String = "",
-    @SerialName("v5SaltEncoded")
-    val v5SaltEncoded: String = "",
-    @SerialName("v5KdfVersion")
-    val v5KdfVersion: Int = Argon2KdfParams.SupportedVersion,
-    @SerialName("v5KdfIterations")
-    val v5KdfIterations: Int = Argon2KdfParams.DefaultIterations,
-    @SerialName("v5KdfMemoryKiB")
-    val v5KdfMemoryKiB: Int = Argon2KdfParams.DefaultMemoryKiB,
-    @SerialName("v5KdfParallelism")
-    val v5KdfParallelism: Int = Argon2KdfParams.DefaultParallelism,
-    @SerialName("v5KdfKeyLength")
-    val v5KdfKeyLength: Int = Argon2KdfParams.SupportedKeyLength,
+    @SerialName("argon2SaltEncoded")
+    val saltEncoded: String = "",
+    @SerialName("kdfVersion")
+    val kdfVersion: Int = Argon2KdfParams.SupportedVersion,
+    @SerialName("kdfIterations")
+    val kdfIterations: Int = Argon2KdfParams.DefaultIterations,
+    @SerialName("kdfMemoryKiB")
+    val kdfMemoryKiB: Int = Argon2KdfParams.DefaultMemoryKiB,
+    @SerialName("kdfParallelism")
+    val kdfParallelism: Int = Argon2KdfParams.DefaultParallelism,
+    @SerialName("kdfKeyLength")
+    val kdfKeyLength: Int = Argon2KdfParams.SupportedKeyLength,
 ) {
-    fun hasV4Key(): Boolean = saltEncoded.isNotBlank() && keyEncoded.isNotBlank()
-    fun hasV5Key(): Boolean = v5SaltEncoded.isNotBlank() && v5KeyEncoded.isNotBlank()
+    fun hasKey(): Boolean = saltEncoded.isNotBlank() && keyEncoded.isNotBlank()
 
-    fun toV5KdfParams(): Argon2KdfParams = Argon2KdfParams(
+    fun toKdfParams(): Argon2KdfParams = Argon2KdfParams(
         algorithm = Argon2KdfParams.SupportedAlgorithm,
-        version = v5KdfVersion,
-        iterations = v5KdfIterations,
-        memoryKiB = v5KdfMemoryKiB,
-        parallelism = v5KdfParallelism,
-        keyLength = v5KdfKeyLength,
+        version = kdfVersion,
+        iterations = kdfIterations,
+        memoryKiB = kdfMemoryKiB,
+        parallelism = kdfParallelism,
+        keyLength = kdfKeyLength,
     )
 }
 
-fun RemoteBackupKey?.isSet(): Boolean = this != null && (hasV4Key() || hasV5Key())
+fun RemoteBackupKey?.isSet(): Boolean = this != null && hasKey()
